@@ -3,7 +3,7 @@ import type CaAndDmNotificationSender from './caAndDmNotificationSender'
 import type RoNotificationHandler from './roNotificationHandler'
 import type EventPublisher from './eventPublisher'
 import type { LicenceService } from '../licenceService'
-import type { PrisonerService } from '../../../types/licences'
+import type PrisonerService from '../prisonerService'
 
 export interface Transition {
   type: string

@@ -1,7 +1,7 @@
 import * as R from 'ramda'
 import logger from '../../../log'
 import { getIn, isEmpty } from '../../utils/functionalHelpers'
-import type { PrisonerService } from '../../../types/licences'
+import type PrisonerService from '../prisonerService'
 import type { RoContactDetailsService } from '../roContactDetailsService'
 import type { ConfigClient } from '../../data/configClient'
 import type NotificationSender from './notificationSender'

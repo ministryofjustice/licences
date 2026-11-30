@@ -9,7 +9,7 @@ import {
   postponedReasonlabels,
 } from './config/formConfig'
 import logger from '../../log'
-import type { PrisonerService } from './prisonerService'
+import type PrisonerService from './prisonerService'
 import type { Licence } from '../data/licenceTypes'
 
 const {

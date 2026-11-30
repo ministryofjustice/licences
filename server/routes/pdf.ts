@@ -6,7 +6,7 @@ import versionInfo from '../utils/versionInfo'
 import { firstItem, isEmpty } from '../utils/functionalHelpers'
 import config from '../config'
 import PdfService from '../services/pdfService'
-import { PrisonerService } from '../services/prisonerService'
+import PrisonerService from '../services/prisonerService'
 import { standardConditions as progressionModelStandardConditions } from '../services/config/conditions/standardConditions/v4/standardConditions'
 
 const {
