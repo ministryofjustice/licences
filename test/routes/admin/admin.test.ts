@@ -1,8 +1,8 @@
-const request = require('supertest')
+import request from 'supertest'
 
-const { startRoute } = require('../../supertestSetup')
+import { startRoute } from '../../supertestSetup'
 
-const createAdminRoute = require('../../../server/routes/admin/admin').default
+import createAdminRoute from '../../../server/routes/admin/admin'
 
 describe('/', () => {
   describe('GET /admin/', () => {

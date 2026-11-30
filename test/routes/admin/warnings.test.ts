@@ -1,8 +1,8 @@
-const request = require('supertest')
-const { mockAudit } = require('../../mockClients')
-const { startRoute } = require('../../supertestSetup')
-const { createWarningsClientStub } = require('../../mockServices')
-const createAdminRoute = require('../../../server/routes/admin/warnings').default
+import request from 'supertest'
+import { mockAudit } from '../../mockClients'
+import { startRoute } from '../../supertestSetup'
+import { createWarningsClientStub } from '../../mockServices'
+import createAdminRoute from '../../../server/routes/admin/warnings'
 
 describe('/warnings', () => {
   let warningsClient
