@@ -1,18 +1,19 @@
-const moment = require('moment')
-const { getIn } = require('../../utils/functionalHelpers')
-const { formatObjectForView } = require('./formatForView')
-const getLicenceStatus = require('../licence/licenceStatus')
-const { getStatusLabel } = require('../licence/licenceStatusLabels')
-const { LicenceStage } = require('../../data/licenceTypes')
+import moment from 'moment'
+import { getIn } from '../../utils/functionalHelpers'
+import { formatObjectForView } from './formatForView'
+import getLicenceStatus from '../licence/licenceStatus'
+import { getStatusLabel } from '../licence/licenceStatusLabels'
+import { LicenceStage } from '../../data/licenceTypes'
+import type { LicenceClient } from '../../data/licenceClient'
 
-module.exports = function createCaseListFormatter(licenceClient) {
-  async function formatCaseList(hdcEligibleReleases, role) {
-    const licences = await licenceClient.getLicences(getBookingIds(hdcEligibleReleases))
+export default class CaseListFormatter {
+  constructor(private readonly licenceClient: LicenceClient) {}
+
+  async formatCaseList(hdcEligibleReleases, role: string) {
+    const licences = await this.licenceClient.getLicences(getBookingIds(hdcEligibleReleases))
 
     return hdcEligibleReleases.map(decoratePrisonerDetails(licences, role)).sort(sortList(role))
   }
-
-  return { formatCaseList }
 }
 
 function getBookingIds(releases) {

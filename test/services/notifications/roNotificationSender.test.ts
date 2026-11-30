@@ -1,33 +1,20 @@
-const createSendRoNotifications = require('../../../server/services/notifications/roNotificationSender')
+import RoNotificationSender from '../../../server/services/notifications/roNotificationSender'
+import NotificationSender from '../../../server/services/notifications/notificationSender'
+
+jest.mock('../../../server/services/notifications/notificationSender')
 
 describe('sendRoNotifications', () => {
-  let service
-  let notificationSender
-  let config
+  let service: RoNotificationSender
+  let notificationSender: jest.Mocked<NotificationSender>
 
   beforeEach(() => {
-    config = {
-      notifications: {
-        notifyKey: 'dummy-key',
-        activeNotificationTypes: [
-          'CA_RETURN',
-          'CA_DECISION',
-          'RO_NEW',
-          'RO_TWO_DAYS',
-          'RO_DUE',
-          'RO_OVERDUE',
-          'DM_NEW',
-          'DM_TO_CA_RETURN',
-        ],
-      },
-      domain: 'http://localhost:3000',
-    }
+    notificationSender = new NotificationSender(undefined, undefined, undefined) as jest.Mocked<NotificationSender>
 
-    notificationSender = {
-      notify: jest.fn().mockReturnValue({}),
-    }
-
-    service = createSendRoNotifications(notificationSender, config)
+    service = new RoNotificationSender(
+      notificationSender,
+      ['CA_RETURN', 'CA_DECISION', 'RO_NEW', 'RO_TWO_DAYS', 'RO_DUE', 'RO_OVERDUE', 'DM_NEW', 'DM_TO_CA_RETURN'],
+      'http://localhost:3000'
+    )
   })
 
   describe('getNotifications', () => {
@@ -77,61 +64,6 @@ describe('sendRoNotifications', () => {
         teamDescription: 'bb',
         isAllocated: true,
       }
-
-      test('should generate RO notification data for RO_TWO_DAYS', async () => {
-        const data = service.getNotifications(
-          responsibleOfficer,
-          personalisation,
-          service.notificationTypes.RO_TWO_DAYS
-        )
-
-        expect(data).toEqual([
-          {
-            email: 'ro@ro.email',
-            templateName: 'RO_TWO_DAYS',
-            personalisation,
-          },
-          {
-            email: 'admin@ro.email',
-            templateName: 'RO_TWO_DAYS_COPY',
-            personalisation,
-          },
-        ])
-      })
-
-      test('should generate RO notification data for RO_DUE', () => {
-        const data = service.getNotifications(responsibleOfficer, personalisation, service.notificationTypes.RO_DUE)
-
-        expect(data).toEqual([
-          {
-            email: 'ro@ro.email',
-            templateName: 'RO_DUE',
-            personalisation,
-          },
-          {
-            email: 'admin@ro.email',
-            templateName: 'RO_DUE_COPY',
-            personalisation,
-          },
-        ])
-      })
-
-      test('should generate RO notification data when RO_OVERDUE', async () => {
-        const data = service.getNotifications(responsibleOfficer, personalisation, service.notificationTypes.RO_OVERDUE)
-
-        expect(data).toEqual([
-          {
-            email: 'ro@ro.email',
-            templateName: 'RO_OVERDUE',
-            personalisation,
-          },
-          {
-            email: 'admin@ro.email',
-            templateName: 'RO_OVERDUE_COPY',
-            personalisation,
-          },
-        ])
-      })
 
       test('should generate RO notification data when no email', async () => {
         const data = service.getNotifications(

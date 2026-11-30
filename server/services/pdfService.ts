@@ -1,6 +1,6 @@
 import { ConditionsServiceFactory } from './conditionsService'
 import { LicenceRecord, LicenceService } from './licenceService'
-import { PrisonerService } from './prisonerService'
+import PrisonerService from './prisonerService'
 
 const versionInfo = require('../utils/versionInfo')
 const { getIn } = require('../utils/functionalHelpers')

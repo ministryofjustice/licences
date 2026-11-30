@@ -4,6 +4,7 @@ import { Request } from 'express'
 import logger from '../../../log'
 import getAuditPolicy, { AuditPolicy } from './routeAuditPolicy'
 import config from '../../config'
+import { RoUser } from '../../data/userClient'
 
 export default class AuditService {
   constructor(private readonly hmppsAuditService: HmppsAuditService) {
@@ -72,6 +73,24 @@ export default class AuditService {
     await this.sendAuditEvent(auditEventMessage)
   }
 
+  async logComUsersSearchEvent(requestId: string, searchTerm: string, comUsers: Array<RoUser>, user: any): Promise<void> {
+    const baseAuditEventMessage = this.createAuditEvent('SEARCH_COM_USERS_SUCCESS', null, requestId, user)
+    const auditEventMessage = {
+      ...baseAuditEventMessage,
+      subjectType: 'SEARCH_TERM' as SubjectType,
+      subjectId: searchTerm,
+      details: {
+        ...baseAuditEventMessage.details,
+        results: {
+          resultCount: comUsers.length,
+          returnedSubjectIds: comUsers.map((c: RoUser) => c.deliusId),
+        },
+      }
+    }
+
+    await this.sendAuditEvent(auditEventMessage)
+  }
+
   private async sendAuditEvent(auditEvent: AuditEvent): Promise<void> {
     if (config.sqs.audit.enabled) {
       logger.info(`sending audit event type: ${auditEvent.what}`)
@@ -95,7 +114,7 @@ export default class AuditService {
       who: user.username,
       details: {
         build: config.gitRef,
-        userRoles: user.userRoles,
+        userRoles: user.roles,
       },
     }
   }

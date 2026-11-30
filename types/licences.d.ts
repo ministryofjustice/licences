@@ -59,36 +59,6 @@ type NotificationArgs = {
   sendingUserName: string
 }
 
-export interface RoNotificationSender {
-  notificationTypes: any
-  sendNotifications: (args: NotificationArgs) => Promise<Array<any>>
-  getNotifications: (
-    responsibleOfficer: ResponsibleOfficerAndContactDetails,
-    personalisation: any,
-    config: any,
-  ) => Array<any>
-}
-
-export interface PrisonerService {
-  getPrisonerDetails: (bookingId: number, token: string) => Promise<any>
-  getEstablishmentForPrisoner: (bookingId: number, token: string) => Promise<any>
-  getEstablishment: (locationId: number, token: string) => Promise<any>
-  getPrisonerImage: (imageId: number, token: string) => Promise<any>
-  getPrisonerPersonalDetails: (bookingId: number, token: string) => Promise<any>
-  getOrganisationContactDetails: (role: string, bookingId: number, token: string) => Promise<any>
-  getDestinationForRole: (
-    role: string,
-    bookingId: number,
-    token: string,
-  ) => Promise<{ destination: Destination; submissionTarget: any }>
-  getDestinations: (
-    senderRole,
-    receiverRole,
-    bookingId,
-    token,
-  ) => Promise<{ submissionTarget: any; source: Destination; target: Destination }>
-}
-
 interface LicenceDetailsforCSV {
   prisonerNumber: string
   prisonId: string

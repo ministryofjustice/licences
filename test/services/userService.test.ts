@@ -1,13 +1,16 @@
-const createUserService = require('../../server/services/userService')
+import UserService, { SessionUser } from '../../server/services/userService'
+import SignInService from '../../server/authentication/signInService'
+
+jest.mock('../../server/authentication/signInService')
 
 describe('userServiceTest', () => {
-  let service
+  let service: UserService
   let nomisClient
   let manageUsersApi
-  let signInService
+  let signInService: jest.Mocked<SignInService>
 
-  let user = { token: 'token' }
-  const nomisUser = { token: 'token', authSource: 'nomis' }
+  let user: SessionUser = { token: 'token' }
+  const nomisUser: SessionUser = { token: 'token', authSource: 'nomis' }
   const activeCaseLoads = [{ caseLoadId: 'this', currentlyActive: true }, { caseLoadId: 'that' }]
 
   beforeEach(() => {
@@ -21,12 +24,11 @@ describe('userServiceTest', () => {
         .fn()
         .mockReturnValue([{ roleCode: 'LICENCE_CA' }, { roleCode: 'LICENCE_DM' }, { roleCode: 'PRISON' }]),
     }
-    signInService = {
-      getClientCredentialsTokens: jest.fn().mockResolvedValue('systemToken'),
-    }
+    signInService = new SignInService(undefined) as jest.Mocked<SignInService>
+    signInService.getClientCredentialsTokens.mockResolvedValue('systemToken')
     const nomisClientBuilder = jest.fn().mockReturnValue(nomisClient)
     const restClientBuilder = jest.fn().mockReturnValue(manageUsersApi)
-    service = createUserService(nomisClientBuilder, signInService, restClientBuilder)
+    service = new UserService(nomisClientBuilder, signInService, restClientBuilder)
   })
 
   describe('getUserProfile', () => {
@@ -50,7 +52,7 @@ describe('userServiceTest', () => {
 
   describe('getAllRoles', () => {
     test('should return roles and prison users status ', () => {
-      return expect(service.getAllRoles(user)).resolves.toEqual({ roles: ['CA', 'DM'], isPrisonUser: true })
+      return expect(service.getAllRoles(user.token)).resolves.toEqual({ roles: ['CA', 'DM'], isPrisonUser: true })
     })
 
     test('should allow multiple roles', () => {
@@ -61,7 +63,7 @@ describe('userServiceTest', () => {
         { roleCode: 'PRISON' },
       ])
 
-      return expect(service.getAllRoles(user)).resolves.toEqual({ roles: ['CA', 'RO', 'DM'], isPrisonUser: true })
+      return expect(service.getAllRoles(user.token)).resolves.toEqual({ roles: ['CA', 'RO', 'DM'], isPrisonUser: true })
     })
 
     test('should filter invalid roles', () => {
@@ -80,7 +82,7 @@ describe('userServiceTest', () => {
         },
       ])
 
-      return expect(service.getAllRoles(user)).resolves.toEqual({ roles: ['CA', 'RO', 'DM'], isPrisonUser: false })
+      return expect(service.getAllRoles(user.token)).resolves.toEqual({ roles: ['CA', 'RO', 'DM'], isPrisonUser: false })
     })
   })
 

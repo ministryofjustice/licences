@@ -1,11 +1,7 @@
-const { TaskState, getOverallState } = require('../config/taskState')
-const { getIn, isEmpty } = require('../../utils/functionalHelpers')
+import { TaskState, getOverallState } from '../config/taskState'
+import { getIn, isEmpty } from '../../utils/functionalHelpers'
 
-module.exports = {
-  getEligibilityState,
-}
-
-function getEligibilityState(licence) {
+export function getEligibilityState(licence) {
   const { exclusion, excluded } = getExclusionState(licence)
   const { crdTime, insufficientTime, insufficientTimeContinue, insufficientTimeStop } = getCrdTimeState(licence)
   const { suitability, unsuitable, unsuitableResult, exceptionalCircumstances } = getSuitabilityState(licence)

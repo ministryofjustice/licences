@@ -1,5 +1,5 @@
 /**
- * @typedef {import("../services/prisonerService").PrisonerService} PrisonerService
+ * @typedef {import("../services/prisonerService").default} PrisonerService
  */
 const formConfig = require('./config/approval')
 const { asyncMiddleware } = require('../utils/middleware')

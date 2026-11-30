@@ -4,7 +4,7 @@ import { asyncMiddleware, LicenceLocals } from '../utils/middleware'
 import logger from '../../log'
 import { isPostApproval } from '../services/config/licenceStage'
 
-import type { PrisonerService } from '../../types/licences'
+import type PrisonerService from '../services/prisonerService'
 import type { LicenceService } from '../services/licenceService'
 import type { ConditionsServiceFactory } from '../services/conditionsService'
 import { Licence, LicenceStage } from '../data/licenceTypes'

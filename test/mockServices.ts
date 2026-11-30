@@ -1,5 +1,6 @@
 import SignInService from '../server/authentication/signInService'
 import { ConditionsServiceFactory, ConditionsService } from '../server/services/conditionsService'
+import PrisonerService from '../server/services/prisonerService'
 import PdfService from '../server/services/pdfService'
 import AuditService from '../server/services/audit/auditService'
 
@@ -68,7 +69,8 @@ export const createConditionsServiceFactoryStub = () =>
     getVersion: jest.fn(),
   }) as unknown as jest.Mocked<ConditionsServiceFactory>
 
-export const createPrisonerServiceStub = () => ({
+export const createPrisonerServiceStub = () =>
+  ({
   getOrganisationContactDetails: jest.fn(),
   getEstablishment: jest.fn(),
   getEstablishmentForPrisoner: jest.fn().mockReturnValue(''),
@@ -77,7 +79,7 @@ export const createPrisonerServiceStub = () => ({
   getPrisonerPersonalDetails: jest.fn().mockReturnValue({ offenderNo: 'A1234AA', firstName: 'fn', lastName: 'ln', dateOfBirth: '1980-01-01' }),
   getDestinations: jest.fn(),
   getDestinationForRole: jest.fn(),
-})
+  }) as unknown as { [K in keyof PrisonerService]: jest.Mock } & PrisonerService
 
 export const createPdfServiceStub = () =>
   ({
@@ -156,4 +158,5 @@ export const createAuditServiceStub = () =>
     logPageViewSuccess: jest.fn(),
     logPageViewFailure: jest.fn(),
     logCaseListView: jest.fn(),
+    logComUsersSearchEvent: jest.fn(),
   }) as unknown as jest.Mocked<AuditService>

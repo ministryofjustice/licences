@@ -40,11 +40,12 @@
   },
   "GET /admin/roUsers": {
     "audit": true,
-    "eventType": "VIEW_RO_USERS"
+    "eventType": "VIEW_COM_USERS"
   },
   "POST /admin/roUsers": {
     "audit": true,
-    "eventType": "CREATE_RO_USER"
+    "customHandler": true,
+    "eventType": "SEARCH_COM_USERS"
   },
   "GET /admin/roUsers/edit/:nomisId": {
     "audit": true,
@@ -133,22 +134,6 @@
   "POST /admin/mailboxes/add": {
     "audit": true,
     "eventType": "CREATE_ADD_MAILBOX"
-  },
-  "GET /admin/jobs": {
-    "audit": true,
-    "eventType": "VIEW_JOBS"
-  },
-  "POST /admin/jobs/cancel": {
-    "audit": true,
-    "eventType": "EDIT_CANCEL_JOB"
-  },
-  "POST /admin/jobs/reschedule": {
-    "audit": true,
-    "eventType": "EDIT_JOB_RESCHEDULE"
-  },
-  "POST /admin/jobs/update": {
-    "audit": true,
-    "eventType": "EDIT_JOB_UPDATE"
   },
   "GET /admin/delius": {
     "audit": true,
