@@ -183,10 +183,6 @@
     "brace-expansion": "5.0.12",
     "proxy-addr": "2.0.8"
   },
-  "bin": {
-    "loadLicences": "./server/loadLicences.js",
-    "saveLicences": "./server/saveLicences.js"
-  },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
     "@scarf/scarf@1.4.0": false,

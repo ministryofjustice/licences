@@ -11,8 +11,8 @@ export default function authInit(userService: UserService, audit: AuditClient) {
       throw new Error('Login error - no acceptable role')
     }
 
-    const { staffId, lastName } = userProfile as { staffId?: string; lastName?: string }
-    const userDetail = staffId || userProfile.username || lastName || 'no user id'
+    const { staffId, lastName, username: userUsername } = userProfile as { staffId?: string; lastName?: string, username?: string }
+    const userDetail = staffId || userUsername || lastName || 'no user id'
     audit.record('LOGIN', userDetail)
 
     return {

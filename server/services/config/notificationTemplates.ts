@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   CA_RETURN: {
     templateId: '7e581130-de71-4b3f-bac0-ce95c0275525',
   },

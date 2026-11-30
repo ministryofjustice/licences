@@ -1,14 +1,13 @@
-module.exports = {
-  statusValues: {
+export const statusValues = {
     release: {
       Yes: [{ approvalStatus: 'APPROVED' }],
     },
     optOut: {
       Yes: [{ approvalStatus: 'OPT_OUT', refusedReason: 'INM_REQUEST' }, { cvlEventType: 'OPT_OUT' }],
     },
-  },
+}
 
-  statusReasonValues: {
+export const statusReasonValues = {
     release: {
       No: {
         addressUnsuitable: [{ approvalStatus: 'REJECTED', refusedReason: 'ADDRESS' }, { cvlEventType: 'REFUSE' }],
@@ -70,5 +69,4 @@ module.exports = {
         riskOfHarm: [{ approvalStatus: 'PRES UNSUIT', refusedReason: 'ROSH_MAPPA' }, { cvlEventType: 'INELIGIBLE' }],
       },
     },
-  },
 }

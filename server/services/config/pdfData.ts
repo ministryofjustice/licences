@@ -330,7 +330,7 @@ const REPORTING = {
   REPORTING_ON,
 }
 
-module.exports = {
+export default {
   hdc_ap_pss: {
     ...VERSION,
     EST_PREMISE,

@@ -1,7 +1,5 @@
-const { LicenceStage } = require('../../data/licenceTypes')
-const { TaskState, anyStarted } = require('../config/taskState')
-
-module.exports = { getStatusLabel }
+import { LicenceStage } from '../../data/licenceTypes'
+import { TaskState, anyStarted } from '../config/taskState'
 
 const status = {
   // active
@@ -37,7 +35,7 @@ const status = {
   bassRequestWithdrawn: { statusLabel: 'CAS2 request withdrawn', activeCase: false },
 }
 
-function getStatusLabel(licenceStatus, role) {
+export function getStatusLabel(licenceStatus, role) {
   // can these things all happen?
   if (
     !licenceStatus ||

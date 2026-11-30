@@ -1,16 +1,23 @@
-const R = require('ramda')
-const moment = require('moment')
-const romanise = require('romannumerals')
-const { isEmpty, mergeWithRight, selectPathsFrom, isYes } = require('../../../utils/functionalHelpers')
-const pdfData = require('../../config/pdfData')
-const config = require('../../../config').default
-const { bassApprovedPremisesRequired, curfewApprovedPremisesRequired } = require('../../licence/curfewAddressState')
+import * as R from 'ramda'
+import moment from 'moment'
+import romanise from 'romannumerals'
+import { isEmpty, mergeWithRight, selectPathsFrom, isYes } from '../../../utils/functionalHelpers'
+import pdfData from '../../config/pdfData'
+import config from '../../../config'
+import { bassApprovedPremisesRequired, curfewApprovedPremisesRequired } from '../../licence/curfewAddressState'
 
-const DEFAULT_PLACEHOLDER = 'N/A'
+interface PdfFieldSpec {
+  paths: string[][]
+  separator?: string
+  noPlaceholder?: boolean
+  group: string
+  required: string
+  displayName: string
+}
 
-module.exports = { formatPdfData, DEFAULT_PLACEHOLDER, pickCurfewAddress, pickCurfewAddressPath, getConditionText }
+export const DEFAULT_PLACEHOLDER = 'N/A'
 
-function formatPdfData(
+export function formatPdfData(
   templateName,
   { licence, prisonerInfo, establishment, pssConditions },
   image,
@@ -40,7 +47,7 @@ function formatPdfData(
 
 function valueOrPlaceholder(dataSelector, placeholder, templateName) {
   const dateNow = moment().format('DD/MM/YYYY')
-  const pdfDataEntries = Object.entries(pdfData[templateName])
+  const pdfDataEntries = Object.entries(pdfData[templateName]) as [string, PdfFieldSpec][]
   return pdfDataEntries.reduce(
     (summary, [key, spec]) => {
       const value = spec.paths.map(dataSelector).filter(R.identity).join(spec.separator)
@@ -65,15 +72,15 @@ function valueOrPlaceholder(dataSelector, placeholder, templateName) {
     {
       values: { CREATION_DATE: dateNow },
       missing: {},
-    }
+    } as { values: Record<string, string>; missing: Record<string, any> }
   )
 }
 
-function pickCurfewAddress(licence) {
+export function pickCurfewAddress(licence) {
   return selectPathsFrom(licence)(pickCurfewAddressPath(licence))
 }
 
-function pickCurfewAddressPath(licence) {
+export function pickCurfewAddressPath(licence) {
   if (curfewApprovedPremisesRequired(licence) && !bassApprovedPremisesRequired(licence)) {
     return ['curfew', 'approvedPremisesAddress']
   }
@@ -131,7 +138,7 @@ function listCounter(start, index) {
 
 const joinIfArray = (value) => (Array.isArray(value) ? value.map((val) => val.trim()).join(', ') : value)
 
-function getConditionText(content, terminator) {
+export function getConditionText(content, terminator) {
   return content
     .map(({ text, variable }) => text || joinIfArray(variable))
     .join('')
