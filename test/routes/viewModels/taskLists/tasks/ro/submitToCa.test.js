@@ -1,4 +1,4 @@
-const roSubmit = require('../../../../../../server/routes/viewModels/taskLists/tasks/ro/submitToCa')
+const roSubmit = require('../../../../../../server/routes/viewModels/taskLists/tasks/ro/submitToCa').default
 
 describe('victim liaison task', () => {
   describe('getLabel', () => {

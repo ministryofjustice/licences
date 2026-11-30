@@ -1,4 +1,4 @@
-const curfewHours = require('../../../../../server/routes/viewModels/taskLists/tasks/curfewHours')
+const curfewHours = require('../../../../../server/routes/viewModels/taskLists/tasks/curfewHours').default
 
 describe('curfew hours task', () => {
   describe('getLabel', () => {

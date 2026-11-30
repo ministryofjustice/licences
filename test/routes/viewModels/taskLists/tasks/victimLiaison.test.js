@@ -1,4 +1,4 @@
-const victimLiaison = require('../../../../../server/routes/viewModels/taskLists/tasks/victimLiaison')
+const victimLiaison = require('../../../../../server/routes/viewModels/taskLists/tasks/victimLiaison').default
 
 describe('victim liaison task', () => {
   describe('getLabel', () => {

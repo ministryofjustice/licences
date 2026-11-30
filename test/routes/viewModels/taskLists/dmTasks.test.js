@@ -1,4 +1,4 @@
-const dmTasks = require('../../../../server/routes/viewModels/taskLists/dmTasks')
+const dmTasks = require('../../../../server/routes/viewModels/taskLists/dmTasks').default
 
 describe('dmTasks', () => {
   const tasks = {}
