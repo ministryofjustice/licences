@@ -1,6 +1,6 @@
 import moment from 'moment'
 import createCaseListService from '../../server/services/caseListService'
-import createCaseListFormatter from '../../server/services/utils/caseListFormatter'
+import CaseListFormatter from '../../server/services/utils/caseListFormatter'
 import { RoService } from '../../server/services/roService'
 import { LicenceClient } from '../../server/data/licenceClient'
 import { StaffDetails } from '../../server/data/deliusClient'
@@ -121,7 +121,7 @@ describe('caseListService', () => {
     licenceClient.getLicences.mockResolvedValue([])
 
     const nomisClientBuilder = jest.fn().mockReturnValue(nomisClient)
-    const caseListFormatter = createCaseListFormatter(licenceClient)
+    const caseListFormatter = new CaseListFormatter(licenceClient)
 
     caseListService = createCaseListService(nomisClientBuilder, roService, licenceClient, caseListFormatter)
   })

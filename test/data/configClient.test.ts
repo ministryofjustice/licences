@@ -118,24 +118,4 @@ describe('configClient', () => {
       expect(values).toEqual(['email1', 'establishment1', 'role1', 'name1'])
     })
   })
-
-  describe('getJobSpec', () => {
-    test('should pass in the correct params', async () => {
-      db.query.mockResolvedValue({ rows: [{}] })
-
-      await configClient.getJobSpec('name')
-
-      const { values } = db.query.mock.calls[0][0]
-      expect(values).toEqual(['name'])
-    })
-  })
-
-  describe('setJobSpec', () => {
-    test('should pass in the correct params', async () => {
-      await configClient.setJobSpec('name', 'spec')
-
-      const { values } = db.query.mock.calls[0][0]
-      expect(values).toEqual(['name', 'spec'])
-    })
-  })
 })

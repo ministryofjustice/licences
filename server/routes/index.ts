@@ -7,7 +7,6 @@ import { Services } from '../services'
 import adminRouter from './admin/admin'
 import manageRolesRouter from './admin/manageRoles'
 import mailboxesAdminRouter from './admin/mailboxes'
-import jobsAdminRouter from './admin/jobs'
 import deliusAdminRouter from './admin/delius'
 import locationsRouter from './admin/locations'
 import warningsRouter from './admin/warnings'
@@ -54,7 +53,6 @@ export default function Index({
                                 formService,
                                 functionalMailboxService,
                                 hdcService,
-                                jobSchedulerService,
                                 lduService,
                                 licenceSearchService,
                                 licenceService,
@@ -89,7 +87,6 @@ export default function Index({
   )
   router.use('/admin/manage-roles/', secureRoute(manageRolesRouter(migrationService), {auditKey: 'USER_MANAGEMENT'}))
   router.use('/admin/mailboxes/', secureRoute(mailboxesAdminRouter({configClient})))
-  router.use('/admin/jobs/', secureRoute(jobsAdminRouter({jobSchedulerService})))
   router.use('/admin/delius/', secureRoute(deliusAdminRouter(roService)))
   router.use('/admin/warnings/', secureRoute(warningsRouter(warningClient), {auditKey: 'WARNINGS'}))
   router.use('/admin/locations/', secureRoute(locationsRouter(lduService), {auditKey: 'LOCATIONS'}))

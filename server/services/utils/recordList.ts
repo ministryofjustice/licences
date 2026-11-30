@@ -1,4 +1,4 @@
-const {
+import {
   getIn,
   addToArray,
   removeFromArray,
@@ -6,9 +6,15 @@ const {
   lastIndex,
   isEmpty,
   lastItem,
-} = require('../../utils/functionalHelpers')
+} from '../../utils/functionalHelpers'
 
-module.exports = ({ licence, path, allowEmpty = false }) => {
+interface RecordListArgs {
+  licence: Record<string, unknown>
+  path: string[]
+  allowEmpty?: boolean
+}
+
+export default function recordList({ licence, path, allowEmpty = false }: RecordListArgs) {
   const records = getIn(licence, path)
 
   if (!allowEmpty && isEmpty(records)) {

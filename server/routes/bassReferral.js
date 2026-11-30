@@ -2,7 +2,7 @@ const { asyncMiddleware } = require('../utils/middleware')
 const createStandardRoutes = require('./routeWorkers/standard')
 const formConfig = require('./config/bassReferral')
 const { getIn, firstItem, mergeWithRight, isYes } = require('../utils/functionalHelpers')
-const recordList = require('../services/utils/recordList')
+const recordList = require('../services/utils/recordList').default
 
 module.exports =
   ({ licenceService, eventService, hdcService }) =>

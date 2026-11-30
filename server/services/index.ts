@@ -4,7 +4,6 @@ import { AuditServiceFactory } from '@ministryofjustice/hmpps-audit-client'
 import logger from '../../log'
 import { UserClient } from '../data/userClient'
 import { ConfigClient } from '../data/configClient'
-import { DbLockingClient } from '../data/dbLockingClient'
 import { AuditClient } from '../data/audit'
 import nomisClientBuilder from '../data/nomisClientBuilder'
 import pdfFormatter from "./utils/pdfFormatter"
@@ -18,9 +17,9 @@ import createCaseListService from "./caseListService"
 import MigrationService from './migrationService'
 import PdfService from './pdfService'
 import FormService from './formService'
-import createCaseListFormatter from './utils/caseListFormatter'
+import CaseListFormatter from './utils/caseListFormatter'
 import UserAdminService from './userAdminService'
-import createUserService from './userService'
+import UserService from './userService'
 import NotificationSender from './notifications/notificationSender'
 import RoNotificationSender from './notifications/roNotificationSender'
 import CaAndDmNotificationSender from './notifications/caAndDmNotificationSender'
@@ -29,12 +28,8 @@ import RoNotificationHandler from './notifications/roNotificationHandler'
 import EventPublisher from './notifications/eventPublisher'
 
 import { RoContactDetailsService } from './roContactDetailsService'
-import createReminderService from './reminderService'
 
-import createNomisPushService from './eventService'
-import createDeadlineService from './deadlineService'
-import createJobSchedulerService from './jobSchedulerService'
-import createNotificationJobs from './jobs/notificationJobs'
+import EventService from './eventService'
 import { buildRestClient, clientCredentialsTokenSource } from '../data/restClientBuilder'
 import { DeliusClient } from '../data/deliusClient'
 import { ProbationTeamsClient } from '../data/probationTeamsClient'
@@ -59,7 +54,6 @@ import config from '../config'
 const licenceClient = new LicenceClient()
 const userClient = new UserClient()
 const configClient = new ConfigClient()
-const dbLockingClient = new DbLockingClient()
 const audit = new AuditClient()
 const activeLduClient = new ActiveLduClient()
 const warningClient = new WarningClient()
@@ -100,7 +94,7 @@ const probationTeamsClient = new ProbationTeamsClient(
 const roService = new RoService(deliusClient, nomisClientBuilder)
 const caService = new CaService(roService, activeLduClient)
 const prisonerService = new PrisonerService(nomisClientBuilder, roService, signInService)
-const caseListFormatter = createCaseListFormatter(licenceClient)
+const caseListFormatter = new CaseListFormatter(licenceClient)
 const caseListService = createCaseListService(nomisClientBuilder, roService, licenceClient, caseListFormatter)
 const pdfService = new PdfService(
   logger,
@@ -112,8 +106,7 @@ const pdfService = new PdfService(
 )
 const formService = new FormService(pdfFormatter, prisonerService, configClient)
 const userAdminService = new UserAdminService(nomisClientBuilder, userClient, probationTeamsClient)
-const userService = createUserService(nomisClientBuilder, signInService, manageUsersApi)
-const deadlineService = createDeadlineService(licenceClient)
+const userService = new UserService(nomisClientBuilder, signInService, manageUsersApi)
 const roContactDetailsService = new RoContactDetailsService(userAdminService, roService, probationTeamsClient)
 const migrationService = new MigrationService(deliusClient, userAdminService, nomisClientBuilder)
 
@@ -153,16 +146,7 @@ const notificationService = new NotificationService(
   eventPublisher
 )
 
-const reminderService = createReminderService(
-  roContactDetailsService,
-  prisonerService,
-  deadlineService,
-  roNotificationSender,
-  config.notifications.activeNotificationTypes
-)
-const eventService = createNomisPushService(nomisClientBuilder, signInService, hdcService)
-const notificationJobs = createNotificationJobs(reminderService, signInService)
-const jobSchedulerService = createJobSchedulerService(dbLockingClient, configClient, notificationJobs)
+const eventService = new EventService(nomisClientBuilder, signInService, hdcService)
 const lduService = new LduService(deliusClient, activeLduClient)
 const functionalMailboxService = new FunctionalMailboxService(deliusClient, probationTeamsClient, audit)
 const licenceSearchService = new LicenceSearchService(licenceClient, signInService, nomisClientBuilder)
@@ -189,7 +173,6 @@ export const services = {
   configClient,
   licenceClient,
   activeLduClient,
-  jobSchedulerService,
   licenceSearchService,
   reportsService,
   roService,
