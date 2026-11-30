@@ -1,19 +1,22 @@
-const authInit = require('../../server/authentication/authInit')
+import authInit from '../../server/authentication/authInit'
+import UserService from '../../server/services/userService'
+import { AuditClient } from '../../server/data/audit'
+
+jest.mock('../../server/services/userService')
+jest.mock('../../server/data/audit')
 
 describe('strategiesTest', () => {
-  let service
-  let done
-
-  const signInService = {}
-  const userService = {}
-  const audit = {}
+  let service: ReturnType<typeof authInit>
+  let done: jest.Mock
+  let userService: jest.Mocked<UserService>
+  let audit: jest.Mocked<AuditClient>
 
   beforeEach(() => {
+    userService = new UserService(undefined, undefined, undefined) as jest.Mocked<UserService>
+    audit = new AuditClient(undefined) as jest.Mocked<AuditClient>
     service = authInit(userService, audit)
     done = jest.fn()
-    signInService.getClientCredentialsTokens = jest.fn().mockReturnValue('cdt')
-    userService.getUserProfile = jest.fn().mockReturnValue({ name: 'someone', role: 'CA', staffId: 'sid' })
-    audit.record = jest.fn()
+    userService.getUserProfile.mockResolvedValue({ name: 'someone', role: 'CA', staffId: 'sid' } as any)
   })
 
   describe('init', () => {

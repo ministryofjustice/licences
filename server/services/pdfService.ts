@@ -2,7 +2,8 @@ import { ConditionsServiceFactory } from './conditionsService'
 import { LicenceRecord, LicenceService } from './licenceService'
 import PrisonerService from './prisonerService'
 
-const versionInfo = require('../utils/versionInfo')
+import versionInfo from '../utils/versionInfo'
+
 const { getIn } = require('../utils/functionalHelpers')
 
 export default class PdfService {

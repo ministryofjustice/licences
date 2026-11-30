@@ -1,6 +1,7 @@
-const logger = require('../../log')
+import type { Request, Response, NextFunction } from 'express'
+import logger from '../../log'
 
-module.exports = function ensureHttps(req, res, next) {
+export default function ensureHttps(req: Request, res: Response, next: NextFunction) {
   if (req.secure) {
     return next()
   }
