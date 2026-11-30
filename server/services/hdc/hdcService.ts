@@ -408,11 +408,3 @@ export class HdcService {
     }
   }
 }
-
-export function createHdcService(
-  hdcClient: HdcClient,
-  licenceService: LicenceService,
-  conditionsServiceFactory: ConditionsServiceFactory
-) {
-  return new HdcService(hdcClient, licenceService, conditionsServiceFactory)
-}

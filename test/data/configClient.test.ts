@@ -1,10 +1,10 @@
 import { ConfigClient } from '../../server/data/configClient'
-import * as dbModule from '../../server/data/dataAccess/db'
+import Db from '../../server/data/dataAccess/db'
 
 jest.mock('../../server/data/dataAccess/db')
 
-const db = dbModule as jest.Mocked<typeof dbModule>
-const configClient = new ConfigClient()
+const db = new Db() as jest.Mocked<Db>
+const configClient = new ConfigClient(db)
 
 beforeEach(() => {
   db.query.mockResolvedValue({ rows: [] })

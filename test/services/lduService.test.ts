@@ -6,7 +6,7 @@ jest.mock('../../server/data/deliusClient')
 jest.mock('../../server/data/activeLduClient')
 
 const deliusClient = new DeliusClient(null) as jest.Mocked<DeliusClient>
-const activeLduClient = new ActiveLduClient() as jest.Mocked<ActiveLduClient>
+const activeLduClient = new ActiveLduClient(undefined) as jest.Mocked<ActiveLduClient>
 
 const probationAreaCode = 'Test1'
 const activeLdus = ['ABC1234', 'DEF345']

@@ -1,10 +1,11 @@
+import type { PoolClient } from 'pg'
 import { ActiveLduClient } from '../../server/data/activeLduClient'
-import * as dbModule from '../../server/data/dataAccess/db'
+import Db from '../../server/data/dataAccess/db'
 
 jest.mock('../../server/data/dataAccess/db')
 
-const db = dbModule as jest.Mocked<typeof dbModule>
-const activeLduClient = new ActiveLduClient()
+const db = new Db() as jest.Mocked<Db>
+const activeLduClient = new ActiveLduClient(db)
 
 afterEach(() => {
   db.query.mockReset()
@@ -56,7 +57,7 @@ describe('Persist and check exitence of LDUs in active_local_delivery_units tabl
   describe('Transaction to delete and insert LDUs in active_local_delivery_units table', () => {
     describe('updateActiveLdu', () => {
       test('should send correct SQLl', async () => {
-        db.inTransaction.mockImplementation((callback) => callback(db))
+        db.inTransaction.mockImplementation((callback) => callback(db as unknown as PoolClient))
         await activeLduClient.updateActiveLdu(probationAreaCode, activeLduCodes)
         const { text, values } = db.query.mock.calls[0][0]
         expect(text).toContain('DELETE FROM active_local_delivery_units WHERE probation_area_code = $1')

@@ -1,5 +1,5 @@
 import format from 'pg-format'
-import * as db from './dataAccess/db'
+import type Db from './dataAccess/db'
 
 export interface Warning {
   id: number
@@ -10,8 +10,10 @@ export interface Warning {
 }
 
 export class WarningClient {
+  constructor(private readonly db: Db) {}
+
   async deleteAll(): Promise<void> {
-    await db.query(`delete from warnings`)
+    await this.db.query(`delete from warnings`)
   }
 
   async raiseWarning(bookingId: number, code: string, message: string): Promise<void> {
@@ -20,7 +22,7 @@ export class WarningClient {
       ON CONFLICT (booking_id, code) where acknowledged = false DO NOTHING`,
       values: [bookingId, code, message],
     }
-    await db.query(query)
+    await this.db.query(query)
   }
 
   async acknowledgeWarnings(errorIds: number[]): Promise<number> {
@@ -28,7 +30,7 @@ export class WarningClient {
       text: format(`UPDATE warnings SET acknowledged = true WHERE id in (%L)`, errorIds),
     }
 
-    const { rowCount } = await db.query(query)
+    const { rowCount } = await this.db.query(query)
     return rowCount
   }
 
@@ -44,7 +46,7 @@ export class WarningClient {
       ORDER BY timestamp DESC
       LIMIT 500`,
     }
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
     return rows
   }
 
@@ -60,7 +62,7 @@ export class WarningClient {
       ORDER BY timestamp DESC
       LIMIT 500`,
     }
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
     return rows
   }
 }

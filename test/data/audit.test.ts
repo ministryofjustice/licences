@@ -1,11 +1,11 @@
 import moment from 'moment'
 import { AuditClient } from '../../server/data/audit'
-import * as dbModule from '../../server/data/dataAccess/db'
+import Db from '../../server/data/dataAccess/db'
 
 jest.mock('../../server/data/dataAccess/db')
 
-const db = dbModule as jest.Mocked<typeof dbModule>
-const audit = new AuditClient()
+const db = new Db() as jest.Mocked<Db>
+const audit = new AuditClient(db)
 
 afterEach(() => {
   db.query.mockReset()

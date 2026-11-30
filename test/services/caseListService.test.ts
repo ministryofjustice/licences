@@ -13,7 +13,7 @@ describe('caseListService', () => {
   let nomisClient
   let caseListService
   const roService = new RoService(null, null) as jest.Mocked<RoService>
-  const licenceClient = new LicenceClient() as jest.Mocked<LicenceClient>
+  const licenceClient = new LicenceClient(undefined) as jest.Mocked<LicenceClient>
 
   const roPrisoners = [{ bookingId: 'A' }, { bookingId: 'B' }, { bookingId: 'C' }]
 

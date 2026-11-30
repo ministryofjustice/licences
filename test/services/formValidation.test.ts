@@ -1,5 +1,5 @@
 import moment from 'moment'
-import { createLicenceService } from '../../server/services/licenceService'
+import { LicenceService } from '../../server/services/licenceService'
 
 import { crdTime, exceptionalCircumstances, excluded, suitability } from '../../server/routes/config/eligibility'
 import riskConfig from '../../server/routes/config/risk'
@@ -26,7 +26,7 @@ import { licenceDetails } from '../../server/routes/config/vary'
 import { CurfewAddress, Licence, LicenceStage, RiskManagement } from '../../server/data/licenceTypes'
 
 describe('validation', () => {
-  const service = createLicenceService(null)
+  const service = new LicenceService(null)
 
   describe('validateForm', () => {
     describe('eligibility', () => {

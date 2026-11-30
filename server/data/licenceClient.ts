@@ -1,4 +1,4 @@
-import * as db from './dataAccess/db'
+import type Db from './dataAccess/db'
 import {
   ApprovedLicenceVersion,
   CaseWithApprovedVersion,
@@ -10,35 +10,16 @@ import {
 } from './licenceClientTypes'
 import { Licence, LicenceStage } from './licenceTypes'
 
-async function updateVersion(bookingId, postRelease = false): Promise<void> {
-  const version = postRelease ? 'vary_version' : 'version'
-  const query = {
-    text: `UPDATE v_licences_excluding_deleted SET ${version} = ${version} + 1
-               WHERE booking_id = $1 and ${version} in (
-                SELECT max(${version})
-                FROM v_licence_versions_excluding_deleted
-                WHERE booking_id = $1);`,
-    values: [bookingId],
-  }
-  await db.query(query)
-}
-
-async function softDeleteVersions(bookingId): Promise<void> {
-  const query = {
-    text: 'UPDATE v_licence_versions_excluding_deleted SET deleted_at = current_timestamp where booking_id = $1 and deleted_at is null;',
-    values: [bookingId],
-  }
-  await db.query(query)
-}
-
 export class LicenceClient {
+  constructor(private readonly db: Db) {}
+
   deleteAll() {
-    return db.query(`delete from licences where booking_id != 1200635;
+    return this.db.query(`delete from licences where booking_id != 1200635;
         delete from licence_versions where booking_id != 1200635`)
   }
 
   deleteAllTest() {
-    return db.query(`delete from licences where booking_id < 23 or booking_id = '1200635';
+    return this.db.query(`delete from licences where booking_id < 23 or booking_id = '1200635';
           delete from licence_versions where booking_id < 23 or booking_id = '1200635'`)
   }
 
@@ -55,7 +36,7 @@ export class LicenceClient {
                    where l.booking_id in (${bookingIds.map((id) => `'${id}'`).join(',')})`,
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
     return rows
   }
 
@@ -75,7 +56,7 @@ export class LicenceClient {
       values: [idStart, idEnd, version],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     return rows
   }
@@ -86,7 +67,7 @@ export class LicenceClient {
       values: [bookingId],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     if (rows) {
       return rows[0]
@@ -101,7 +82,7 @@ export class LicenceClient {
       values: [bookingId],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     if (rows) {
       return rows[0]
@@ -117,7 +98,7 @@ export class LicenceClient {
       values: [bookingId],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     if (rows && rows[0]) {
       return rows[0]
@@ -139,7 +120,7 @@ export class LicenceClient {
       values: [bookingId, prisonNumber, licence, stage, version, varyVersion],
     }
 
-    await db.query(query)
+    await this.db.query(query)
   }
 
   async updateLicence(bookingId: number, licence: Licence = {}, postRelease: boolean = false): Promise<void> {
@@ -148,8 +129,8 @@ export class LicenceClient {
       values: [licence, bookingId],
     }
 
-    await db.query(query)
-    return updateVersion(bookingId, postRelease)
+    await this.db.query(query)
+    return this.updateVersion(bookingId, postRelease)
   }
 
   async updateSection(section, bookingId: number, object, postRelease: boolean = false) {
@@ -160,8 +141,8 @@ export class LicenceClient {
       values: [path, object, bookingId],
     }
 
-    await db.query(query)
-    return updateVersion(bookingId, postRelease)
+    await this.db.query(query)
+    return this.updateVersion(bookingId, postRelease)
   }
 
   async updateStage(bookingId: number, stage): Promise<void> {
@@ -170,7 +151,7 @@ export class LicenceClient {
       values: [stage, bookingId],
     }
 
-    await db.query(query)
+    await this.db.query(query)
   }
 
   async getDeliusIds(nomisUserName): Promise<DeliusIds[]> {
@@ -179,7 +160,7 @@ export class LicenceClient {
       values: [nomisUserName],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
     return rows
   }
 
@@ -191,7 +172,7 @@ export class LicenceClient {
       values: [template, bookingId],
     }
 
-    return db.query(query)
+    return this.db.query(query)
   }
 
   async getLicencesInStageBetweenDates(stage, from, upto) {
@@ -201,7 +182,7 @@ export class LicenceClient {
       values: [stage, from, upto],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
     return rows
   }
 
@@ -212,7 +193,7 @@ export class LicenceClient {
       values: [stage, upto],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
     return rows
   }
 
@@ -226,7 +207,7 @@ export class LicenceClient {
       values: [stage],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
     return rows
   }
 
@@ -236,7 +217,7 @@ export class LicenceClient {
       values: [stage],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
     return rows
   }
 
@@ -249,7 +230,7 @@ export class LicenceClient {
       values: [additionalConditionsVersion, bookingId],
     }
 
-    await db.query(query)
+    await this.db.query(query)
   }
 
   async setStandardConditionsVersion(
@@ -263,7 +244,7 @@ export class LicenceClient {
       values: [standardConditionsVersion, bookingId],
     }
 
-    await db.query(query)
+    await this.db.query(query)
   }
 
   // eslint-disable-next-line camelcase
@@ -274,16 +255,37 @@ export class LicenceClient {
       values: [licence_in_cvl, bookingId],
     }
 
-    await db.query(query)
+    await this.db.query(query)
   }
 
   async softDeleteLicence(bookingId: number): Promise<void> {
-    await db.inTransaction(async (client) => {
+    await this.db.inTransaction(async (client) => {
       await client.query({
         text: 'UPDATE v_licences_excluding_deleted SET deleted_at = current_timestamp where booking_id = $1 and deleted_at is null;',
         values: [bookingId],
       })
-      return softDeleteVersions(bookingId)
+      return this.softDeleteVersions(bookingId)
     })
+  }
+
+  private async updateVersion(bookingId, postRelease = false): Promise<void> {
+    const version = postRelease ? 'vary_version' : 'version'
+    const query = {
+      text: `UPDATE v_licences_excluding_deleted SET ${version} = ${version} + 1
+                 WHERE booking_id = $1 and ${version} in (
+                  SELECT max(${version})
+                  FROM v_licence_versions_excluding_deleted
+                  WHERE booking_id = $1);`,
+      values: [bookingId],
+    }
+    await this.db.query(query)
+  }
+
+  private async softDeleteVersions(bookingId): Promise<void> {
+    const query = {
+      text: 'UPDATE v_licence_versions_excluding_deleted SET deleted_at = current_timestamp where booking_id = $1 and deleted_at is null;',
+      values: [bookingId],
+    }
+    await this.db.query(query)
   }
 }

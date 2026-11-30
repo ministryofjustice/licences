@@ -6,7 +6,7 @@ jest.mock('../../server/data/licenceClient')
 jest.mock('../../server/authentication/signInService')
 
 let licenceSearchService: LicenceSearchService
-const licenceClient = new LicenceClient() as jest.Mocked<LicenceClient>
+const licenceClient = new LicenceClient(undefined) as jest.Mocked<LicenceClient>
 const signInService = new SignInService(null) as jest.Mocked<SignInService>
 let nomisClient
 let nomisClientBuilder

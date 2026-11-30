@@ -14,7 +14,7 @@ describe('notificationSender', () => {
   beforeEach(() => {
     notifyClient = new NotifyClient('dummy-key') as jest.Mocked<NotifyClient>
     notifyClient.sendEmail.mockResolvedValue({} as never)
-    audit = new AuditClient() as jest.Mocked<AuditClient>
+    audit = new AuditClient(undefined) as jest.Mocked<AuditClient>
     audit.record.mockResolvedValue()
 
     service = new NotificationSender(notifyClient, audit, 'dummy-key')
