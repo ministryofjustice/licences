@@ -19,7 +19,7 @@ import PdfService from './pdfService'
 import FormService from './formService'
 import createCaseListFormatter from './utils/caseListFormatter'
 import UserAdminService from './userAdminService'
-import createUserService from './userService'
+import UserService from './userService'
 import NotificationSender from './notifications/notificationSender'
 import RoNotificationSender from './notifications/roNotificationSender'
 import CaAndDmNotificationSender from './notifications/caAndDmNotificationSender'
@@ -106,7 +106,7 @@ const pdfService = new PdfService(
 )
 const formService = new FormService(pdfFormatter, prisonerService, configClient)
 const userAdminService = new UserAdminService(nomisClientBuilder, userClient, probationTeamsClient)
-const userService = createUserService(nomisClientBuilder, signInService, manageUsersApi)
+const userService = new UserService(nomisClientBuilder, signInService, manageUsersApi)
 const roContactDetailsService = new RoContactDetailsService(userAdminService, roService, probationTeamsClient)
 const migrationService = new MigrationService(deliusClient, userAdminService, nomisClientBuilder)
 
