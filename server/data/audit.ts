@@ -40,7 +40,7 @@ export class AuditClient {
     return this.db.query(`delete from audit`)
   }
 
-  record(key: string, user: string, data: object): Promise<void> {
+  record(key: string, user: string, data?: object): Promise<void> {
     if (!keys.includes(key)) {
       throw new Error(`Unknown audit key: ${key}`)
     }

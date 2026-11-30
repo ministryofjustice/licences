@@ -21,7 +21,7 @@ import config from './config'
 import setUpHealthChecks from './utils/setUpHealthChecks'
 
 import logger from '../log'
-import auth from './authentication/auth'
+import * as auth from './authentication/auth'
 import utilsRouter from './routes/utils'
 import { GotenbergClient } from './data/gotenbergClient'
 import { createRedisClient } from './data/redisClient'

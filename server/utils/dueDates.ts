@@ -1,23 +1,17 @@
-/** @type {any} */
-const moment = require('moment-business-days')
-const config = require('../config').default
+import moment from 'moment-business-days'
+import config from '../config'
 
 const {
   notifications: { dueDateFormat, roNewCaseWorkingDays, roNewCaseTodayCutOff }
 } = config
 
-module.exports = {
-  getRoCaseDueDate,
-  getRoNewCaseDueDate,
-}
-
 const holidaysLocalName = 'holidaysLocale'
 
-function getRoNewCaseDueDate() {
+export function getRoNewCaseDueDate() {
   return addRoWorkingDays(moment().locale(holidaysLocalName))
 }
 
-function getRoCaseDueDate(startMoment) {
+export function getRoCaseDueDate(startMoment) {
   if (!moment.isMoment(startMoment)) {
     return null
   }
