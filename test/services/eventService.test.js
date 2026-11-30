@@ -351,6 +351,16 @@ describe('eventService', () => {
         cvlEvent: { eventType: 'REFUSE', reason: 'insufficientTime' }
       },
       {
+        example: 'Refuse reason - noAvailableAddress',
+        data: { type: 'refuseReason', status: 'No', reason: ['noAvailableAddress'] },
+        cvlEvent: { eventType: 'REFUSE', reason: 'noAvailableAddress' }
+      },
+      {
+        example: 'Refuse reason - outOfTime',
+        data: { type: 'refuseReason', status: 'No', reason: ['outOfTime'] },
+        cvlEvent: { eventType: 'REFUSE', reason: 'outOfTime' }
+      },
+      {
         example: 'Postpone - investigation',
         data: { type: 'postpone', status: 'Yes', reason: ['investigation' ]},
         cvlEvent: { eventType: 'POSTPONE', reason: 'investigation' }
