@@ -1,19 +1,13 @@
-const request = require('supertest')
-const { mockAudit } = require('../mockClients')
-const { appSetup, testFormPageGets } = require('../supertestSetup')
+import request from 'supertest'
+import { mockAudit } from '../mockClients'
+import { appSetup, testFormPageGets } from '../supertestSetup'
 
-const {
-  createPrisonerServiceStub,
-  createLicenceServiceStub,
-  createSignInServiceStub,
-  createNomisPushServiceStub,
-  createAuditServiceStub,
-} = require('../mockServices')
+import { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createNomisPushServiceStub, createAuditServiceStub } from '../mockServices'
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
-const createRoute = require('../../server/routes/eligibility').default
-const formConfig = require('../../server/routes/config/eligibility')
-const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
+import standardRouter from '../../server/routes/routeWorkers/standardRouter'
+import createRoute from '../../server/routes/eligibility'
+import * as formConfig from '../../server/routes/config/eligibility'
+import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTokenVerifier'
 
 describe('/hdc/eligibility', () => {
   describe('eligibility routes', () => {
@@ -438,7 +432,7 @@ describe('/hdc/eligibility', () => {
   })
 })
 
-function createApp({ licenceServiceStub = null, eventServiceStub = null }, user, config = {}) {
+function createApp({ licenceServiceStub = null, eventServiceStub = null }, user?, config = {}) {
   const auditService = createAuditServiceStub()
   const prisonerService = createPrisonerServiceStub()
   const licenceService = licenceServiceStub || createLicenceServiceStub()

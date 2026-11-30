@@ -1,6 +1,6 @@
-const request = require('supertest')
-const defaultRoute = require('../../server/routes/default').default
-const { startRoute } = require('../supertestSetup')
+import request from 'supertest'
+import defaultRoute from '../../server/routes/default'
+import { startRoute } from '../supertestSetup'
 
 describe('GET /', () => {
   test('redirects to caselist for normal users', () => {

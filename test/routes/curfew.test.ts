@@ -1,21 +1,14 @@
-const request = require('supertest')
-const { mockAudit } = require('../mockClients')
-const { appSetup, testFormPageGets } = require('../supertestSetup')
+import request from 'supertest'
+import { mockAudit } from '../mockClients'
+import { appSetup, testFormPageGets } from '../supertestSetup'
 
-const {
-  createPrisonerServiceStub,
-  createLicenceServiceStub,
-  createSignInServiceStub,
-  createNomisPushServiceStub,
-  createHdcServiceStub,
-  createAuditServiceStub,
-} = require('../mockServices')
-const { validate } = require('../../server/services/utils/formValidation')
+import { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createNomisPushServiceStub, createHdcServiceStub, createAuditServiceStub } from '../mockServices'
+import { validate } from '../../server/services/utils/formValidation'
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
-const createRoute = require('../../server/routes/curfew').default
-const formConfig = require('../../server/routes/config/curfew')
-const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
+import standardRouter from '../../server/routes/routeWorkers/standardRouter'
+import createRoute from '../../server/routes/curfew'
+import * as formConfig from '../../server/routes/config/curfew'
+import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTokenVerifier'
 
 describe('/hdc/curfew', () => {
   describe('curfew routes', () => {

@@ -1,21 +1,14 @@
-const request = require('supertest')
-const { mockAudit } = require('../mockClients')
-const getLicenceStatus = require('../../server/services/licence/licenceStatus')
+import request from 'supertest'
+import { mockAudit } from '../mockClients'
+import getLicenceStatus from '../../server/services/licence/licenceStatus'
 
-const { appSetup } = require('../supertestSetup')
+import { appSetup } from '../supertestSetup'
 
-const {
-  createLicenceServiceStub,
-  createPrisonerServiceStub,
-  createConditionsServiceStub,
-  createSignInServiceStub,
-  createConditionsServiceFactoryStub,
-  createAuditServiceStub,
-} = require('../mockServices')
+import { createLicenceServiceStub, createPrisonerServiceStub, createConditionsServiceStub, createSignInServiceStub, createConditionsServiceFactoryStub, createAuditServiceStub } from '../mockServices'
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
-const createRoute = require('../../server/routes/review')
-const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
+import standardRouter from '../../server/routes/routeWorkers/standardRouter'
+import createRoute from '../../server/routes/review'
+import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTokenVerifier'
 
 const prisonerService = createPrisonerServiceStub()
 const conditionsService = createConditionsServiceStub()

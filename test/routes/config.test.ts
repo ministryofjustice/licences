@@ -53,7 +53,7 @@ describe('hdcInCvlNationalRoleOut Config', () => {
       throw new Error('Config was not loaded')
     }
 
-    return /** @type {any} */ (config)
+    return config as any
   }
 
   it('should be active when the rollout date is in the past', () => {
@@ -138,7 +138,7 @@ describe('progressionModelPolicyStartDate Config', () => {
       throw new Error('Config was not loaded')
     }
 
-    return /** @type {any} */ (config)
+    return config as any
   }
 
   it('should be active when the policy start date is in the past', () => {

@@ -1,13 +1,13 @@
-const request = require('supertest')
-const { mockAudit } = require('../mockClients')
-const { appSetup, users } = require('../supertestSetup')
+import request from 'supertest'
+import { mockAudit } from '../mockClients'
+import { appSetup, users } from '../supertestSetup'
 
-const { createLicenceServiceStub, createPrisonerServiceStub, createSignInServiceStub, createAuditServiceStub} = require('../mockServices')
+import { createLicenceServiceStub, createPrisonerServiceStub, createSignInServiceStub, createAuditServiceStub } from '../mockServices'
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
-const createRoute = require('../../server/routes/send').default
-const transitionsForDestinations = require('../../server/services/notifications/transitionsForDestinations').default
-const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
+import standardRouter from '../../server/routes/routeWorkers/standardRouter'
+import createRoute from '../../server/routes/send'
+import transitionsForDestinations from '../../server/services/notifications/transitionsForDestinations'
+import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTokenVerifier'
 
 describe('send', () => {
   let notificationService
@@ -369,7 +369,7 @@ describe('send', () => {
 
 function createApp(
   { prisonerServiceStub = null, notificationServiceStub = null, hdcServiceStub = null, licenceServiceStub = null },
-  user
+  user?
 ) {
   const auditService = createAuditServiceStub()
   const prisonerService = prisonerServiceStub || createPrisonerServiceStub()

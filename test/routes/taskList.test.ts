@@ -1,21 +1,13 @@
-const request = require('supertest')
-const { mockAudit } = require('../mockClients')
-const { appSetup } = require('../supertestSetup')
-const config = require('../../server/config').default
+import request from 'supertest'
+import { mockAudit } from '../mockClients'
+import { appSetup } from '../supertestSetup'
+import config from '../../server/config'
 
-const {
-  createPrisonerServiceStub,
-  createLicenceServiceStub,
-  createSignInServiceStub,
-  createCaServiceStub,
-  createHdcServiceStub,
-  createRoServiceStub,
-  createAuditServiceStub,
-} = require('../mockServices')
+import { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createCaServiceStub, createHdcServiceStub, createRoServiceStub, createAuditServiceStub } from '../mockServices'
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
-const createRoute = require('../../server/routes/taskList')
-const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
+import standardRouter from '../../server/routes/routeWorkers/standardRouter'
+import createRoute from '../../server/routes/taskList'
+import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTokenVerifier'
 
 const prisonerInfoResponse = {
   bookingId: 1,
@@ -1268,8 +1260,8 @@ describe('GET /image/:imageId', () => {
   })
 })
 
-function createApp({ licenceServiceStub, prisonerServiceStub, caServiceStub, audit = mockAudit() }, user,
-                   roServiceStub, hdcServiceStub) {
+function createApp({ licenceServiceStub, prisonerServiceStub, caServiceStub, audit = mockAudit() }, user?,
+                   roServiceStub?, hdcServiceStub?) {
   const auditService = createAuditServiceStub()
   const prisonerService = prisonerServiceStub || createPrisonerServiceStub()
   const licenceService = licenceServiceStub || createLicenceServiceStub()

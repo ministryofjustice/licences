@@ -191,7 +191,7 @@ describe('/hdc/licenceConditions', () => {
             expect(licenceService.update).toHaveBeenCalledWith({
               bookingId: '1',
               originalLicence: { licence: { key: 'value' }, versionDetails: { additional_conditions_version: 1 } },
-             // eslint-disable-next-line import/namespace
+
               config: formConfig[route.formName],
               userInput: route.body,
               licenceSection: 'licenceConditions',
@@ -227,7 +227,7 @@ describe('/hdc/licenceConditions', () => {
                   additional_conditions_version: 1,
                 },
               },
-              // eslint-disable-next-line import/namespace
+
               config: formConfig[route.formName],
               userInput: route.body,
               licenceSection: 'licenceConditions',

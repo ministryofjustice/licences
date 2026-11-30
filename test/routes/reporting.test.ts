@@ -1,12 +1,12 @@
-const request = require('supertest')
-const { mockAudit } = require('../mockClients')
-const { appSetup } = require('../supertestSetup')
-const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
-const { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createAuditServiceStub} = require('../mockServices')
-const { validate } = require('../../server/services/utils/formValidation')
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
-const createRoute = require('../../server/routes/reporting').default
-const formConfig = require('../../server/routes/config/reporting')
+import request from 'supertest'
+import { mockAudit } from '../mockClients'
+import { appSetup } from '../supertestSetup'
+import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTokenVerifier'
+import { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createAuditServiceStub } from '../mockServices'
+import { validate } from '../../server/services/utils/formValidation'
+import standardRouter from '../../server/routes/routeWorkers/standardRouter'
+import createRoute from '../../server/routes/reporting'
+import * as formConfig from '../../server/routes/config/reporting'
 
 describe('/hdc/reporting', () => {
   describe('routes', () => {
