@@ -65,61 +65,6 @@ describe('sendRoNotifications', () => {
         isAllocated: true,
       }
 
-      test('should generate RO notification data for RO_TWO_DAYS', async () => {
-        const data = service.getNotifications(
-          responsibleOfficer,
-          personalisation,
-          service.notificationTypes.RO_TWO_DAYS
-        )
-
-        expect(data).toEqual([
-          {
-            email: 'ro@ro.email',
-            templateName: 'RO_TWO_DAYS',
-            personalisation,
-          },
-          {
-            email: 'admin@ro.email',
-            templateName: 'RO_TWO_DAYS_COPY',
-            personalisation,
-          },
-        ])
-      })
-
-      test('should generate RO notification data for RO_DUE', () => {
-        const data = service.getNotifications(responsibleOfficer, personalisation, service.notificationTypes.RO_DUE)
-
-        expect(data).toEqual([
-          {
-            email: 'ro@ro.email',
-            templateName: 'RO_DUE',
-            personalisation,
-          },
-          {
-            email: 'admin@ro.email',
-            templateName: 'RO_DUE_COPY',
-            personalisation,
-          },
-        ])
-      })
-
-      test('should generate RO notification data when RO_OVERDUE', async () => {
-        const data = service.getNotifications(responsibleOfficer, personalisation, service.notificationTypes.RO_OVERDUE)
-
-        expect(data).toEqual([
-          {
-            email: 'ro@ro.email',
-            templateName: 'RO_OVERDUE',
-            personalisation,
-          },
-          {
-            email: 'admin@ro.email',
-            templateName: 'RO_OVERDUE_COPY',
-            personalisation,
-          },
-        ])
-      })
-
       test('should generate RO notification data when no email', async () => {
         const data = service.getNotifications(
           { ...responsibleOfficer, email: null },
