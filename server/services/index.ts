@@ -12,7 +12,7 @@ import { ActiveLduClient } from '../data/activeLduClient'
 import { WarningClient } from '../data/warningClient'
 import SignInService from '../authentication/signInService'
 import { createLicenceService } from "./licenceService"
-import { createPrisonerService } from "./prisonerService"
+import PrisonerService from './prisonerService'
 import { ConditionsServiceFactory } from "./conditionsService"
 import createCaseListService from "./caseListService"
 import MigrationService from './migrationService'
@@ -99,7 +99,7 @@ const probationTeamsClient = new ProbationTeamsClient(
 
 const roService = new RoService(deliusClient, nomisClientBuilder)
 const caService = new CaService(roService, activeLduClient)
-const prisonerService = createPrisonerService(nomisClientBuilder, roService, signInService)
+const prisonerService = new PrisonerService(nomisClientBuilder, roService, signInService)
 const caseListFormatter = createCaseListFormatter(licenceClient)
 const caseListService = createCaseListService(nomisClientBuilder, roService, licenceClient, caseListFormatter)
 const pdfService = new PdfService(

@@ -1,5 +1,5 @@
 /**
- * @typedef {import("../../services/prisonerService").PrisonerService} PrisonerService
+ * @typedef {import("../../services/prisonerService").default} PrisonerService
  * @typedef {import("../../authentication/tokenverifier/TokenVerifier")} TokenVerifier
  */
 const express = require('express')

@@ -3,7 +3,7 @@
  * @typedef {import("../../types/licences").Result<T>} Result
  */
 /**
- * @typedef {import("../services/prisonerService").PrisonerService} PrisonerService
+ * @typedef {import("../services/prisonerService").default} PrisonerService
  * @typedef {import("../services/roContactDetailsService").RoContactDetailsService} RoContactDetailsService
  * @typedef {import("../../types/licences").ResponsibleOfficerAndContactDetails} ResponsibleOfficerAndContactDetails
  * @typedef {import("../services/notifications/roNotificationSender").default} RoNotificationSender

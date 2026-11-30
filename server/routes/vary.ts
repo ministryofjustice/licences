@@ -3,7 +3,7 @@ import createStandardRoutes from './routeWorkers/standard'
 import { firstItem, getFieldName, getIn, isEmpty, lastItem, pickBy, selectPathsFrom } from '../utils/functionalHelpers'
 import formConfig from './config/vary'
 import { LicenceService } from '../services/licenceService'
-import { PrisonerService } from '../../types/licences'
+import type PrisonerService from '../services/prisonerService'
 import { Licence } from '../data/licenceTypes'
 import { pickCurfewAddress } from '../services/utils/pdfFormatter'
 
@@ -106,7 +106,7 @@ export const varyRouter =
         bookingId,
       })
     }
-    
+
     router.get('/varyInCvl/:bookingId', getVaryForm('varyInCvl', []))
 
     router.get('/address/:bookingId', getVaryForm('varyAddress', ['proposedAddress', 'curfewAddress']))

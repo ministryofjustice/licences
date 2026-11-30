@@ -9,7 +9,8 @@ import type { LicenceService } from '../licenceService'
 import type { WarningClient } from '../../data/warningClient'
 import type { DeliusClient } from '../../data/deliusClient'
 import type { SendArgs } from './notificationService'
-import type { Error, PrisonerService, ResponsibleOfficerAndContactDetails, Result } from '../../../types/licences'
+import type PrisonerService from '../prisonerService'
+import type { Error, ResponsibleOfficerAndContactDetails, Result } from '../../../types/licences'
 
 interface RoAndPrison {
   prison: string

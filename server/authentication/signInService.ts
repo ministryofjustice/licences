@@ -15,7 +15,7 @@ const timeoutSpec = {
 export = class SignInService {
   constructor(private readonly tokenStore: TokenStore) {}
 
-  async getClientCredentialsTokens(username) {
+  async getClientCredentialsTokens(username?: string) {
     const key = username || '%ANONYMOUS%'
 
     const token = await this.tokenStore.getToken(key)
