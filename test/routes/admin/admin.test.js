@@ -2,7 +2,7 @@ const request = require('supertest')
 
 const { startRoute } = require('../../supertestSetup')
 
-const createAdminRoute = require('../../../server/routes/admin/admin')
+const createAdminRoute = require('../../../server/routes/admin/admin').default
 
 describe('/', () => {
   describe('GET /admin/', () => {

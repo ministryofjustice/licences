@@ -3,7 +3,7 @@ const request = require('supertest')
 const { startRoute } = require('../../supertestSetup')
 const { createLduServiceStub } = require('../../mockServices')
 
-const createAdminRoute = require('../../../server/routes/admin/locations')
+const createAdminRoute = require('../../../server/routes/admin/locations').default
 
 describe('/locations', () => {
   const probationAreas = [

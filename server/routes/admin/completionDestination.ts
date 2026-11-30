@@ -1,6 +1,8 @@
+import type { Router } from 'express'
+
 const { asyncMiddleware, authorisationMiddleware } = require('../../utils/middleware')
 
-export = (licenceService, signInService, prisonerService, audit) => (router) => {
+export = (licenceService, signInService, prisonerService, audit) => (router: Router) => {
   router.use(authorisationMiddleware)
 
   router.get(

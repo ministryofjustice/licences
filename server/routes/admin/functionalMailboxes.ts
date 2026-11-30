@@ -1,3 +1,4 @@
+import type { Router } from 'express'
 import * as R from 'ramda'
 import Joi from 'joi'
 import { asyncMiddleware, authorisationMiddleware } from '../../utils/middleware'
@@ -46,7 +47,7 @@ export const validateProbationTeamFmb = (probationAreaCode, lduCode, teamCode, f
     }
   )
 
-export const functionalMailboxRouter = (functionalMailboxService: FunctionalMailboxService) => (router) => {
+export const functionalMailboxRouter = (functionalMailboxService: FunctionalMailboxService) => (router: Router) => {
   router.use(authorisationMiddleware)
 
   router.get(

@@ -2,7 +2,7 @@ const request = require('supertest')
 
 const { startRoute } = require('../../supertestSetup')
 
-const createAdminRoute = require('../../../server/routes/admin/licenceSearch')
+const createAdminRoute = require('../../../server/routes/admin/licenceSearch').default
 
 describe('/licenceSearch/', () => {
   let licenceSearchService

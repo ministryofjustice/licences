@@ -1,13 +1,14 @@
+import type { Router } from 'express'
 /**
  * @typedef {import("../../services/roService").RoService} RoService
  */
-const logger = require('../../../log')
-const { asyncMiddleware, authorisationMiddleware } = require('../../utils/middleware')
+import logger from '../../../log'
+import { asyncMiddleware, authorisationMiddleware } from '../../utils/middleware'
 
 /**
  * @param {RoService} roService
  */
-module.exports = (roService) => (router) => {
+export default (roService) => (router: Router) => {
   router.use(authorisationMiddleware)
 
   router.get(

@@ -1,9 +1,9 @@
-const { asyncMiddleware, authorisationMiddleware } = require('../../utils/middleware')
-const { firstItem } = require('../../utils/functionalHelpers')
+import type { Router, RequestHandler } from 'express'
+import { asyncMiddleware, authorisationMiddleware } from '../../utils/middleware'
+import { firstItem } from '../../utils/functionalHelpers'
 
-module.exports =
-  ({ auditService, userAdminService, signInService, migrationService }) =>
-  (router, audited) => {
+export default ({ auditService, userAdminService, signInService, migrationService }) =>
+  (router: Router, audited: RequestHandler) => {
     router.use(authorisationMiddleware)
 
     router.get(
