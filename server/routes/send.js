@@ -2,7 +2,7 @@
  * @typedef {import("../services/prisonerService").default} PrisonerService
  */
 const { asyncMiddleware } = require('../utils/middleware')
-const transitionsForDestinations = require('../services/notifications/transitionsForDestinations')
+const transitionsForDestinations = require('../services/notifications/transitionsForDestinations').default
 
 /**
  * @param {object} args

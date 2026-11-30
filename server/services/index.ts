@@ -6,7 +6,7 @@ import { UserClient } from '../data/userClient'
 import { ConfigClient } from '../data/configClient'
 import { AuditClient } from '../data/audit'
 import nomisClientBuilder from '../data/nomisClientBuilder'
-import pdfFormatter from "./utils/pdfFormatter"
+import * as pdfFormatter from './utils/pdfFormatter'
 import { ActiveLduClient } from '../data/activeLduClient'
 import { WarningClient } from '../data/warningClient'
 import SignInService from '../authentication/signInService'

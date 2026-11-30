@@ -1,4 +1,4 @@
-const EventPublisher = require('../../../server/services/notifications/eventPublisher')
+const EventPublisher = require('../../../server/services/notifications/eventPublisher').default
 
 describe('EventPublisher', () => {
   const submissionTarget = { some: 'target' }

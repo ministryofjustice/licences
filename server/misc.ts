@@ -1,5 +1,5 @@
 /* eslint-disable no-param-reassign */
-function flattenObject(source, target, prefix) {
+function flattenObject(source: object, target: object, prefix: string) {
   if (prefix.split('_').length > 3) {
     // Don't go on for ever...
     return
@@ -15,8 +15,8 @@ function flattenObject(source, target, prefix) {
   })
 }
 
-exports.flattenMeta = function flattenMeta(...meta) {
-  const flat = {}
+export function flattenMeta(...meta: any[]) {
+  const flat: Record<string | number, unknown> = {}
   meta.forEach((item, i) => {
     if (typeof item === 'object') {
       Object.entries(item || {}).forEach(([prop, val]) => {
