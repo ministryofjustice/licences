@@ -308,7 +308,7 @@ describe('eventService', () => {
     test('should not call hdcService.postCvlEvent if no matching event type', async () => {
       await service.pushStatus({
         bookingId,
-        data: { type: 'release', status: 'No', reason: ['addressUnsuitable'] },
+        data: { type: 'release', status: 'Yes' },
         username,
       })
       expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
@@ -319,6 +319,36 @@ describe('eventService', () => {
         example: 'OptOut',
         data: { type: 'optOut', status: 'Yes', cvlEventReason: `${username} opted out of HDC after COM added an approved premises` },
         cvlEvent: { eventType: 'OPT_OUT', reason: `user opted out of HDC after COM added an approved premises` }
+      },
+      {
+        example: 'Release - addressUnsuitable',
+        data: { type: 'release', status: 'No', reason: ['addressUnsuitable'] },
+        cvlEvent: { eventType: 'REFUSE', reason: 'addressUnsuitable' }
+      },
+      {
+        example: 'Release - noAvailableAddress',
+        data: { type: 'release', status: 'No', reason: ['noAvailableAddress'] },
+        cvlEvent: { eventType: 'REFUSE', reason: 'noAvailableAddress' }
+      },
+      {
+        example: 'Release - insufficientTime',
+        data: { type: 'release', status: 'No', reason: ['insufficientTime'] },
+        cvlEvent: { eventType: 'REFUSE', reason: 'insufficientTime' }
+      },
+      {
+        example: 'Release - outOfTime',
+        data: { type: 'release', status: 'No', reason: ['outOfTime'] },
+        cvlEvent: { eventType: 'REFUSE', reason: 'outOfTime' }
+      },
+      {
+        example: 'Refuse reason - addressUnsuitable',
+        data: { type: 'refuseReason', status: 'No', reason: ['addressUnsuitable'] },
+        cvlEvent: { eventType: 'REFUSE', reason: 'addressUnsuitable' }
+      },
+      {
+        example: 'Refuse reason - insufficientTime',
+        data: { type: 'refuseReason', status: 'No', reason: ['insufficientTime'] },
+        cvlEvent: { eventType: 'REFUSE', reason: 'insufficientTime' }
       },
       {
         example: 'Postpone - investigation',
