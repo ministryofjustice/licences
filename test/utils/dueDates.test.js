@@ -2,8 +2,6 @@ const moment = require('moment')
 const {
   getRoCaseDueDate,
   getRoNewCaseDueDate,
-  getRoOverdueCasesDate,
-  getRoDueCasesDates,
 } = require('../../server/utils/dueDates')
 
 describe('Due dates calcuations', () => {
@@ -70,45 +68,6 @@ describe('Due dates calcuations', () => {
 
         nowIs('March 27, 2020 14:59:59')
         expect(getRoNewCaseDueDate()).toBe('Tuesday 14th April')
-      })
-    })
-
-    describe('Due date calculations', () => {
-      // For a case created april 5th post 15:00
-      // (weekend in between)
-      // or april 8th pre 15:00
-      // then the due date (10 working days, 4 weekend days, 2 holidays) = 8+16 = april 24th
-
-      describe('getRoDueCasesDates', () => {
-        // if today is 18th, then anything from 15:00 on the 5th up to 14:59 on the 8th is due in 2 days
-        describe('getRoDueCasesDates - due in 2 days', () => {
-          test('Should account for weekends and holidays', async () => {
-            nowIs('April 18, 2019 01:00:00')
-            const range = getRoDueCasesDates(2)
-            expect(range.from).toBe('2019-04-05 15:00:00')
-            expect(range.upto).toBe('2019-04-08 14:59:59')
-          })
-        })
-
-        // if today is 24th, then anything from 15:00 on the 5th up to 14:59 on the 8th is due today
-        describe('getRoDueCasesDates - due today', () => {
-          test('Should account for weekends and holidays', async () => {
-            nowIs('April 24, 2019 01:00:00')
-            const range = getRoDueCasesDates(0)
-            expect(range.from).toBe('2019-04-05 15:00:00')
-            expect(range.upto).toBe('2019-04-08 14:59:59')
-          })
-        })
-      })
-
-      describe('getRoOverdueCasesDate', () => {
-        // if today is 25th, then anything before 15:00 on 8th is now overdue
-        describe('getRoOverdueCasesDate', () => {
-          test('Should account for weekends and holidays', async () => {
-            nowIs('April 25, 2019 01:00:00')
-            expect(getRoOverdueCasesDate()).toBe('2019-04-08 14:59:59')
-          })
-        })
       })
     })
   })

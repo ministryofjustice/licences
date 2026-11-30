@@ -9,8 +9,6 @@ const {
 module.exports = {
   getRoCaseDueDate,
   getRoNewCaseDueDate,
-  getRoOverdueCasesDate,
-  getRoDueCasesDates
 }
 
 const holidaysLocalName = 'holidaysLocale'
@@ -32,30 +30,6 @@ function addRoWorkingDays(startMoment) {
   return startMoment.businessAdd(roNewCaseWorkingDays + extraDaysAllowance).format(dueDateFormat)
 }
 
-function getRoOverdueCasesDate() {
-  const now = moment().locale(holidaysLocalName)
-
-  return now
-    .businessSubtract(roNewCaseWorkingDays + 1)
-    .hour(roNewCaseTodayCutOff - 1)
-    .format('YYYY-MM-DD HH:59:59')
-}
-
-function getRoDueCasesDates(workingDaysUntilDue) {
-  const now = moment().locale(holidaysLocalName)
-  const workingDaysBefore = roNewCaseWorkingDays - workingDaysUntilDue
-
-  return {
-    upto: now
-      .businessSubtract(workingDaysBefore)
-      .hour(roNewCaseTodayCutOff - 1)
-      .format('YYYY-MM-DD HH:59:59'),
-    from: now
-      .businessSubtract(workingDaysBefore + 1)
-      .hour(roNewCaseTodayCutOff)
-      .format('YYYY-MM-DD HH:00:00')
-  }
-}
 
 // Use a custom locale to avoid conflict with other customisations of the en locale eg caseListFormatter.js
 const holidaysLocale = holidaysLocalName

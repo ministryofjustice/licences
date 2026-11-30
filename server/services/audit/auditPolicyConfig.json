@@ -135,22 +135,6 @@
     "audit": true,
     "eventType": "CREATE_ADD_MAILBOX"
   },
-  "GET /admin/jobs": {
-    "audit": true,
-    "eventType": "VIEW_JOBS"
-  },
-  "POST /admin/jobs/cancel": {
-    "audit": true,
-    "eventType": "EDIT_CANCEL_JOB"
-  },
-  "POST /admin/jobs/reschedule": {
-    "audit": true,
-    "eventType": "EDIT_JOB_RESCHEDULE"
-  },
-  "POST /admin/jobs/update": {
-    "audit": true,
-    "eventType": "EDIT_JOB_UPDATE"
-  },
   "GET /admin/delius": {
     "audit": true,
     "eventType": "VIEW_DELIUS"
