@@ -1,4 +1,4 @@
-import * as db from './dataAccess/db'
+import type Db from './dataAccess/db'
 
 export interface RoUser {
   nomisId: string
@@ -16,6 +16,8 @@ export interface RoUser {
 }
 
 export class UserClient {
+  constructor(private readonly db: Db) {}
+
   async getRoUsers(page?): Promise<Array<RoUser>> {
     const query = page
       ? {
@@ -26,7 +28,7 @@ export class UserClient {
           text: 'select * from v_staff_ids order by nomis_id asc',
         }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     return rows.map(convertPropertyNames)
   }
@@ -36,7 +38,7 @@ export class UserClient {
       text: `select booking_id from licences where stage in ('ELIGIBILITY', 'PROCESSING_RO')`,
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     if (rows) {
       return rows.map((r) => r.booking_id)
@@ -51,7 +53,7 @@ export class UserClient {
       values: [nomisId],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     if (rows && rows[0]) {
       return convertPropertyNames(rows[0])
@@ -66,7 +68,7 @@ export class UserClient {
       values: [staffIdentifier],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     if (rows && rows[0]) {
       return convertPropertyNames(rows[0])
@@ -81,7 +83,7 @@ export class UserClient {
       values: [username],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     if (rows[0]) {
       return convertPropertyNames(rows[0])
@@ -98,7 +100,7 @@ export class UserClient {
       values: [originalNomisId, staffIdentifier],
     }
 
-    return db.query(query)
+    return this.db.query(query)
   }
 
   async findRoUsers(searchTerm): Promise<Array<RoUser>> {
@@ -118,7 +120,7 @@ export class UserClient {
       values: [`%${searchTerm}%`],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     if (rows) {
       return rows.map(convertPropertyNames)

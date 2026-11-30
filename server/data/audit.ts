@@ -1,6 +1,6 @@
 import { Moment } from 'moment'
 import logger from '../../log'
-import * as db from './dataAccess/db'
+import type Db from './dataAccess/db'
 
 const keys = [
   'LOGIN',
@@ -34,8 +34,10 @@ export interface AuditDto {
 }
 
 export class AuditClient {
+  constructor(private readonly db: Db) {}
+
   deleteAll() {
-    return db.query(`delete from audit`)
+    return this.db.query(`delete from audit`)
   }
 
   record(key: string, user: string, data: object): Promise<void> {
@@ -45,7 +47,7 @@ export class AuditClient {
 
     logger.info({ key }, 'AUDIT')
 
-    return addItem(key, user, data)
+    return this.addItem(key, user, data)
       .then(() => {
         logger.info('Audit item inserted')
       })
@@ -60,12 +62,12 @@ export class AuditClient {
 
     const query = getEventQuery(action, filters, { startTime, endTime })
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
     return rows
   }
 
   async getEvent(eventId: number): Promise<AuditDto> {
-    const { rows } = await db.query({
+    const { rows } = await this.db.query({
       text: `select id, "timestamp", "user", action, details from audit where id = $1;`,
       values: [eventId],
     })
@@ -73,21 +75,21 @@ export class AuditClient {
   }
 
   async getEventsForBooking(bookingId: number): Promise<AuditDto[]> {
-    const { rows } = await db.query({
+    const { rows } = await this.db.query({
       text: `select id, "timestamp", "user", action, details from audit where details::jsonb ->> 'bookingId' = $1 order by timestamp desc;`,
       values: [bookingId],
     })
     return rows
   }
-}
 
-function addItem(key: string, user: string, data: object) {
-  const query = {
-    text: `insert into audit ("user", action, details) values ($1, $2, $3);`,
-    values: [user, key, data],
+  private addItem(key: string, user: string, data: object) {
+    const query = {
+      text: `insert into audit ("user", action, details) values ($1, $2, $3);`,
+      values: [user, key, data],
+    }
+
+    return this.db.query(query)
   }
-
-  return db.query(query)
 }
 
 function getEventQuery(

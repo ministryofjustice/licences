@@ -6,7 +6,7 @@ import { ProbationTeamsClient } from '../../server/data/probationTeamsClient'
 jest.mock('../../server/data/userClient')
 jest.mock('../../server/data/probationTeamsClient')
 
-const userClient = new UserClient() as jest.Mocked<UserClient>
+const userClient = new UserClient(undefined) as jest.Mocked<UserClient>
 const mockUserClient = userClient
 
 describe('userAdminService', () => {

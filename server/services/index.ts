@@ -10,7 +10,7 @@ import pdfFormatter from "./utils/pdfFormatter"
 import { ActiveLduClient } from '../data/activeLduClient'
 import { WarningClient } from '../data/warningClient'
 import SignInService from '../authentication/signInService'
-import { createLicenceService } from "./licenceService"
+import { LicenceService } from "./licenceService"
 import PrisonerService from './prisonerService'
 import { ConditionsServiceFactory } from "./conditionsService"
 import createCaseListService from "./caseListService"
@@ -47,16 +47,18 @@ import manageUsersApi from '../data/manageUsersApi'
 import probationSearchApi from '../data/probationSearchApi'
 import { HdcClient } from '../data/hdcApiClient'
 import { LicenceClient } from '../data/licenceClient'
-import { createHdcService } from './hdc/hdcService'
+import Db from '../data/dataAccess/db'
+import { HdcService } from './hdc/hdcService'
 import AuditService from './audit/auditService'
 import config from '../config'
 
-const licenceClient = new LicenceClient()
-const userClient = new UserClient()
-const configClient = new ConfigClient()
-const audit = new AuditClient()
-const activeLduClient = new ActiveLduClient()
-const warningClient = new WarningClient()
+const db = new Db()
+const licenceClient = new LicenceClient(db)
+const userClient = new UserClient(db)
+const configClient = new ConfigClient(db)
+const audit = new AuditClient(db)
+const activeLduClient = new ActiveLduClient(db)
+const warningClient = new WarningClient(db)
 
 const notifyClient = new NotifyClient(config.notifications.notifyKey)
 
@@ -69,9 +71,9 @@ const hdcClient = new HdcClient(
   })
 )
 
-const licenceService = createLicenceService(licenceClient)
+const licenceService = new LicenceService(licenceClient)
 const conditionsServiceFactory = new ConditionsServiceFactory()
-const hdcService = createHdcService(hdcClient, licenceService, conditionsServiceFactory)
+const hdcService = new HdcService(hdcClient, licenceService, conditionsServiceFactory)
 
 const deliusClient = new DeliusClient(
   buildRestClient(
