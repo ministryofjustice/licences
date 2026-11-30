@@ -1,8 +1,8 @@
-const nock = require('nock')
+import nock from 'nock'
 
-const config = require('../../server/config').default
-const nomisClientBuilder = require('../../server/data/nomisClientBuilder')
-const { unauthorisedError } = require('../../server/utils/errors')
+import config from '../../server/config'
+import nomisClientBuilder from '../../server/data/nomisClientBuilder'
+import { unauthorisedError } from '../../server/utils/errors'
 
 describe('nomisClient', () => {
   let fakeNomis

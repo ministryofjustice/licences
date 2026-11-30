@@ -23,7 +23,7 @@ describe('conditionsConfig', () => {
       throw new Error('Config was not loaded')
     }
 
-    return /** @type {any} */ (config)
+    return config as any
   }
 
   describe('standardConditions changing based on progressionModelPolicyRoleOut', () => {

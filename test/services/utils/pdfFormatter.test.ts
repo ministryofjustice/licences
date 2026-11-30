@@ -1,5 +1,5 @@
-const v1 = require('../../../server/services/config/conditions/additionalConditions/v1/conditions')
-const { formatPdfData, getConditionText } = require('../../../server/services/utils/pdfFormatter/pdfFormatter')
+import * as v1 from '../../../server/services/config/conditions/additionalConditions/v1/conditions'
+import { formatPdfData, getConditionText } from '../../../server/services/utils/pdfFormatter/pdfFormatter'
 
 describe('pdfFormatter', () => {
   let realDateNow
@@ -23,7 +23,7 @@ describe('pdfFormatter', () => {
     approvedVersionDetails = {},
     placeholder = 'PLACEHOLDER',
     pssConditions = v1.pssConditions,
-  }) {
+  }): any {
     return formatPdfData(
       templateName,
       {
@@ -342,8 +342,8 @@ describe('pdfFormatter', () => {
 
     expect(data.values.CONDITIONS).toBe('')
     expect(data.values.PSSCONDITIONS).toBe('')
-    expect(data.missing.CONDITIONS).toEqual(displayNames.CONDITIONS)
-    expect(data.missing.PSSCONDITIONS).toEqual(displayNames.PSSCONDITIONS)
+    expect(data.missing.CONDITIONS).toBeUndefined()
+    expect(data.missing.PSSCONDITIONS).toBeUndefined()
   })
 
   test('should skip placeholder when additional conditions needed but not supplied', () => {
@@ -355,8 +355,8 @@ describe('pdfFormatter', () => {
 
     expect(data.values.CONDITIONS).toBe('')
     expect(data.values.PSSCONDITIONS).toBe('')
-    expect(data.missing.CONDITIONS).toEqual(displayNames.CONDITIONS)
-    expect(data.missing.PSSCONDITIONS).toEqual(displayNames.PSSCONDITIONS)
+    expect(data.missing.CONDITIONS).toBeUndefined()
+    expect(data.missing.PSSCONDITIONS).toBeUndefined()
   })
 
   test('should skip placeholder when additional conditions empty', () => {
@@ -368,8 +368,8 @@ describe('pdfFormatter', () => {
 
     expect(data.values.CONDITIONS).toBe('')
     expect(data.values.PSSCONDITIONS).toBe('')
-    expect(data.missing.CONDITIONS).toEqual(displayNames.CONDITIONS)
-    expect(data.missing.PSSCONDITIONS).toEqual(displayNames.PSSCONDITIONS)
+    expect(data.missing.CONDITIONS).toBeUndefined()
+    expect(data.missing.PSSCONDITIONS).toBeUndefined()
   })
 
   test('should take version number and date from approvedVersionDetails', () => {

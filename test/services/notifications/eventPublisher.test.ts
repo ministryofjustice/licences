@@ -1,11 +1,11 @@
-const EventPublisher = require('../../../server/services/notifications/eventPublisher').default
+import EventPublisher from '../../../server/services/notifications/eventPublisher'
+import { AuditClient } from '../../../server/data/audit'
+
+jest.mock('../../../server/data/audit')
 
 describe('EventPublisher', () => {
   const submissionTarget = { some: 'target' }
-  /** @type {any} */
-  const audit = {
-    record: jest.fn(),
-  }
+  const audit = new AuditClient(undefined) as jest.Mocked<AuditClient>
 
   describe('With application insights enabled', () => {
     const telemetryClient = {

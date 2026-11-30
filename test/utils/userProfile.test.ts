@@ -1,4 +1,4 @@
-const { sendingUserName, forenameToInitial } = require('../../server/utils/userProfile')
+import { sendingUserName, forenameToInitial } from '../../server/utils/userProfile'
 
 describe('Forename to initial', () => {
   it('should return null', () => {

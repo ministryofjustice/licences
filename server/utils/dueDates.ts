@@ -11,7 +11,7 @@ export function getRoNewCaseDueDate() {
   return addRoWorkingDays(moment().locale(holidaysLocalName))
 }
 
-export function getRoCaseDueDate(startMoment) {
+export function getRoCaseDueDate(startMoment?) {
   if (!moment.isMoment(startMoment)) {
     return null
   }

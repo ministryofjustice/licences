@@ -1,8 +1,5 @@
-const moment = require('moment')
-const {
-  getRoCaseDueDate,
-  getRoNewCaseDueDate,
-} = require('../../server/utils/dueDates')
+import moment from 'moment'
+import { getRoCaseDueDate, getRoNewCaseDueDate } from '../../server/utils/dueDates'
 
 describe('Due dates calcuations', () => {
   describe('specified time basis', () => {
