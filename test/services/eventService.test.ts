@@ -1,12 +1,16 @@
-const createNomisPushService = require('../../server/services/eventService')
-const { createHdcServiceStub } = require('../mockServices')
+import EventService from '../../server/services/eventService'
+import SignInService from '../../server/authentication/signInService'
+import { HdcService } from '../../server/services/hdc/hdcService'
+
+jest.mock('../../server/authentication/signInService')
+jest.mock('../../server/services/hdc/hdcService')
 
 describe('eventService', () => {
-  let service
+  let service: EventService
   let nomisClientBuilder
   let nomisClientMock
-  let signInService
-  let hdcService
+  let signInService: jest.Mocked<SignInService>
+  let hdcService: jest.Mocked<HdcService>
 
   const bookingId = '1'
   const username = 'user'
@@ -20,11 +24,10 @@ describe('eventService', () => {
       resetHDC: jest.fn(),
     }
     nomisClientBuilder = jest.fn().mockReturnValue(nomisClientMock)
-    signInService = {
-      getClientCredentialsTokens: jest.fn().mockReturnValue('valid-token'),
-    }
-    hdcService = createHdcServiceStub()
-    service = createNomisPushService(nomisClientBuilder, signInService, hdcService)
+    signInService = new SignInService(undefined) as jest.Mocked<SignInService>
+    signInService.getClientCredentialsTokens.mockResolvedValue('valid-token')
+    hdcService = new HdcService(undefined, undefined, undefined) as jest.Mocked<HdcService>
+    service = new EventService(nomisClientBuilder, signInService, hdcService)
   })
 
   describe('pushStatus', () => {
@@ -209,7 +212,7 @@ describe('eventService', () => {
 
       specs.forEach((spec) => {
         test(`should call nomisClient.putApprovalStatus for ${spec.example} with the correct values`, async () => {
-          await service.pushStatus({ bookingId, data: spec.data, username })
+          await service.pushStatus({ bookingId, licenceId, offenderNo, data: spec.data, username })
           expect(nomisClientBuilder).toHaveBeenCalled()
           expect(nomisClientBuilder).toHaveBeenCalledWith('valid-token')
           expect(signInService.getClientCredentialsTokens).toHaveBeenCalled()
@@ -221,8 +224,8 @@ describe('eventService', () => {
 
     test('should not call nomisClient.putApprovalStatus if no type', async () => {
       await service.pushStatus({
-        bookingId,
-        data: { type: undefined, status: 'Yes', reason: ['something'] },
+        bookingId, licenceId, offenderNo,
+        data: { type: undefined as string, status: 'Yes', reason: ['something'] },
         username,
       })
       expect(signInService.getClientCredentialsTokens).not.toHaveBeenCalled()
@@ -231,8 +234,8 @@ describe('eventService', () => {
 
     test('should not call nomisClient.putApprovalStatus if no status', async () => {
       await service.pushStatus({
-        bookingId,
-        data: { type: 'release', status: undefined, reason: ['something'] },
+        bookingId, licenceId, offenderNo,
+        data: { type: 'release', status: undefined as string, reason: ['something'] },
         username,
       })
       expect(signInService.getClientCredentialsTokens).not.toHaveBeenCalled()
@@ -241,7 +244,7 @@ describe('eventService', () => {
 
     test('should not call nomisClient.putApprovalStatus if no matching update', async () => {
       await service.pushStatus({
-        bookingId,
+        bookingId, licenceId, offenderNo,
         data: { type: 'release', status: 'No', reason: ['unmatched-reason'] },
         username,
       })
@@ -251,7 +254,7 @@ describe('eventService', () => {
 
     test('should not call nomisClient.putApprovalStatus if no matching update when array of reasons', async () => {
       await service.pushStatus({
-        bookingId,
+        bookingId, licenceId, offenderNo,
         data: { type: 'release', status: 'No', reason: ['unmatched-reason'] },
         username,
       })
@@ -260,14 +263,14 @@ describe('eventService', () => {
     })
 
     test('should not call nomisClient.putApprovalStatus if no matching update when empty array of reasons', async () => {
-      await service.pushStatus({ bookingId, data: { type: 'release', status: 'No', reason: [] }, username })
+      await service.pushStatus({ bookingId, licenceId, offenderNo, data: { type: 'release', status: 'No', reason: [] }, username })
       expect(signInService.getClientCredentialsTokens).not.toHaveBeenCalled()
       expect(nomisClientMock.putApprovalStatus).not.toHaveBeenCalled()
     })
 
     test('should also accept reason in an array', async () => {
       await service.pushStatus({
-        bookingId,
+        bookingId, licenceId, offenderNo,
         data: { type: 'release', status: 'No', reason: ['insufficientTime'] },
         username,
       })
@@ -282,7 +285,7 @@ describe('eventService', () => {
 
     test('should use the first reason when there are many', async () => {
       await service.pushStatus({
-        bookingId,
+        bookingId, licenceId, offenderNo,
         data: { type: 'release', status: 'No', reason: ['insufficientTime', 'addressUnsuitable', 'unmatched-reason'] },
         username,
       })
@@ -297,7 +300,7 @@ describe('eventService', () => {
 
     test('should not call nomisClient.putApprovalStatus if no matching update when first reason unmatched', async () => {
       await service.pushStatus({
-        bookingId,
+        bookingId, licenceId, offenderNo,
         data: { type: 'release', status: 'No', reason: ['unmatched-reason', 'insufficientTime', 'addressUnsuitable'] },
         username,
       })
@@ -307,7 +310,7 @@ describe('eventService', () => {
 
     test('should not call hdcService.postCvlEvent if no matching event type', async () => {
       await service.pushStatus({
-        bookingId,
+        bookingId, licenceId, offenderNo,
         data: { type: 'release', status: 'No', reason: ['addressUnsuitable'] },
         username,
       })
@@ -469,7 +472,7 @@ describe('eventService', () => {
 
     specs.forEach((spec) => {
       test(`should call hdcService.postCvlEvent for ${spec.example} with the correct values`, async () => {
-        await service.pushStatus({ bookingId, data: spec.data, username, licenceId, offenderNo })
+        await service.pushStatus({ bookingId, licenceId, offenderNo, data: spec.data, username })
         expect(nomisClientBuilder).toHaveBeenCalled()
         expect(nomisClientBuilder).toHaveBeenCalledWith('valid-token')
         expect(signInService.getClientCredentialsTokens).toHaveBeenCalled()
@@ -488,7 +491,7 @@ describe('eventService', () => {
     test('should throw custom error if API gives 409', async () => {
       nomisClientMock.putApprovalStatus.mockRejectedValue({ status: 409 })
       await expect(
-        service.pushStatus({ bookingId, data: { type: 'release', status: 'Yes' }, username })
+        service.pushStatus({ bookingId, licenceId, offenderNo, data: { type: 'release', status: 'Yes' }, username })
       ).rejects.toThrow('Nomis Push Conflict')
     })
   })
@@ -530,13 +533,13 @@ describe('eventService', () => {
 
   describe('resetHDC', () => {
     it('should call nomisClient', async () => {
-      await service.resetHDC(bookingId)
-      expect(nomisClientMock.resetHDC).toHaveBeenCalledWith('1')
+      await service.resetHDC(1, username)
+      expect(nomisClientMock.resetHDC).toHaveBeenCalledWith(1)
     })
 
     test('should throw error if API gives 409', async () => {
       nomisClientMock.resetHDC.mockRejectedValue({ status: 409 })
-      await expect(service.resetHDC(bookingId, username)).rejects.toThrow('Nomis Push Conflict')
+      await expect(service.resetHDC(1, username)).rejects.toThrow('Nomis Push Conflict')
     })
   })
 })
