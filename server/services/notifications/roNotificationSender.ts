@@ -13,9 +13,6 @@ interface NotificationTypeConfig {
 export default class RoNotificationSender {
   readonly notificationTypes: Record<string, NotificationTypeConfig> = {
     RO_NEW: { templateNames: { STANDARD: 'RO_NEW', COPY: 'RO_NEW_COPY' } },
-    RO_TWO_DAYS: { templateNames: { STANDARD: 'RO_TWO_DAYS', COPY: 'RO_TWO_DAYS_COPY' } },
-    RO_DUE: { templateNames: { STANDARD: 'RO_DUE', COPY: 'RO_DUE_COPY' } },
-    RO_OVERDUE: { templateNames: { STANDARD: 'RO_OVERDUE', COPY: 'RO_OVERDUE_COPY' } },
   }
 
   constructor(
