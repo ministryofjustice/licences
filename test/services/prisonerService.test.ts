@@ -1,12 +1,14 @@
-import { createPrisonerService } from '../../server/services/prisonerService'
+import PrisonerService from '../../server/services/prisonerService'
 import { RoService } from '../../server/services/roService'
+import SignInService from '../../server/authentication/signInService'
 
 jest.mock('../../server/services/roService')
+jest.mock('../../server/authentication/signInService')
 
 describe('prisonerDetailsService', () => {
   let nomisClientMock
-  let roService
-  let service
+  let roService: jest.Mocked<RoService>
+  let service: PrisonerService
 
   const hdcPrisonersResponse = [{ bookingId: 1, facialImageId: 2, agencyLocationId: 'ABC', middleName: 'Middle' }]
   const identifiersResponse = [
@@ -73,13 +75,12 @@ describe('prisonerDetailsService', () => {
       getRecentMovements: jest.fn().mockReturnValue(recentMovementsResponse),
     }
     const nomisClientBuilder = jest.fn().mockReturnValue(nomisClientMock)
-    roService = new RoService(undefined, undefined)
+    roService = new RoService(undefined, undefined) as jest.Mocked<RoService>
     roService.findResponsibleOfficer.mockReturnValue(responsibleOfficerResponse)
-    const signInService = {
-      getClientCredentialsTokens: jest.fn().mockResolvedValue('systemToken'),
-    }
+    const signInService = new SignInService(undefined) as jest.Mocked<SignInService>
+    signInService.getClientCredentialsTokens.mockResolvedValue('systemToken')
 
-    service = createPrisonerService(nomisClientBuilder, roService, signInService)
+    service = new PrisonerService(nomisClientBuilder, roService, signInService)
   })
 
   describe('getPrisonerDetails', () => {
@@ -226,7 +227,7 @@ describe('prisonerDetailsService', () => {
     }
 
     beforeEach(() => {
-      roService.findResponsibleOfficer.mockReturnValue(responsibleOfficer)
+      roService.findResponsibleOfficer.mockResolvedValue(responsibleOfficer as never)
     })
 
     test('for CA -> RO', async () => {

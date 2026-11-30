@@ -5,7 +5,7 @@ import { getWhereKeyLike, isEmpty, merge } from './functionalHelpers'
 import { forbiddenError } from './errors'
 import getLicenceStatus from '../services/licence/licenceStatus'
 import { LicenceRecord, LicenceService } from '../services/licenceService'
-import { PrisonerService } from '../services/prisonerService'
+import PrisonerService from '../services/prisonerService'
 import { LicenceStatus } from '../services/licence/licenceStatusTypes'
 import getAuditPolicy from '../services/audit/routeAuditPolicy'
 

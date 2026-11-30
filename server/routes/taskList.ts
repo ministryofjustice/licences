@@ -1,5 +1,5 @@
 import path from 'path'
-import { PrisonerService } from '../../types/licences'
+import type PrisonerService from '../services/prisonerService'
 import CaService from '../services/caService'
 import { asyncMiddleware } from '../utils/middleware'
 import getLicenceStatus from '../services/licence/licenceStatus'
