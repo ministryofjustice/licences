@@ -126,8 +126,7 @@ export default function Index({
   router.use('/hdc/approval/', secureRoute(approvalRouter({
     licenceService,
     prisonerService,
-    eventService,
-    hdcService
+    eventService
   })))
   router.use('/hdc/bassReferral/', secureRoute(bassReferralRouter({licenceService, eventService, hdcService})))
   router.use('/hdc/licenceConditions/', secureRoute(conditionsRouter({licenceService, conditionsServiceFactory})))

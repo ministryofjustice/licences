@@ -125,7 +125,7 @@ function getCvlEventData({ type, status, reason, cvlEventReason }: ApprovalData)
   const eventReason = selectFirst(reason)
   return {
     cvlEventType: eventReason ? statusReasonValues[type][status][eventReason][1].cvlEventType : statusValues[type][status][1].cvlEventType,
-    cvlEventReason: ineligibleReason || cvlEventReason || selectFirst(reason)
+    cvlEventReason: ineligibleReason || cvlEventReason || eventReason
   }
 }
 

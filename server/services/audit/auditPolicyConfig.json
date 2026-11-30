@@ -411,14 +411,6 @@
     "audit": true,
     "eventType": "VIEW_APPROVAL_CONSIDERATION"
   },
-  "POST /hdc/approval/release/:bookingId": {
-    "audit": true,
-    "eventType": "EDIT_APPROVAL_RELEASE"
-  },
-  "POST /hdc/approval/refuseReason/:bookingId": {
-    "audit": true,
-    "eventType": "EDIT_APPROVAL_REFUSE_REASON"
-  },
   "POST /hdc/approval/:formName/:bookingId": {
     "audit": true,
     "eventType": "EDIT_APPROVAL_FORM"
