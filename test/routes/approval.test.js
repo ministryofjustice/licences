@@ -7,7 +7,6 @@ const {
   createLicenceServiceStub,
   createSignInServiceStub,
   createNomisPushServiceStub,
-  createHdcServiceStub,
   createAuditServiceStub,
 } = require('../mockServices')
 
@@ -231,7 +230,7 @@ describe('/hdc/approval', () => {
 })
 
 function createApp(
-  { licenceServiceStub = null, eventServiceStub = null, signInServiceStub = null, hdcServiceStub = null },
+  { licenceServiceStub = null, eventServiceStub = null, signInServiceStub = null },
   user,
   config = {}
 ) {
@@ -240,8 +239,7 @@ function createApp(
   prisonerService.getPrisonerDetails = jest.fn().mockReturnValue(prisonerInfoResponse)
   const licenceService = licenceServiceStub || createLicenceServiceStub()
   const eventService = eventServiceStub || createNomisPushServiceStub()
-  const signInService = signInServiceStub || createLicenceServiceStub()
-  const hdcService = hdcServiceStub || createHdcServiceStub()
+  const signInService = signInServiceStub || createSignInServiceStub()
   const audit = mockAudit()
 
   const baseRouter = standardRouter({
@@ -253,7 +251,7 @@ function createApp(
     tokenVerifier: new NullTokenVerifier(),
     config,
   })
-  const route = baseRouter(createRoute({ licenceService, prisonerService, eventService, hdcService }))
+  const route = baseRouter(createRoute({ licenceService, prisonerService, eventService }))
 
   return appSetup(route, user, '/hdc/approval')
 }

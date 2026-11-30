@@ -12,10 +12,9 @@ const logger = require('../../log')
  * @param {any} args.licenceService
  * @param {PrisonerService} args.prisonerService
  * @param {any} args.eventService
- * @param {any} args.hdcService
  */
 module.exports =
-  ({ licenceService, prisonerService, eventService, hdcService }) =>
+  ({ licenceService, prisonerService, eventService }) =>
   (router, audited, config) => {
     const standard = createStandardRoutes({
       formConfig,
