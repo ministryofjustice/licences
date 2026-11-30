@@ -1,4 +1,4 @@
-const recordList = require('../../../server/services/utils/recordList')
+import recordList from '../../../server/services/utils/recordList'
 
 describe('recordList', () => {
   describe('Do not allow empty', () => {
