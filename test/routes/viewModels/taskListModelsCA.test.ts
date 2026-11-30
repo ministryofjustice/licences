@@ -1,4 +1,4 @@
-const { getCaTaskLists } = require('../../../server/routes/viewModels/taskListModels')
+import { getCaTaskLists } from '../../../server/routes/viewModels/taskListModels'
 
 describe('TaskList models', () => {
   const eligibility = { task: 'eligibilityTask' }

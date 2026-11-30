@@ -1,4 +1,4 @@
-const { curfewAddressCheckFormFileName } = require('../../../server/routes/utils/pdfUtils')
+import { curfewAddressCheckFormFileName } from '../../../server/routes/utils/pdfUtils'
 
 describe('curfewAddressCheckFormFileName', () => {
   let realDateNow

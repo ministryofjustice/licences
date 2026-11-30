@@ -1,4 +1,4 @@
-const dmTasks = require('../../../../server/routes/viewModels/taskLists/dmTasks').default
+import dmTasks from '../../../../server/routes/viewModels/taskLists/dmTasks'
 
 describe('dmTasks', () => {
   const tasks = {}

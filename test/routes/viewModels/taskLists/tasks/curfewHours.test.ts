@@ -1,4 +1,4 @@
-const curfewHours = require('../../../../../server/routes/viewModels/taskLists/tasks/curfewHours').default
+import curfewHours from '../../../../../server/routes/viewModels/taskLists/tasks/curfewHours'
 
 describe('curfew hours task', () => {
   describe('getLabel', () => {

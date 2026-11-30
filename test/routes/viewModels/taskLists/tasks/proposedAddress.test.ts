@@ -1,4 +1,4 @@
-const proposedAddress = require('../../../../../server/routes/viewModels/taskLists/tasks/proposedAddress')
+import * as proposedAddress from '../../../../../server/routes/viewModels/taskLists/tasks/proposedAddress'
 
 describe('proposed address task', () => {
   describe('getLabel', () => {

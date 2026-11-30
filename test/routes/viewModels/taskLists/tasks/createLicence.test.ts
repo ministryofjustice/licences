@@ -1,4 +1,4 @@
-const createLicence = require('../../../../../server/routes/viewModels/taskLists/tasks/createLicence')
+import * as createLicence from '../../../../../server/routes/viewModels/taskLists/tasks/createLicence'
 
 describe('create licence task', () => {
   describe('getCaAction', () => {
