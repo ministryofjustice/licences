@@ -1,4 +1,4 @@
-const R = require('ramda')
+import * as R from 'ramda'
 
 const reportingDateFields = [
   {
@@ -62,8 +62,7 @@ const replacementFactory = (field) => ({ [fieldName(field)]: { responseType: 'op
 const replaceResponseType = R.chain(R.mergeDeepLeft, replacementFactory)
 const replaceResponseTypes = R.map(replaceResponseType)
 
-module.exports = {
-  reportingInstructions: {
+export const reportingInstructions = {
     licenceSection: 'reportingInstructions',
     fields: R.concat(reportingInstructionFields, reportingDateFields),
     validate: true,
@@ -72,9 +71,9 @@ module.exports = {
       path: '/hdc/taskList/',
       change: '/hdc/review/licenceDetails/',
     },
-  },
+  }
 
-  reportingDate: {
+export const reportingDate = {
     licenceSection: 'reportingInstructions',
     saveSection: ['reporting', 'reportingInstructions'],
     fields: R.concat(replaceResponseTypes(reportingInstructionFields), reportingDateFields),
@@ -83,5 +82,4 @@ module.exports = {
     nextPath: {
       path: '/hdc/pdf/taskList/',
     },
-  },
-}
+  }

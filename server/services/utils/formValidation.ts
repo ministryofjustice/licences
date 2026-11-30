@@ -10,12 +10,12 @@ import additionalConditionsSchemaV2 from '../config/conditions/additionalConditi
 
 import { getFieldName, getFieldDetail, getIn, isEmpty, mergeWithRight, lastItem } from '../../utils/functionalHelpers'
 
-import proposedAddressConfig from '../../routes/config/proposedAddress'
+import * as proposedAddressConfig from '../../routes/config/proposedAddress'
 import riskConfig from '../../routes/config/risk'
-import victimConfig from '../../routes/config/victim'
-import curfewConfig from '../../routes/config/curfew'
-import reportingConfig from '../../routes/config/reporting'
-import bassConfig from '../../routes/config/bassReferral'
+import * as victimConfig from '../../routes/config/victim'
+import * as curfewConfig from '../../routes/config/curfew'
+import * as reportingConfig from '../../routes/config/reporting'
+import * as bassConfig from '../../routes/config/bassReferral'
 import * as conditionsConfig from '../../routes/config/licenceConditions'
 import { Licence } from '../../data/licenceTypes'
 import { AdditionalConditionsVersion } from '../../data/licenceClientTypes'

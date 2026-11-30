@@ -1,14 +1,7 @@
-const { getIn, isEmpty, firstItem, lastItem } = require('../../utils/functionalHelpers')
-const { getPathFor } = require('../../utils/routes')
+import { getIn, isEmpty, firstItem, lastItem } from '../../utils/functionalHelpers'
+import { getPathFor } from '../../utils/routes'
 
-module.exports = ({
-  formConfig,
-  licenceService,
-  sectionName,
-  eventService = null,
-  config = null,
-  processingCallbacks = {},
-}) => {
+export default ({ formConfig, licenceService, sectionName, eventService = null, config = null, processingCallbacks = {} }) => {
   function get(req, res) {
     const { formName, bookingId, action } = req.params
     return formGet(req, res, formName, bookingId, action)
@@ -28,7 +21,7 @@ module.exports = ({
     res.render(`${sectionName}/${formName}`, viewData)
   }
 
-  function callbackPost(formName, processingCallback) {
+  function callbackPost(formName, processingCallback?) {
     return (req, res) => {
       const { bookingId, action } = req.params
       return formPost(req, res, formName, bookingId, action, processingCallback)
@@ -40,7 +33,7 @@ module.exports = ({
     return formPost(req, res, formName, bookingId, action, processingCallbacks[formName])
   }
 
-  async function formPost(req, res, formName, bookingId, action, processingCallback) {
+  async function formPost(req, res, formName, bookingId, action, processingCallback?) {
     const { id: licenceId } = res.locals.licence
     const { offenderNo } = res.locals.prisoner
     const nextPath = getPathFor({ data: req.body, config: formConfig[formName], action })

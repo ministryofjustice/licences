@@ -1,5 +1,4 @@
-module.exports = {
-  approvedPremises: {
+export const approvedPremises = {
     pageDataMap: ['licence'],
     fields: [
       {
@@ -25,8 +24,9 @@ module.exports = {
       path: '/hdc/curfew/approvedPremisesAddress/',
       change: '/hdc/curfew/approvedPremisesAddress/change/',
     },
-  },
-  approvedPremisesAddress: {
+  }
+
+export const approvedPremisesAddress = {
     licenceSection: 'approvedPremisesAddress',
     validate: true,
     fields: [
@@ -69,16 +69,18 @@ module.exports = {
       path: '/hdc/taskList/',
       change: '/hdc/review/licenceDetails/',
     },
-  },
-  approvedPremisesChoice: {
+  }
+
+export const approvedPremisesChoice = {
     pageDataMap: ['licence'],
     nextPath: {
       discriminator: 'decision',
       ApprovedPremises: '/hdc/curfew/approvedPremisesAddress/',
       OptOut: '/hdc/taskList/',
     },
-  },
-  curfewAddressReview: {
+  }
+
+export const curfewAddressReview = {
     pageDataMap: ['licence'],
     fields: [
       {
@@ -135,9 +137,9 @@ module.exports = {
       change: '/hdc/review/licenceDetails/',
       modify: '/hdc/taskList/',
     },
-  },
+  }
 
-  curfewHours: {
+export const curfewHours = {
     licenceSection: 'curfewHours',
     fields: [
       { daySpecificInputs: { responseType: 'optionalString' } },
@@ -260,8 +262,9 @@ module.exports = {
     },
     validate: true,
     modificationRequiresApproval: true,
-  },
-  withdrawAddress: {
+  }
+
+export const withdrawAddress = {
     pageDataMap: ['licence'],
     fields: [{ addressWithdrawn: {} }],
     nextPath: {
@@ -273,8 +276,9 @@ module.exports = {
       ],
       path: '/hdc/taskList/',
     },
-  },
-  addressWithdrawn: {
+  }
+
+export const addressWithdrawn = {
     fields: [{ enterNewAddress: {} }],
     nextPath: {
       decisions: [
@@ -286,8 +290,9 @@ module.exports = {
       ],
       path: '/hdc/taskList/',
     },
-  },
-  withdrawConsent: {
+  }
+
+export const withdrawConsent = {
     pageDataMap: ['licence'],
     fields: [{ consentWithdrawn: {} }],
     nextPath: {
@@ -299,8 +304,9 @@ module.exports = {
       ],
       path: '/hdc/taskList/',
     },
-  },
-  consentWithdrawn: {
+  }
+
+export const consentWithdrawn = {
     fields: [{ enterNewAddress: {} }],
     nextPath: {
       decisions: [
@@ -312,14 +318,16 @@ module.exports = {
       ],
       path: '/hdc/taskList/',
     },
-  },
-  reinstateAddress: {
+  }
+
+export const reinstateAddress = {
     fields: [{ consentWithdrawn: {} }, { addressWithdrawn: {} }],
     nextPath: {
       path: '/hdc/taskList/',
     },
-  },
-  firstNight: {
+  }
+
+export const firstNight = {
     licenceSection: 'firstNight',
     fields: [
       {
@@ -339,5 +347,4 @@ module.exports = {
     nextPath: {
       path: '/hdc/pdf/taskList/',
     },
-  },
-}
+  }

@@ -1,5 +1,5 @@
 const { asyncMiddleware } = require('../utils/middleware')
-const createStandardRoutes = require('./routeWorkers/standard')
+const createStandardRoutes = require('./routeWorkers/standard').default
 const { getPathFor } = require('../utils/routes')
 const { getIn, mergeWithRight, isYes, getFieldName, pickBy, isEmpty } = require('../utils/functionalHelpers')
 const formConfig = require('./config/curfew')

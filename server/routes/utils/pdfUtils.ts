@@ -1,9 +1,11 @@
-const moment = require('moment')
+import moment from 'moment'
+import config from '../../config'
+
 const {
   pdf: {
     forms: { formsFileDateFormat },
   },
-} = require('../../config').default
+} = config
 
 function curfewAddressCheckFormFileName(prisoner) {
   const fileDate = moment().format(formsFileDateFormat)
@@ -19,6 +21,4 @@ function curfewAddressCheckFormFileName(prisoner) {
   return `HDC report ${filename}.pdf`
 }
 
-module.exports = {
-  curfewAddressCheckFormFileName,
-}
+export { curfewAddressCheckFormFileName }

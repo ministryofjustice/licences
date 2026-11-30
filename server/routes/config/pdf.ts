@@ -1,5 +1,4 @@
-module.exports = {
-  templatesToChoose: [
+export const templatesToChoose = [
     {
       id: 'hdc_ap',
       label: 'Basic licence',
@@ -18,8 +17,9 @@ module.exports = {
       version: '1.0',
       validForNewOffence: false,
     },
-  ],
-  templates: [
+  ]
+
+export const templates = [
     {
       id: 'hdc_ap',
       label: 'Basic licence',
@@ -50,6 +50,6 @@ module.exports = {
       version: '1.0',
       validForNewOffence: false,
     },
-  ],
-  templatesForNewOffence: ['hdc_ap', 'hdc_ap_pss', 'hdc_pss'],
-}
+  ]
+
+export const templatesForNewOffence = ['hdc_ap', 'hdc_ap_pss', 'hdc_pss']

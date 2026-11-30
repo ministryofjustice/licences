@@ -13,7 +13,7 @@ const {
 
 const { mockAudit } = require('../mockClients')
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter')
+const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
 const createRoute = require('../../server/routes/address')
 const formConfig = require('../../server/routes/config/proposedAddress')
 const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')

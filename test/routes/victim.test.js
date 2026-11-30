@@ -4,7 +4,7 @@ const { appSetup, testFormPageGets } = require('../supertestSetup')
 
 const { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createAuditServiceStub} = require('../mockServices')
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter')
+const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
 const createRoute = require('../../server/routes/victim')
 const formConfig = require('../../server/routes/config/victim')
 const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')

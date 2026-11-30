@@ -1,5 +1,5 @@
 const { asyncMiddleware } = require('../utils/middleware')
-const createStandardRoutes = require('./routeWorkers/standard')
+const createStandardRoutes = require('./routeWorkers/standard').default
 const formConfig = require('./config/reporting')
 const { getPathFor } = require('../utils/routes')
 const { getIn, isEmpty } = require('../utils/functionalHelpers')
@@ -27,7 +27,7 @@ module.exports =
       const formName = 'reportingInstructions'
       const nextPath = getPathFor({ data: req.body, config: formConfig[formName], action })
 
-      const formData = licenceService.getFormResponse(formConfig[formName].fields, req.body) 
+      const formData = licenceService.getFormResponse(formConfig[formName].fields, req.body)
 
       if (formConfig[formName].validate) {
         const errors = standard.validationErrors(formData, formName, res)

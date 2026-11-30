@@ -1,5 +1,5 @@
 const { asyncMiddleware } = require('../utils/middleware')
-const createStandardRoutes = require('./routeWorkers/standard')
+const createStandardRoutes = require('./routeWorkers/standard').default
 const formConfig = require('./config/bassReferral')
 const { getIn, firstItem, mergeWithRight, isYes } = require('../utils/functionalHelpers')
 const recordList = require('../services/utils/recordList').default

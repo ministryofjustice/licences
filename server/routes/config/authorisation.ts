@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   '/admin': {
     authorised: [{ role: 'BATCHLOAD' }],
   },

@@ -1,5 +1,4 @@
-module.exports = {
-  consideration: {
+export const consideration = {
     licenceSection: 'consideration',
     validate: true,
     fields: [
@@ -24,8 +23,9 @@ module.exports = {
         },
       ],
     },
-  },
-  release: {
+  }
+
+export const release = {
     licenceSection: 'release',
     validate: true,
     fields: [
@@ -70,8 +70,9 @@ module.exports = {
     nextPath: {
       path: '/hdc/send/decided/',
     },
-  },
-  refuseReason: {
+  }
+
+export const refuseReason = {
     licenceSection: 'release',
     validate: true,
     fields: [
@@ -96,5 +97,4 @@ module.exports = {
       path: '/hdc/send/decided/',
     },
     saveSection: ['approval', 'release'],
-  },
-}
+  }

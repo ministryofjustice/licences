@@ -1,5 +1,4 @@
-module.exports = {
-  victimLiaison: {
+export const victimLiaison = {
     licenceSection: 'victimLiaison',
     fields: [
       {
@@ -21,5 +20,4 @@ module.exports = {
       path: '/hdc/taskList/',
       change: '/hdc/review/licenceDetails/',
     },
-  },
-}
+  }
