@@ -1,15 +1,15 @@
+import type { Router } from 'express'
 /**
  * @typedef {import("../services/prisonerService").default} PrisonerService
  */
-const { asyncMiddleware } = require('../utils/middleware')
+import { asyncMiddleware } from '../utils/middleware'
 
 /**
  * @param {object} args
  * @param {PrisonerService} args.prisonerService
  */
-module.exports =
-  ({ prisonerService }) =>
-  (router) => {
+export default ({ prisonerService }) =>
+  (router: Router) => {
     router.get(
       '/:receiver/:type/:bookingId',
       asyncMiddleware(async (req, res) => {

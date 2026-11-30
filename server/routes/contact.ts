@@ -1,5 +1,6 @@
-const { asyncMiddleware } = require('../utils/middleware')
-const { unwrapResult } = require('../utils/functionalHelpers')
+import type { Router } from 'express'
+import { asyncMiddleware } from '../utils/middleware'
+import { unwrapResult } from '../utils/functionalHelpers'
 /**
  * @typedef {import("../services/roService").RoService} RoService
  * @typedef {import("../../types/licences").ResponsibleOfficerResult} ResponsibleOfficerResult
@@ -11,7 +12,7 @@ const { unwrapResult } = require('../utils/functionalHelpers')
  * @param {RoService} roService
  * @returns {function(*): *}
  */
-module.exports = (userAdminService, roService, signInService) => (router) => {
+export default (userAdminService, roService, signInService) => (router: Router) => {
   const getFunctionalMailBox = async (ro) =>
     ro &&
     ro.probationAreaCode &&

@@ -1,4 +1,4 @@
-import type { Response } from 'express'
+import type { RequestHandler, Response, Router } from 'express'
 import { LicenceService } from '../services/licenceService'
 import type { LicenceLocals } from '../utils/middleware'
 import { asyncMiddleware } from '../utils/middleware'
@@ -6,7 +6,7 @@ import formConfig from './config/risk'
 import { firstItem } from '../utils/functionalHelpers'
 
 export default ({ licenceService }: { licenceService: LicenceService }) =>
-  (router, audited) => {
+  (router: Router, audited: RequestHandler) => {
     router.get('/riskManagement/:bookingId', asyncMiddleware(getStandard))
     router.get('/riskManagement/:action/:bookingId', asyncMiddleware(getStandard))
 

@@ -1,4 +1,4 @@
-import type { Response } from 'express'
+import type { Response, Router } from 'express'
 import { getReviewSections } from './viewModels/reviewModels'
 import { asyncMiddleware, LicenceLocals } from '../utils/middleware'
 import logger from '../../log'
@@ -42,7 +42,7 @@ export = ({
     return showErrors ? licenceService.validateFormGroup({ licence, stage, decisions, tasks, conditionVersion }) : {}
   }
 
-  return (router) => {
+  return (router: Router) => {
     router.get(
       '/:sectionName/:bookingId',
       asyncMiddleware(async (req, res: Response<any, LicenceLocals>) => {

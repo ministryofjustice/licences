@@ -1,10 +1,9 @@
-const { asyncMiddleware } = require('../utils/middleware')
-const createStandardRoutes = require('./routeWorkers/standard').default
-const { getIn, mergeWithRight, omit, isEmpty, isYes } = require('../utils/functionalHelpers')
-const formConfig = require('./config/proposedAddress')
+import { asyncMiddleware } from '../utils/middleware'
+import createStandardRoutes from './routeWorkers/standard'
+import { getIn, mergeWithRight, omit, isEmpty, isYes } from '../utils/functionalHelpers'
+import * as formConfig from './config/proposedAddress'
 
-module.exports =
-  ({ licenceService, eventService, hdcService }) =>
+export default ({ licenceService, eventService, hdcService }) =>
   (router, audited, { pushToNomis }) => {
     const standard = createStandardRoutes({
       formConfig,

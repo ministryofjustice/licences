@@ -1,10 +1,10 @@
-const { asyncMiddleware } = require('../utils/middleware')
-const { getIn } = require('../utils/functionalHelpers')
-const { isAdminRole } = require('../authentication/roles')
+import type { Router } from 'express'
+import { asyncMiddleware } from '../utils/middleware'
+import { getIn } from '../utils/functionalHelpers'
+import { isAdminRole } from '../authentication/roles'
 
-module.exports =
-  ({ userService }) =>
-  (router) => {
+export default ({ userService }) =>
+  (router: Router) => {
     router.get(
       '/',
       asyncMiddleware(async (req, res) => {

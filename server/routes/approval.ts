@@ -1,11 +1,12 @@
+import type { Router, RequestHandler } from 'express'
 /**
  * @typedef {import("../services/prisonerService").default} PrisonerService
  */
-const formConfig = require('./config/approval')
-const { asyncMiddleware } = require('../utils/middleware')
-const createStandardRoutes = require('./routeWorkers/standard').default
-const { getIn, firstItem } = require('../utils/functionalHelpers')
-const logger = require('../../log')
+import * as formConfig from './config/approval'
+import { asyncMiddleware } from '../utils/middleware'
+import createStandardRoutes from './routeWorkers/standard'
+import { getIn, firstItem } from '../utils/functionalHelpers'
+import logger from '../../log'
 
 /**
  * @param {object} args
@@ -13,9 +14,8 @@ const logger = require('../../log')
  * @param {PrisonerService} args.prisonerService
  * @param {any} args.eventService
  */
-module.exports =
-  ({ licenceService, prisonerService, eventService }) =>
-  (router, audited, config) => {
+export default ({ licenceService, prisonerService, eventService }) =>
+  (router: Router, audited: RequestHandler, config) => {
     const standard = createStandardRoutes({
       formConfig,
       licenceService,

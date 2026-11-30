@@ -6,7 +6,7 @@ const { mockAudit } = require('../mockClients')
 const { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createAuditServiceStub} = require('../mockServices')
 
 const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
-const createRoute = require('../../server/routes/sent')
+const createRoute = require('../../server/routes/sent').default
 const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
 const { links } = require('../../server/config').default
 

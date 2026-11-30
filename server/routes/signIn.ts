@@ -1,9 +1,11 @@
-const express = require('express')
-const bodyParser = require('body-parser')
-const passport = require('passport')
-const { domain } = require('../config').default
+import express from 'express'
+import bodyParser from 'body-parser'
+import passport from 'passport'
+import config from '../config'
 
-module.exports = () => {
+const { domain } = config
+
+export default () => {
   const router = express.Router()
 
   router.use((req, res, next) => {

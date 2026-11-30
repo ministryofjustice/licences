@@ -1,5 +1,5 @@
 const request = require('supertest')
-const defaultRoute = require('../../server/routes/default')
+const defaultRoute = require('../../server/routes/default').default
 const { startRoute } = require('../supertestSetup')
 
 describe('GET /', () => {

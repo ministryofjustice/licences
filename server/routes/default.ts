@@ -1,6 +1,7 @@
-const { isAdminRole } = require('../authentication/roles')
+import type { Router } from 'express'
+import { isAdminRole } from '../authentication/roles'
 
-module.exports = () => (router) => {
+export default () => (router: Router) => {
   router.get('/', (req, res) => {
     if (req.user && isAdminRole(req.user.role)) {
       return res.redirect('/admin/')

@@ -1,10 +1,10 @@
-const logger = require('../../log')
-const { asyncMiddleware, authorisationMiddleware } = require('../utils/middleware')
-const config = require('../config').default
+import type { Router } from 'express'
+import logger from '../../log'
+import { asyncMiddleware, authorisationMiddleware } from '../utils/middleware'
+import config from '../config'
 
-module.exports =
-  ({ auditService, caseListService }) =>
-  (router) => {
+export default ({ auditService, caseListService }) =>
+  (router: Router) => {
     router.use(authorisationMiddleware)
     router.get('/', (req, res) => res.redirect('/caseList/active'))
 

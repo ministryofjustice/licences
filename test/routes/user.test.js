@@ -4,7 +4,7 @@ const { users, appSetup } = require('../supertestSetup')
 const { createPrisonerServiceStub, createLicenceServiceStub, createAuditServiceStub} = require('../mockServices')
 
 const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
-const createRoute = require('../../server/routes/user')
+const createRoute = require('../../server/routes/user').default
 const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
 
 describe('/user', () => {
