@@ -6,18 +6,12 @@ const formConfig = require('./config/proposedAddress')
 module.exports =
   ({ licenceService, eventService, hdcService }) =>
   (router, audited, { pushToNomis }) => {
-    const standard = createStandardRoutes({ formConfig, licenceService, sectionName: 'proposedAddress' })
-
-    router.post(
-      '/curfewAddress/:bookingId',
-      audited,
-      asyncMiddleware(standard.callbackPost('curfewAddress', postResidentialAddressSubmitted))
-    )
-    router.post(
-      '/curfewAddress/:action/:bookingId',
-      audited,
-      asyncMiddleware(standard.callbackPost('curfewAddress', postResidentialAddressSubmitted))
-    )
+    const standard = createStandardRoutes({
+      formConfig,
+      licenceService,
+      sectionName: 'proposedAddress',
+      processingCallbacks: { curfewAddress: postResidentialAddressSubmitted },
+    })
 
     async function postResidentialAddressSubmitted({ req, res, bookingId }) {
       const { id: licenceId } = res.locals.licence

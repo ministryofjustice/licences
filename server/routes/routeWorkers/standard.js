@@ -1,7 +1,14 @@
 const { getIn, isEmpty, firstItem, lastItem } = require('../../utils/functionalHelpers')
 const { getPathFor } = require('../../utils/routes')
 
-module.exports = ({ formConfig, licenceService, sectionName, eventService = null, config = null }) => {
+module.exports = ({
+  formConfig,
+  licenceService,
+  sectionName,
+  eventService = null,
+  config = null,
+  processingCallbacks = {},
+}) => {
   function get(req, res) {
     const { formName, bookingId, action } = req.params
     return formGet(req, res, formName, bookingId, action)
@@ -30,7 +37,7 @@ module.exports = ({ formConfig, licenceService, sectionName, eventService = null
 
   async function post(req, res) {
     const { formName, bookingId, action } = req.params
-    return formPost(req, res, formName, bookingId, action, null)
+    return formPost(req, res, formName, bookingId, action, processingCallbacks[formName])
   }
 
   async function formPost(req, res, formName, bookingId, action, processingCallback) {
