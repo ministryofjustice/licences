@@ -1,14 +1,15 @@
+import type { Router, RequestHandler } from 'express'
 /**
  * @typedef {import("../../data/warningClient").WarningClient} WarningClient
  */
-const moment = require('moment')
-const { asyncMiddleware, authorisationMiddleware } = require('../../utils/middleware')
-const logger = require('../../../log')
+import moment from 'moment'
+import { asyncMiddleware, authorisationMiddleware } from '../../utils/middleware'
+import logger from '../../../log'
 
 /**
  *  @param {WarningClient} warningsClient
  */
-module.exports = (warningsClient) => (router, audited) => {
+export default (warningsClient) => (router: Router, audited: RequestHandler) => {
   router.use(authorisationMiddleware)
 
   router.get(

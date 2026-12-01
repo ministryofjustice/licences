@@ -1,9 +1,10 @@
+import type { Router, RequestHandler } from 'express'
 import { firstItem } from '../../utils/functionalHelpers'
 
 const { asyncMiddleware, authorisationMiddleware } = require('../../utils/middleware')
 const logger = require('../../../log')
 
-export = (licenceSearchService) => (router, audited) => {
+export = (licenceSearchService) => (router: Router, audited: RequestHandler) => {
   router.use(authorisationMiddleware)
 
   router.get(

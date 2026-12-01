@@ -2,7 +2,7 @@ const request = require('supertest')
 const { mockAudit } = require('../../mockClients')
 const { startRoute } = require('../../supertestSetup')
 const { createWarningsClientStub } = require('../../mockServices')
-const createAdminRoute = require('../../../server/routes/admin/warnings')
+const createAdminRoute = require('../../../server/routes/admin/warnings').default
 
 describe('/warnings', () => {
   let warningsClient

@@ -1,6 +1,7 @@
+import type { Router } from 'express'
 import { asyncMiddleware, authorisationMiddleware } from '../../utils/middleware'
 
-export = (reportsService, audit) => (router) => {
+export = (reportsService, audit) => (router: Router) => {
   router.use(authorisationMiddleware)
 
   router.get(

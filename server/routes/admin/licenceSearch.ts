@@ -1,14 +1,15 @@
+import type { Router, RequestHandler } from 'express'
 /**
  * @typedef {import("../../services/licenceSearchService").default} LicenceSearchService
  */
-const { asyncMiddleware, authorisationMiddleware } = require('../../utils/middleware')
-const logger = require('../../../log')
-const { firstItem } = require('../../utils/functionalHelpers')
+import { asyncMiddleware, authorisationMiddleware } from '../../utils/middleware'
+import logger from '../../../log'
+import { firstItem } from '../../utils/functionalHelpers'
 
 /**
  *  @param {LicenceSearchService} licenceSearchService
  */
-module.exports = (licenceSearchService) => (router, audited) => {
+export default (licenceSearchService) => (router: Router, audited: RequestHandler) => {
   router.use(authorisationMiddleware)
 
   router.get(

@@ -1,7 +1,10 @@
-const { authorisationMiddleware } = require('../../utils/middleware')
-const { links } = require('../../config').default
+import type { Router } from 'express'
+import { authorisationMiddleware } from '../../utils/middleware'
+import config from '../../config'
 
-module.exports = () => (router) => {
+const { links } = config
+
+export default () => (router: Router) => {
   router.use(authorisationMiddleware)
 
   router.get('/', (req, res) => {

@@ -1,12 +1,13 @@
+import type { Router, RequestHandler } from 'express'
 /**
  * @typedef {import("../../services/lduService").default} LduService
  */
-const { asyncMiddleware, authorisationMiddleware } = require('../../utils/middleware')
+import { asyncMiddleware, authorisationMiddleware } from '../../utils/middleware'
 
 /**
  *  @param {LduService} lduService
  */
-module.exports = (lduService) => (router, audited) => {
+export default (lduService) => (router: Router, audited: RequestHandler) => {
   router.use(authorisationMiddleware)
 
   router.get(

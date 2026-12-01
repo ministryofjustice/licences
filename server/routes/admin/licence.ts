@@ -1,3 +1,4 @@
+import type { Router } from 'express'
 import moment from 'moment'
 import setCase from 'case'
 import { firstItem, sortKeys, unwrapResult } from '../../utils/functionalHelpers'
@@ -6,7 +7,7 @@ import getLicenceStatus from '../../services/licence/licenceStatus'
 
 const { asyncMiddleware, authorisationMiddleware } = require('../../utils/middleware')
 
-export = (licenceService, signInService, prisonerService, audit, roNotificationHandler, eventService) => (router) => {
+export = (licenceService, signInService, prisonerService, audit, roNotificationHandler, eventService) => (router: Router) => {
   router.use(authorisationMiddleware)
 
   const formatEvent = (event) => ({

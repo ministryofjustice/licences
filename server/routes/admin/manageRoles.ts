@@ -1,7 +1,8 @@
-const logger = require('../../../log')
-const { asyncMiddleware, authorisationMiddleware } = require('../../utils/middleware')
-const { firstItem } = require('../../utils/functionalHelpers')
-const config = require('../../config').default
+import type { Router } from 'express'
+import logger from '../../../log'
+import { asyncMiddleware, authorisationMiddleware } from '../../utils/middleware'
+import { firstItem } from '../../utils/functionalHelpers'
+import config from '../../config'
 
 const {
   apis: {
@@ -14,7 +15,7 @@ const codes = {
   [responsibleOfficerVaryRoleId]: 'VARY'
 }
 
-module.exports = (migrationService) => (router) => {
+export default (migrationService) => (router: Router) => {
   router.use(authorisationMiddleware)
 
   router.get(
