@@ -1,8 +1,9 @@
+import type { Router } from 'express'
 /**
  * @typedef {import("../services/prisonerService").default} PrisonerService
  */
-const { asyncMiddleware } = require('../utils/middleware')
-const transitionsForDestinations = require('../services/notifications/transitionsForDestinations').default
+import { asyncMiddleware } from '../utils/middleware'
+import transitionsForDestinations from '../services/notifications/transitionsForDestinations'
 
 /**
  * @param {object} args
@@ -10,9 +11,8 @@ const transitionsForDestinations = require('../services/notifications/transition
  * @param {any} args.notificationService
  * @param {import('../services/hdc/hdcService').HdcService} args.hdcService
  */
-module.exports =
-  ({ prisonerService, notificationService, hdcService }) =>
-  (router) => {
+export default ({ prisonerService, notificationService, hdcService }) =>
+  (router: Router) => {
     router.get('/:destination/:bookingId', async (req, res) => {
       const { destination, bookingId } = req.params
       const transition = transitionsForDestinations[destination]

@@ -1,4 +1,4 @@
-import type { Response } from 'express'
+import type { RequestHandler, Response, Router } from 'express'
 import { LicenceService } from '../services/licenceService'
 import type { LicenceLocals } from '../utils/middleware'
 import type { ConditionsServiceFactory } from '../services/conditionsService'
@@ -15,7 +15,7 @@ export default ({
     licenceService: LicenceService
     conditionsServiceFactory: ConditionsServiceFactory
   }) =>
-  (router, audited) => {
+  (router: Router, audited: RequestHandler) => {
     const standard = createStandardRoutes({ formConfig, licenceService, sectionName: 'licenceConditions' })
 
     router.get('/standard/:bookingId', getStandard)

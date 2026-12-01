@@ -1,5 +1,5 @@
 import moment from 'moment'
-import { Response } from 'express'
+import { Response, Router } from 'express'
 import logger from '../../log'
 import { asyncMiddleware, LicenceLocals } from '../utils/middleware'
 import config from '../config'
@@ -25,7 +25,7 @@ const {
   links: { electronicMonitoringOrderUrl },
 } = config
 
-export default (formService: FormService, conditionsServiceFactory: ConditionsServiceFactory) => (router) => {
+export default (formService: FormService, conditionsServiceFactory: ConditionsServiceFactory) => (router: Router) => {
   router.get(
     '/curfewAddress/:bookingId',
     asyncMiddleware(async (req, res: Response<any, LicenceLocals>) => {

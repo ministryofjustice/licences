@@ -13,7 +13,7 @@ const {
 } = require('../mockServices')
 
 const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
-const createRoute = require('../../server/routes/address')
+const createRoute = require('../../server/routes/address').default
 
 describe('/hdc/proposedAddress/', () => {
   const licenceService = createLicenceServiceStub()

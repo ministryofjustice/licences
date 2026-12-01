@@ -1,11 +1,11 @@
-const formConfig = require('./config/eligibility')
-const { asyncMiddleware } = require('../utils/middleware')
-const { getIn } = require('../utils/functionalHelpers')
-const createStandardRoutes = require('./routeWorkers/standard').default
+import type { Router, RequestHandler } from 'express'
+import * as formConfig from './config/eligibility'
+import { asyncMiddleware } from '../utils/middleware'
+import { getIn } from '../utils/functionalHelpers'
+import createStandardRoutes from './routeWorkers/standard'
 
-module.exports =
-  ({ licenceService, eventService }) =>
-  (router, audited, config) => {
+export default ({ licenceService, eventService }) =>
+  (router: Router, audited: RequestHandler, config) => {
     const standard = createStandardRoutes({
       formConfig,
       licenceService,

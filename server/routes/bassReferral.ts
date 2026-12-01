@@ -1,11 +1,10 @@
-const { asyncMiddleware } = require('../utils/middleware')
-const createStandardRoutes = require('./routeWorkers/standard').default
-const formConfig = require('./config/bassReferral')
-const { getIn, firstItem, mergeWithRight, isYes } = require('../utils/functionalHelpers')
-const recordList = require('../services/utils/recordList').default
+import { asyncMiddleware } from '../utils/middleware'
+import createStandardRoutes from './routeWorkers/standard'
+import * as formConfig from './config/bassReferral'
+import { getIn, firstItem, mergeWithRight, isYes } from '../utils/functionalHelpers'
+import recordList from '../services/utils/recordList'
 
-module.exports =
-  ({ licenceService, eventService, hdcService }) =>
+export default ({ licenceService, eventService, hdcService }) =>
   (router, audited, pushToNomis) => {
     const standard = createStandardRoutes({ formConfig, licenceService, sectionName: 'bassReferral' })
 

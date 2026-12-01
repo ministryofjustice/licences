@@ -1,3 +1,4 @@
+import type { Router } from 'express'
 import path from 'path'
 import type PrisonerService from '../services/prisonerService'
 import CaService from '../services/caService'
@@ -95,7 +96,7 @@ export = (
   caService: CaService,
   signInService
 ) =>
-  (router) => {
+  (router: Router) => {
     router.get(
       '/:bookingId',
       asyncMiddleware(async (req, res) => {

@@ -1,11 +1,11 @@
-const express = require('express')
-const logger = require('../../log')
+import express from 'express'
+import logger from '../../log'
 
-const { asyncMiddleware } = require('../utils/middleware')
+import { asyncMiddleware } from '../utils/middleware'
 
 const TEST_PRISON_NUMBER = 'A1234AA'
 
-module.exports = ({ licenceClient, auditClient, warningClient, activeLduClient }) => {
+export default ({ licenceClient, auditClient, warningClient, activeLduClient }) => {
   const router = express.Router()
 
   router.get(

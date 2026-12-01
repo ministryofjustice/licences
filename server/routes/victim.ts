@@ -1,10 +1,10 @@
-const { asyncMiddleware } = require('../utils/middleware')
-const createStandardRoutes = require('./routeWorkers/standard').default
-const formConfig = require('./config/victim')
+import type { Router, RequestHandler } from 'express'
+import { asyncMiddleware } from '../utils/middleware'
+import createStandardRoutes from './routeWorkers/standard'
+import * as formConfig from './config/victim'
 
-module.exports =
-  ({ licenceService }) =>
-  (router, audited) => {
+export default ({ licenceService }) =>
+  (router: Router, audited: RequestHandler) => {
     const standard = createStandardRoutes({ formConfig, licenceService, sectionName: 'victim' })
 
     router.get('/:formName/:bookingId', asyncMiddleware(standard.get))

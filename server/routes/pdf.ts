@@ -1,4 +1,4 @@
-import { Response } from 'express'
+import { RequestHandler, Response, Router } from 'express'
 import logger from '../../log'
 import { asyncMiddleware, LicenceLocals } from '../utils/middleware'
 import { templates, templatesToChoose, templatesForNewOffence } from './config/pdf'
@@ -18,7 +18,7 @@ const {
   }
 } = config
 
-export default (pdfService: PdfService, prisonerService: PrisonerService) => (router, audited) => {
+export default (pdfService: PdfService, prisonerService: PrisonerService) => (router: Router, audited: RequestHandler) => {
   router.get(
     '/selectLicenceType/:bookingId',
     asyncMiddleware(async (req, res: Response<any, LicenceLocals>) => {

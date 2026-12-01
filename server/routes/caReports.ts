@@ -1,7 +1,8 @@
+import type { Router } from 'express'
 import moment from 'moment'
 import { asyncMiddleware } from '../utils/middleware'
 
-export = (reportsService, audit) => (router) => {
+export = (reportsService, audit) => (router: Router) => {
   router.get(
     '/',
     asyncMiddleware(async (req, res) => {

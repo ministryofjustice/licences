@@ -1,12 +1,11 @@
-const { asyncMiddleware } = require('../utils/middleware')
-const createStandardRoutes = require('./routeWorkers/standard').default
-const { getPathFor } = require('../utils/routes')
-const { getIn, mergeWithRight, isYes, getFieldName, pickBy, isEmpty } = require('../utils/functionalHelpers')
-const formConfig = require('./config/curfew')
-const { isPostApproval } = require('../services/config/licenceStage')
+import { asyncMiddleware } from '../utils/middleware'
+import createStandardRoutes from './routeWorkers/standard'
+import { getPathFor } from '../utils/routes'
+import { getIn, mergeWithRight, isYes, getFieldName, pickBy, isEmpty } from '../utils/functionalHelpers'
+import * as formConfig from './config/curfew'
+import { isPostApproval } from '../services/config/licenceStage'
 
-module.exports =
-  ({ licenceService, eventService, hdcService }) =>
+export default ({ licenceService, eventService, hdcService }) =>
   (router, audited, { pushToNomis }) => {
     const standard = createStandardRoutes({ formConfig, licenceService, sectionName: 'curfew' })
 
