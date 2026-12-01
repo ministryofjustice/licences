@@ -16,6 +16,7 @@ export default [
       // '@typescript-eslint/no-shadow': 'off',
       // 'import/no-cycle': 'off',
       'import/prefer-default-export': 'off',
+      'import/namespace': ['error', { allowComputed: true }],
       'max-classes-per-file': 'off',
 
       // temporary change to reduce scale of changes

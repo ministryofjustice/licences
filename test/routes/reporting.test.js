@@ -4,8 +4,8 @@ const { appSetup } = require('../supertestSetup')
 const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
 const { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createAuditServiceStub} = require('../mockServices')
 const { validate } = require('../../server/services/utils/formValidation')
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter')
-const createRoute = require('../../server/routes/reporting')
+const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
+const createRoute = require('../../server/routes/reporting').default
 const formConfig = require('../../server/routes/config/reporting')
 
 describe('/hdc/reporting', () => {

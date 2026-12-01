@@ -1,4 +1,4 @@
-const riskManagement = require('../../../../../server/routes/viewModels/taskLists/tasks/riskManagement')
+const riskManagement = require('../../../../../server/routes/viewModels/taskLists/tasks/riskManagement').default
 
 describe('risk management task', () => {
   test('should return Address unsuitable if addressUnsuitable = true', () => {

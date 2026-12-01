@@ -16,8 +16,8 @@ const NullTokenVerifier = require('../../server/authentication/tokenverifier/Nul
 
 caseListServiceStub.getHdcCaseList.mockResolvedValue(caseListResponse)
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter')
-const createCaseListRoute = require('../../server/routes/caseList')
+const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
+const createCaseListRoute = require('../../server/routes/caseList').default
 
 describe('GET /caseList', () => {
   let app

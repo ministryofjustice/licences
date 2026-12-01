@@ -1,7 +1,8 @@
+import type { Router, RequestHandler } from 'express'
 import { asyncMiddleware } from '../utils/middleware'
 import createStandardRoutes from './routeWorkers/standard'
 import { firstItem, getFieldName, getIn, isEmpty, lastItem, pickBy, selectPathsFrom } from '../utils/functionalHelpers'
-import formConfig from './config/vary'
+import * as formConfig from './config/vary'
 import { LicenceService } from '../services/licenceService'
 import type PrisonerService from '../services/prisonerService'
 import { Licence } from '../data/licenceTypes'
@@ -37,7 +38,7 @@ function mapFromLicenceDataToFormData(licence: Licence, formName: string, licenc
 
 export const varyRouter =
   ({ licenceService, prisonerService }: { licenceService: LicenceService; prisonerService: PrisonerService }) =>
-  (router, audited) => {
+  (router: Router, audited: RequestHandler) => {
     const standard = createStandardRoutes({ formConfig, licenceService, sectionName: 'vary' })
 
     router.get(

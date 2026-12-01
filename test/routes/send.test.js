@@ -4,8 +4,8 @@ const { appSetup, users } = require('../supertestSetup')
 
 const { createLicenceServiceStub, createPrisonerServiceStub, createSignInServiceStub, createAuditServiceStub} = require('../mockServices')
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter')
-const createRoute = require('../../server/routes/send')
+const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
+const createRoute = require('../../server/routes/send').default
 const transitionsForDestinations = require('../../server/services/notifications/transitionsForDestinations').default
 const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
 

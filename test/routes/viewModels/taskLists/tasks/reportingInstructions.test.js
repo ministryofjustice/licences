@@ -1,4 +1,4 @@
-const reportingInstructions = require('../../../../../server/routes/viewModels/taskLists/tasks/reportingInstructions')
+const reportingInstructions = require('../../../../../server/routes/viewModels/taskLists/tasks/reportingInstructions').default
 
 describe('reporting instructions task', () => {
   describe('label', () => {

@@ -10,8 +10,8 @@ const {
   createAuditServiceStub,
 } = require('../mockServices')
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter')
-const createRoute = require('../../server/routes/eligibility')
+const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
+const createRoute = require('../../server/routes/eligibility').default
 const formConfig = require('../../server/routes/config/eligibility')
 const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
 

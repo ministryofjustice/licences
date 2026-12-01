@@ -1,3 +1,4 @@
+import type { Router } from 'express'
 
 import { asyncMiddleware, authorisationMiddleware } from '../../utils/middleware'
 import { HdcService } from '../../services/hdc/hdcService'
@@ -60,7 +61,7 @@ async function getFailedReport(hdcService: HdcService, res) {
   return res.send(records)
 }
 
-export = (hdcService: HdcService) => (router) => {
+export = (hdcService: HdcService) => (router: Router) => {
     router.use(authorisationMiddleware)
 
     router.get(

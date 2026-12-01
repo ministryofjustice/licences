@@ -5,6 +5,7 @@ declare namespace Express {
       username: string
       token: string
       role: string
+      isPrisonUser?: boolean
     }
     session: any
     logout: (done: (err: unknown) => void) => void

@@ -13,7 +13,7 @@ import {
 
 import standardRouter from '../../server/routes/routeWorkers/standardRouter'
 import createRoute from '../../server/routes/finalChecks'
-import formConfig from '../../server/routes/config/finalChecks'
+import * as formConfig from '../../server/routes/config/finalChecks'
 import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTokenVerifier'
 
 describe('/hdc/finalChecks', () => {
