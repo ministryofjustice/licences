@@ -511,6 +511,7 @@ export interface components {
         | 'RESUME'
         | 'REFUSE'
         | 'ADDRESS_WITHDRAWN'
+        | 'RESIDENTIAL_ADDRESS_SUBMITTED'
         | 'RISK_CHECKS_SUBMITTED'
         | 'ELIGIBLE'
         | 'INELIGIBLE'

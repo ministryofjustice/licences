@@ -8,6 +8,32 @@ module.exports =
   (router, audited, { pushToNomis }) => {
     const standard = createStandardRoutes({ formConfig, licenceService, sectionName: 'proposedAddress' })
 
+    router.post(
+      '/curfewAddress/:bookingId',
+      audited,
+      asyncMiddleware(standard.callbackPost('curfewAddress', postResidentialAddressSubmitted))
+    )
+    router.post(
+      '/curfewAddress/:action/:bookingId',
+      audited,
+      asyncMiddleware(standard.callbackPost('curfewAddress', postResidentialAddressSubmitted))
+    )
+
+    async function postResidentialAddressSubmitted({ req, res, bookingId }) {
+      const { id: licenceId } = res.locals.licence
+      const { offenderNo } = res.locals.prisoner
+      const { username } = req.user
+
+      await hdcService.postCvlEvent({
+        eventType: 'RESIDENTIAL_ADDRESS_SUBMITTED',
+        bookingId: parseInt(bookingId, 10),
+        licenceId,
+        nomsNumber: offenderNo,
+        triggeredBy: username,
+        reason: `${username} submitted a residential address in HDC`,
+      })
+    }
+
     router.get('/curfewAddressChoice/:action/:bookingId', asyncMiddleware(getChoice))
     router.get('/curfewAddressChoice/:bookingId', asyncMiddleware(getChoice))
 
