@@ -18,7 +18,7 @@ export default ({ licenceService, eventService, hdcService }) =>
       const { username } = req.user
 
       await hdcService.postCvlEvent({
-        eventType: 'RESIDENTIAL_ADDRESS_SUBMITTED',
+        eventType: 'HDC_ADDRESS_SUBMITTED',
         bookingId: parseInt(bookingId, 10),
         licenceId,
         nomsNumber: offenderNo,
