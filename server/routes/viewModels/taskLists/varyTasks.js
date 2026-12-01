@@ -1,4 +1,4 @@
-const versionInfo = require('../../../utils/versionInfo')
+const versionInfo = require('../../../utils/versionInfo').default
 const { isEmpty } = require('../../../utils/functionalHelpers')
 const { tasklist, namedTask } = require('./tasklistBuilder')
 const viewCurrentLicence = require('./tasks/viewCurrentLicence')

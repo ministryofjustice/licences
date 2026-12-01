@@ -1,10 +1,10 @@
 import { UserClient } from '../../server/data/userClient'
-import * as dbModule from '../../server/data/dataAccess/db'
+import Db from '../../server/data/dataAccess/db'
 
 jest.mock('../../server/data/dataAccess/db')
 
-const db = dbModule as jest.Mocked<typeof dbModule>
-const userClient = new UserClient()
+const db = new Db() as jest.Mocked<Db>
+const userClient = new UserClient(db)
 
 afterEach(() => {
   db.query.mockReset()

@@ -685,7 +685,3 @@ export class LicenceService {
     return this.licenceClient.getLicenceRange(idFrom, idTo, version)
   }
 }
-
-export function createLicenceService(licenceClient: LicenceClient) {
-  return new LicenceService(licenceClient)
-}

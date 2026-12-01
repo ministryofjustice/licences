@@ -1,6 +1,5 @@
 import moment from 'moment'
 import {
-  createLicenceService,
   LicenceService,
   adaptFieldConfigToSelectWorkingAddress,
   LicenceRecord,
@@ -75,8 +74,8 @@ describe('licenceService', () => {
       softDeleteLicence: jest.fn() as jest.Mock<Promise<void>>,
       setLicenceInCvl: jest.fn(),
       getLicenceRange: jest.fn() as jest.Mock<Promise<LicenceWithCase[]>>,
-    }
-    service = createLicenceService(licenceClient)
+    } as unknown as LicenceClient
+    service = new LicenceService(licenceClient)
   })
 
   describe('getRiskVersion', () => {

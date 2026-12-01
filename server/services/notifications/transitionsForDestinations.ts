@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   addressReview: { type: 'caToRo', sender: 'CA', receiver: 'RO', notificationType: 'RO_NEW' },
   bassReview: { type: 'caToRo', sender: 'CA', receiver: 'RO', notificationType: 'RO_NEW' },
   finalChecks: { type: 'roToCa', sender: 'RO', receiver: 'CA', notificationType: 'CA_RETURN' },

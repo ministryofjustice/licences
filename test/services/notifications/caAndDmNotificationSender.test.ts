@@ -29,7 +29,7 @@ describe('sendCaAndDmNotifications', () => {
       undefined
     ) as jest.Mocked<RoContactDetailsService>
     roContactDetailsService.getFunctionalMailBox.mockResolvedValue('admin@ro.email')
-    configClient = new ConfigClient() as jest.Mocked<ConfigClient>
+    configClient = new ConfigClient(undefined) as jest.Mocked<ConfigClient>
     configClient.getMailboxes.mockResolvedValue([
       { email: 'test1@email.address', name: 'Name One' },
       { email: 'test2@email.address', name: 'Name Two' },

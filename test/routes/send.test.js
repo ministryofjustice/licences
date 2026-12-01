@@ -6,7 +6,7 @@ const { createLicenceServiceStub, createPrisonerServiceStub, createSignInService
 
 const standardRouter = require('../../server/routes/routeWorkers/standardRouter')
 const createRoute = require('../../server/routes/send')
-const transitionsForDestinations = require('../../server/services/notifications/transitionsForDestinations')
+const transitionsForDestinations = require('../../server/services/notifications/transitionsForDestinations').default
 const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
 
 describe('send', () => {

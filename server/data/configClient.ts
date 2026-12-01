@@ -1,4 +1,4 @@
-import * as db from './dataAccess/db'
+import type Db from './dataAccess/db'
 
 export interface Mailbox {
   id: number
@@ -11,12 +11,14 @@ export interface Mailbox {
 export type MailboxInput = Omit<Mailbox, 'id'>
 
 export class ConfigClient {
+  constructor(private readonly db: Db) {}
+
   async getAllMailboxes(): Promise<Mailbox[]> {
     const query = {
       text: 'select * from notifications_config order by establishment ASC',
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     return rows
   }
@@ -27,7 +29,7 @@ export class ConfigClient {
       values: [establishment, role],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     return rows
   }
@@ -38,7 +40,7 @@ export class ConfigClient {
       values: [id],
     }
 
-    const { rows } = await db.query(query)
+    const { rows } = await this.db.query(query)
 
     return rows ? rows[0] : {}
   }
@@ -51,7 +53,7 @@ export class ConfigClient {
       values: [id, email, establishment, role, name],
     }
 
-    return db.query(query)
+    return this.db.query(query)
   }
 
   async deleteMailbox(id: number | string) {
@@ -60,7 +62,7 @@ export class ConfigClient {
       values: [id],
     }
 
-    return db.query(query)
+    return this.db.query(query)
   }
 
   async addMailbox({ email, establishment, role, name }: MailboxInput) {
@@ -71,6 +73,6 @@ export class ConfigClient {
       values: [email, establishment, role, name],
     }
 
-    return db.query(query)
+    return this.db.query(query)
   }
 }

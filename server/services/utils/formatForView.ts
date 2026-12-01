@@ -1,13 +1,11 @@
-const moment = require('moment')
-const setCase = require('case')
+import moment from 'moment'
+import setCase from 'case'
 
-module.exports = { formatObjectForView, formatObjectForViewWithOptions }
-
-function formatObjectForView(object) {
+export function formatObjectForView(object) {
   return formatObjectForViewWithOptions(object, { capitalise: nameFields, dates: dateFields, custom: customFields })
 }
 
-function formatObjectForViewWithOptions(object, options) {
+export function formatObjectForViewWithOptions(object, options) {
   return Object.keys(object).reduce((builtObject, itemKey) => {
     if (object[itemKey] instanceof Date || (object[itemKey] && options.dates && options.dates.includes(itemKey))) {
       return { ...builtObject, [itemKey]: moment(object[itemKey]).format('DD/MM/YYYY') }

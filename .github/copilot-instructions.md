@@ -98,7 +98,7 @@ Always export both the class and a named factory function (`createXxxService`).
 - Schema managed via **Knex migrations** (50+) in `migrations/` (timestamped filenames).
 - Primary table: `licences` — stores licence data as JSONB, plus `booking_id`, `stage`, `version`, `vary_version`, `deleted_at`.
 - Soft deletes: recent migrations added `deleted_at`; use views `v_licences_excluding_deleted` and `v_licence_versions_excluding_deleted` rather than querying tables directly when excluding deleted records.
-- Transactions via `inTransaction(callback)` from `server/data/dataAccess/`.
+- Transactions via `db.inTransaction(callback)` on the injected `Db` class (`server/data/dataAccess/db.ts`), which clients receive via constructor.
 
 ## Testing Conventions
 

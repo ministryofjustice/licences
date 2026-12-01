@@ -1,11 +1,13 @@
-const passport = require('passport')
-const OauthStrategy = require('passport-oauth2').Strategy
-const querystring = require('querystring')
-const strategies = require('./authInit')
-const config = require('../config').default
-const { generateOauthClientToken } = require('./oauth')
+import passport from 'passport'
+import { Strategy as OauthStrategy } from 'passport-oauth2'
+import querystring from 'querystring'
+import strategies from './authInit'
+import config from '../config'
+import { generateOauthClientToken } from './oauth'
+import type UserService from '../services/userService'
+import type { AuditClient } from '../data/audit'
 
-const authenticationMiddleware = (signInService, tokenVerifier) => {
+export const authenticationMiddleware = (signInService, tokenVerifier) => {
   return async (req, res, next) => {
     if (req.isAuthenticated() && (await tokenVerifier.verify(res.locals.user.token))) {
       const { role, username, token } = req.user
@@ -35,7 +37,7 @@ passport.deserializeUser((user, done) => {
   done(null, user)
 })
 
-const init = (userService, audit) => {
+export const init = (userService: UserService, audit: AuditClient) => {
   passport.use(
     new OauthStrategy(
       {
@@ -51,6 +53,3 @@ const init = (userService, audit) => {
     )
   )
 }
-
-module.exports.init = init
-module.exports.authenticationMiddleware = authenticationMiddleware

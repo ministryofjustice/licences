@@ -1,26 +1,27 @@
-module.exports = {
-  statusValues: {
+export const statusValues = {
     release: {
       Yes: [{ approvalStatus: 'APPROVED' }],
     },
     optOut: {
       Yes: [{ approvalStatus: 'OPT_OUT', refusedReason: 'INM_REQUEST' }, { cvlEventType: 'OPT_OUT' }],
     },
-  },
+}
 
-  statusReasonValues: {
+export const statusReasonValues = {
     release: {
       No: {
-        addressUnsuitable: [{ approvalStatus: 'REJECTED', refusedReason: 'ADDRESS' }],
-        noAvailableAddress: [{ approvalStatus: 'REJECTED', refusedReason: 'ADDRESS' }],
-        insufficientTime: [{ approvalStatus: 'REJECTED', refusedReason: 'LIMITS' }],
-        outOfTime: [{ approvalStatus: 'REJECTED', refusedReason: 'UNDER_14DAYS' }],
+        addressUnsuitable: [{ approvalStatus: 'REJECTED', refusedReason: 'ADDRESS' }, { cvlEventType: 'REFUSE' }],
+        noAvailableAddress: [{ approvalStatus: 'REJECTED', refusedReason: 'ADDRESS' }, { cvlEventType: 'REFUSE' }],
+        insufficientTime: [{ approvalStatus: 'REJECTED', refusedReason: 'LIMITS' }, { cvlEventType: 'REFUSE' }],
+        outOfTime: [{ approvalStatus: 'REJECTED', refusedReason: 'UNDER_14DAYS' }, { cvlEventType: 'REFUSE' }],
       },
     },
     refuseReason: {
       No: {
-        addressUnsuitable: [{ approvalStatus: 'REJECTED', refusedReason: 'ADDRESS' }],
-        insufficientTime: [{ approvalStatus: 'REJECTED', refusedReason: 'LIMITS' }],
+        addressUnsuitable: [{ approvalStatus: 'REJECTED', refusedReason: 'ADDRESS' }, { cvlEventType: 'REFUSE' }],
+        insufficientTime: [{ approvalStatus: 'REJECTED', refusedReason: 'LIMITS' }, { cvlEventType: 'REFUSE' }],
+        noAvailableAddress: [{ approvalStatus: 'REJECTED', refusedReason: 'ADDRESS' }, { cvlEventType: 'REFUSE' }],
+        outOfTime: [{ approvalStatus: 'REJECTED', refusedReason: 'UNDER_14DAYS' }, { cvlEventType: 'REFUSE' }],
       },
     },
     postpone: {
@@ -68,5 +69,4 @@ module.exports = {
         riskOfHarm: [{ approvalStatus: 'PRES UNSUIT', refusedReason: 'ROSH_MAPPA' }, { cvlEventType: 'INELIGIBLE' }],
       },
     },
-  },
 }

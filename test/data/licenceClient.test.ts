@@ -1,11 +1,13 @@
+import type { PoolClient } from 'pg'
 import { Licence } from '../../server/data/licenceTypes'
 import { LicenceClient } from '../../server/data/licenceClient'
-/** @type {any} */
-const db = require('../../server/data/dataAccess/db')
+import Db from '../../server/data/dataAccess/db'
 
 jest.mock('../../server/data/dataAccess/db')
 
-const licenceClient = new LicenceClient()
+const db = new Db() as jest.Mocked<Db>
+
+const licenceClient = new LicenceClient(db)
 
 const BOOKING_ID = 123456
 const PRISON_NUMBER = 'A1234AA'
@@ -198,7 +200,7 @@ describe('licenceClient', () => {
 
   describe('setLicenceInCvl', () => {
     test('should pass in the correct sql and parameters', async () => {
-      db.inTransaction = (callback) => callback(db)
+      db.inTransaction.mockImplementation((callback) => callback(db as unknown as PoolClient))
       await licenceClient.setLicenceInCvl(false, BOOKING_ID)
       const { text, values } = db.query.mock.calls[0][0]
 
@@ -387,13 +389,13 @@ describe('licenceClient', () => {
 
   describe('softDeleteLicence', () => {
     test('should call db.query twice', async () => {
-      db.inTransaction = (callback) => callback(db)
+      db.inTransaction.mockImplementation((callback) => callback(db as unknown as PoolClient))
       await licenceClient.softDeleteLicence(BOOKING_ID)
       expect(db.query).toHaveBeenCalledTimes(2)
     })
 
     test('should send correct SQL', async () => {
-      db.inTransaction = (callback) => callback(db)
+      db.inTransaction.mockImplementation((callback) => callback(db as unknown as PoolClient))
       await licenceClient.softDeleteLicence(BOOKING_ID)
       const { text, values } = db.query.mock.calls[0][0]
       expect(text).toContain(
@@ -403,7 +405,7 @@ describe('licenceClient', () => {
     })
 
     test('should then soft delete the versions', async () => {
-      db.inTransaction = (callback) => callback(db)
+      db.inTransaction.mockImplementation((callback) => callback(db as unknown as PoolClient))
       await licenceClient.softDeleteLicence(BOOKING_ID)
       const { text, values } = db.query.mock.calls[1][0]
 

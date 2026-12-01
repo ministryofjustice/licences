@@ -43,7 +43,7 @@ describe('roNotificationHandler', () => {
       undefined,
       undefined
     ) as jest.Mocked<RoContactDetailsService>
-    warningClient = new WarningClient() as jest.Mocked<WarningClient>
+    warningClient = new WarningClient(undefined) as jest.Mocked<WarningClient>
     deliusClient = new DeliusClient(undefined) as jest.Mocked<DeliusClient>
     roNotificationSender = new RoNotificationSender(undefined, undefined, undefined) as jest.Mocked<RoNotificationSender>
     roNotificationSender.sendNotifications.mockResolvedValue([])

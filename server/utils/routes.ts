@@ -1,8 +1,4 @@
-module.exports = {
-  getPathFor,
-}
-
-function getPathFor({ data, config, action = 'path' }) {
+export function getPathFor({ data, config, action = 'path' }) {
   const { nextPath } = config
 
   if (!nextPath.decisions) {

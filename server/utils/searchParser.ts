@@ -1,9 +1,9 @@
-const querystring = require('querystring')
-const { difference, isEmpty } = require('./functionalHelpers')
+import querystring from 'querystring'
+import { difference, isEmpty } from './functionalHelpers'
 
 const nomisIdRegex = /[A-Z]\d{4}[A-Z]{2}/gi
 
-function parseSearchTerms(input) {
+export function parseSearchTerms(input: string) {
   if (!input || input.length < 6) {
     return { error: 'Invalid entry - too short' }
   }
@@ -27,10 +27,6 @@ function parseSearchTerms(input) {
   return { query }
 }
 
-function formatNomisMatches(nomisIdMatches) {
+function formatNomisMatches(nomisIdMatches: string[]) {
   return querystring.stringify({ nomisId: nomisIdMatches.map((id) => id.toUpperCase()) })
-}
-
-module.exports = {
-  parseSearchTerms,
 }

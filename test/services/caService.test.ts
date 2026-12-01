@@ -23,7 +23,7 @@ const responsibleOfficer: ResponsibleOfficer = {
 describe('caService', () => {
   const roService = new RoService(null, null) as jest.Mocked<RoService>
   let caService: CaService
-  const lduActiveClient = new ActiveLduClient() as jest.Mocked<ActiveLduClient>
+  const lduActiveClient = new ActiveLduClient(undefined) as jest.Mocked<ActiveLduClient>
 
   beforeEach(() => {
     roService.findResponsibleOfficer.mockResolvedValue(responsibleOfficer)
