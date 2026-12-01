@@ -1,4 +1,4 @@
-const hdcRefusal = require('../../../../../../server/routes/viewModels/taskLists/tasks/ca/refuseHdc')
+const hdcRefusal = require('../../../../../../server/routes/viewModels/taskLists/tasks/ca/refuseHdc').default
 
 describe('hdc refusal task - when refused', () => {
   test('When case is not refused', () => {

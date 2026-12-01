@@ -1,4 +1,4 @@
-const bassAddress = require('../../../../../server/routes/viewModels/taskLists/tasks/bassAddress')
+const bassAddress = require('../../../../../server/routes/viewModels/taskLists/tasks/bassAddress').default
 
 describe('bass address task', () => {
   describe('getLabel', () => {

@@ -1,4 +1,4 @@
-const finalChecks = require('../../../../../server/routes/viewModels/taskLists/tasks/finalChecks')
+const finalChecks = require('../../../../../server/routes/viewModels/taskLists/tasks/finalChecks').default
 
 describe('final checks task', () => {
   describe('review', () => {

@@ -1,4 +1,4 @@
-const bassArea = require('../../../../../../server/routes/viewModels/taskLists/tasks/ro/bassArea')
+const bassArea = require('../../../../../../server/routes/viewModels/taskLists/tasks/ro/bassArea').default
 
 describe('bass area task', () => {
   describe('getLabel', () => {

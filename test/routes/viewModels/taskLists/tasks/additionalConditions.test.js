@@ -1,4 +1,4 @@
-const additionalConditions = require('../../../../../server/routes/viewModels/taskLists/tasks/additionalConditions')
+const additionalConditions = require('../../../../../server/routes/viewModels/taskLists/tasks/additionalConditions').default
 
 describe('additional conditions task', () => {
   describe('getLabel', () => {

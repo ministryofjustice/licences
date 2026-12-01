@@ -1,4 +1,4 @@
-const curfewAddress = require('../../../../../../server/routes/viewModels/taskLists/tasks/ca/curfewAddress')
+const curfewAddress = require('../../../../../../server/routes/viewModels/taskLists/tasks/ca/curfewAddress').default
 
 describe('curfew address task', () => {
   describe('getLabel', () => {
