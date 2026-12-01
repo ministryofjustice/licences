@@ -1,4 +1,4 @@
-const versionInfo = require('../../server/utils/versionInfo').default
+import versionInfo from '../../server/utils/versionInfo'
 
 describe('versionInfo', () => {
   describe('allValuesEmpty', () => {

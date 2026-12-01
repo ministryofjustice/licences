@@ -1,4 +1,4 @@
-const { isAcceptedAddress } = require('../../server/utils/addressHelpers')
+import { isAcceptedAddress } from '../../server/utils/addressHelpers'
 
 describe('addressHelpers', () => {
   describe('isAcceptedAddress', () => {

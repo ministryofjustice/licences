@@ -1,4 +1,4 @@
-const { getPathFor } = require('../../server/utils/routes')
+import { getPathFor } from '../../server/utils/routes'
 
 describe('getPathFor', () => {
   describe('when the nextPath is a string', () => {

@@ -1,9 +1,5 @@
-const {
-  getBassState,
-  getBassAreaState,
-  getBassRequestState,
-} = require('../../../server/services/licence/bassAddressState')
-const { TaskState } = require('../../../server/services/config/taskState')
+import { getBassState, getBassAreaState, getBassRequestState } from '../../../server/services/licence/bassAddressState'
+import { TaskState } from '../../../server/services/config/taskState'
 
 describe('bass', () => {
   test('should show bassWithdrawn when current request empty and last request withdrawn', () => {

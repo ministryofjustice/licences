@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     bookingId: 1,
     offenderNo: 'A0001XX',

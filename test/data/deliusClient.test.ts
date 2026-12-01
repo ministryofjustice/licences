@@ -1,9 +1,9 @@
-const nock = require('nock')
+import nock from 'nock'
 
-const config = require('../../server/config').default
-const { buildRestClient, clientCredentialsTokenSource } = require('../../server/data/restClientBuilder')
-const { DeliusClient } = require('../../server/data/deliusClient')
-const SignInService = require('../../server/authentication/signInService')
+import config from '../../server/config'
+import { buildRestClient, clientCredentialsTokenSource } from '../../server/data/restClientBuilder'
+import { DeliusClient } from '../../server/data/deliusClient'
+import SignInService from '../../server/authentication/signInService'
 
 jest.mock('../../server/authentication/signInService')
 

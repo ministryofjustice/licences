@@ -1,4 +1,4 @@
-export function isAcceptedAddress({ consent, consentHavingSpoken, electricity }, addressSuitable, offenderIsOccupier) {
+export function isAcceptedAddress({ consent, consentHavingSpoken, electricity }, addressSuitable, offenderIsOccupier?) {
   if (offenderIsOccupier) {
     return electricity === 'Yes' && addressSuitable === 'Yes'
   }
