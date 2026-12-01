@@ -3,7 +3,7 @@
  */
 const formConfig = require('./config/approval')
 const { asyncMiddleware } = require('../utils/middleware')
-const createStandardRoutes = require('./routeWorkers/standard')
+const createStandardRoutes = require('./routeWorkers/standard').default
 const { getIn, firstItem } = require('../utils/functionalHelpers')
 const logger = require('../../log')
 

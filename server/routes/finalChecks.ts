@@ -1,5 +1,6 @@
+import type { Router, RequestHandler } from 'express'
 import { LicenceService } from '../services/licenceService'
-import formConfig from './config/finalChecks'
+import * as formConfig from './config/finalChecks'
 import { asyncMiddleware } from '../utils/middleware'
 import createStandardRoutes from './routeWorkers/standard'
 import { isEmpty, firstItem, getIn } from '../utils/functionalHelpers'
@@ -19,7 +20,7 @@ export default ({
   eventService
   hdcService
 }) =>
-  (router, audited, config) => {
+  (router: Router, audited: RequestHandler, config) => {
     const standard = createStandardRoutes({
       formConfig,
       licenceService,

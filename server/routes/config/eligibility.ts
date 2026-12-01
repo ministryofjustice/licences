@@ -1,5 +1,4 @@
-module.exports = {
-  excluded: {
+export const excluded = {
     licenceSection: 'excluded',
     fields: [
       {
@@ -35,8 +34,9 @@ module.exports = {
         },
       ],
     },
-  },
-  suitability: {
+  }
+
+export const suitability = {
     licenceSection: 'suitability',
     fields: [
       {
@@ -67,8 +67,9 @@ module.exports = {
         },
       ],
     },
-  },
-  exceptionalCircumstances: {
+  }
+
+export const exceptionalCircumstances = {
     licenceSection: 'exceptionalCircumstances',
     fields: [
       {
@@ -96,8 +97,9 @@ module.exports = {
         },
       ],
     },
-  },
-  crdTime: {
+  }
+
+export const crdTime = {
     licenceSection: 'crdTime',
     fields: [
       {
@@ -119,5 +121,4 @@ module.exports = {
     nextPath: {
       path: '/hdc/taskList/',
     },
-  },
-}
+  }

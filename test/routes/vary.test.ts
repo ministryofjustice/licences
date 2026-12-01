@@ -6,7 +6,7 @@ import standardRouter from '../../server/routes/routeWorkers/standardRouter'
 
 import { varyRouter } from '../../server/routes/vary'
 
-import formConfig from '../../server/routes/config/vary'
+import * as formConfig from '../../server/routes/config/vary'
 
 import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTokenVerifier'
 import { LicenceRecord, LicenceService } from '../../server/services/licenceService'

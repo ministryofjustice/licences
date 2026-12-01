@@ -1,5 +1,4 @@
-module.exports = {
-  bassRequest: {
+export const bassRequest = {
     licenceSection: 'bassRequest',
     pageDataMap: ['licence', 'bassReferral'],
     validate: true,
@@ -42,8 +41,9 @@ module.exports = {
       path: '/hdc/taskList/',
       change: '/hdc/review/bassRequest/',
     },
-  },
-  rejected: {
+  }
+
+export const rejected = {
     licenceSection: 'bassRequest',
     pageDataMap: ['licence', 'bassReferral'],
     fields: [{ enterAlternative: {} }],
@@ -54,8 +54,9 @@ module.exports = {
         No: '/hdc/proposedAddress/curfewAddressChoice/',
       },
     },
-  },
-  unsuitable: {
+  }
+
+export const unsuitable = {
     licenceSection: 'bassRequest',
     pageDataMap: ['licence', 'bassReferral'],
     fields: [{ enterAlternative: {} }],
@@ -66,8 +67,9 @@ module.exports = {
         No: '/hdc/proposedAddress/curfewAddressChoice/',
       },
     },
-  },
-  bassAreaCheck: {
+  }
+
+export const bassAreaCheck = {
     licenceSection: 'bassAreaCheck',
     pageDataMap: ['licence', 'bassReferral'],
     validate: true,
@@ -108,8 +110,9 @@ module.exports = {
       ],
       path: '/hdc/taskList/',
     },
-  },
-  approvedPremisesAddress: {
+  }
+
+export const approvedPremisesAddress = {
     licenceSection: 'approvedPremisesAddress',
     validate: true,
     fields: [
@@ -147,16 +150,18 @@ module.exports = {
       path: '/hdc/taskList/',
       change: '/hdc/review/licenceDetails/',
     },
-  },
-  approvedPremisesChoice: {
+  }
+
+export const approvedPremisesChoice = {
     pageDataMap: ['licence'],
     nextPath: {
       discriminator: 'decision',
       ApprovedPremises: '/hdc/bassReferral/approvedPremisesAddress/',
       OptOut: '/hdc/taskList/',
     },
-  },
-  bassOffer: {
+  }
+
+export const bassOffer = {
     licenceSection: 'bassOffer',
     pageDataMap: ['licence', 'bassReferral'],
     validate: true,
@@ -233,8 +238,9 @@ module.exports = {
       withdraw: '/hdc/bassReferral/bassWithdrawn/',
       reinstate: '/hdc/taskList/',
     },
-  },
-  bassWithdrawn: {
+  }
+
+export const bassWithdrawn = {
     fields: [{ decision: {} }],
     nextPath: {
       decisions: [
@@ -246,5 +252,4 @@ module.exports = {
       ],
       path: '/hdc/taskList/',
     },
-  },
-}
+  }

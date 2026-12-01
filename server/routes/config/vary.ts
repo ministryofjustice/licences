@@ -1,5 +1,4 @@
-module.exports = {
-  evidence: {
+export const evidence = {
     licenceSection: 'evidence',
     fields: [
       {
@@ -13,8 +12,9 @@ module.exports = {
     nextPath: {
       path: '/hdc/vary/licenceDetails/',
     },
-  },
-  licenceDetails: {
+  }
+
+export const licenceDetails = {
     fields: [
       {
         addressLine1: {
@@ -212,8 +212,9 @@ module.exports = {
         },
       },
     ],
-  },
-  approval: {
+  }
+
+export const approval = {
     licenceSection: 'approval',
     fields: [
       {
@@ -233,5 +234,4 @@ module.exports = {
     nextPath: {
       path: '/hdc/pdf/taskList/',
     },
-  },
-}
+  }

@@ -1,7 +1,7 @@
 const formConfig = require('./config/eligibility')
 const { asyncMiddleware } = require('../utils/middleware')
 const { getIn } = require('../utils/functionalHelpers')
-const createStandardRoutes = require('./routeWorkers/standard')
+const createStandardRoutes = require('./routeWorkers/standard').default
 
 module.exports =
   ({ licenceService, eventService }) =>

@@ -1,13 +1,13 @@
-module.exports = {
-  curfewAddressChoice: {
+export const curfewAddressChoice = {
     nextPath: {
       discriminator: 'decision',
       Address: '/hdc/proposedAddress/curfewAddress/',
       Bass: '/hdc/bassReferral/bassRequest/',
       OptOut: '/hdc/taskList/',
     },
-  },
-  curfewAddress: {
+  }
+
+export const curfewAddress = {
     licenceSection: 'curfewAddress',
     validate: true,
     fields: [
@@ -106,8 +106,9 @@ module.exports = {
       path: '/hdc/taskList/',
       change: '/hdc/review/curfewAddress/',
     },
-  },
-  rejected: {
+  }
+
+export const rejected = {
     pageDataMap: ['licence'],
     licenceSection: 'rejected',
 
@@ -127,5 +128,4 @@ module.exports = {
         No: '/hdc/proposedAddress/curfewAddressChoice/',
       },
     },
-  },
-}
+  }

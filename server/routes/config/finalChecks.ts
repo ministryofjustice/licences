@@ -1,5 +1,4 @@
-module.exports = {
-  seriousOffence: {
+export const seriousOffence = {
     licenceSection: 'seriousOffence',
     validate: true,
     fields: [
@@ -13,8 +12,9 @@ module.exports = {
     nextPath: {
       path: '/hdc/finalChecks/onRemand/',
     },
-  },
-  onRemand: {
+  }
+
+export const onRemand = {
     licenceSection: 'onRemand',
     validate: true,
     fields: [
@@ -28,8 +28,9 @@ module.exports = {
     nextPath: {
       path: '/hdc/finalChecks/confiscationOrder/',
     },
-  },
-  confiscationOrder: {
+  }
+
+export const confiscationOrder = {
     licenceSection: 'confiscationOrder',
     validate: true,
     fields: [
@@ -59,8 +60,9 @@ module.exports = {
     nextPath: {
       path: '/hdc/finalChecks/undulyLenientSentence/',
     },
-  },
-  undulyLenientSentence: {
+  }
+
+export const undulyLenientSentence = {
     licenceSection: 'undulyLenientSentence',
     validate: true,
     fields: [
@@ -74,8 +76,9 @@ module.exports = {
     nextPath: {
       path: '/hdc/finalChecks/segregation/',
     },
-  },
-  segregation: {
+  }
+
+export const segregation = {
     licenceSection: 'segregation',
     validate: true,
     fields: [
@@ -89,8 +92,9 @@ module.exports = {
     nextPath: {
       path: '/hdc/taskList/',
     },
-  },
-  postpone: {
+  }
+
+export const postpone = {
     licenceSection: 'postpone',
     validate: true,
     fields: [
@@ -121,13 +125,13 @@ module.exports = {
     nextPath: {
       path: '/hdc/taskList/',
     },
-  },
-  refuse: {
+  }
+
+export const refuse = {
     pageDataMap: ['licence', 'finalChecks', 'refusal'],
     saveSection: ['finalChecks', 'refusal'],
     fields: [{ decision: {} }, { reason: {} }, { outOfTimeReasons: {} }],
     nextPath: {
       path: '/hdc/taskList/',
     },
-  },
-}
+  }

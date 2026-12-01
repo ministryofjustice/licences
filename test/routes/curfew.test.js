@@ -12,7 +12,7 @@ const {
 } = require('../mockServices')
 const { validate } = require('../../server/services/utils/formValidation')
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter')
+const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
 const createRoute = require('../../server/routes/curfew')
 const formConfig = require('../../server/routes/config/curfew')
 const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')

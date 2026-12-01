@@ -1,4 +1,4 @@
-const standard = require('../../../server/routes/routeWorkers/standard')
+const standard = require('../../../server/routes/routeWorkers/standard').default
 const { createLicenceServiceStub, createNomisPushServiceStub } = require('../../mockServices')
 
 const testLicence = {

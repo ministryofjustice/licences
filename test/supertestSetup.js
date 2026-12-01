@@ -10,7 +10,7 @@ const { mockAudit } = require('./mockClients')
 const NullTokenVerifier = require('../server/authentication/tokenverifier/NullTokenVerifier')
 
 const { createSignInServiceStub, createPrisonerServiceStub, createLicenceServiceStub, createAuditServiceStub} = require('./mockServices')
-const standardRouter = require('../server/routes/routeWorkers/standardRouter')
+const standardRouter = require('../server/routes/routeWorkers/standardRouter').default
 const { GotenbergClient } = require('../server/data/gotenbergClient')
 const { links } = require('../server/config').default
 
