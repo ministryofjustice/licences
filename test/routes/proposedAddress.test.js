@@ -75,6 +75,70 @@ describe('/hdc/proposedAddress', () => {
           })
       })
 
+      test('posts a residential address submitted event after a CA saves a valid address', () => {
+        const licenceService = createLicenceServiceStub()
+        licenceService.getLicence.mockReturnValue({ id: 123, licence: {} })
+        licenceService.update.mockResolvedValue({ proposedAddress: { curfewAddress: {} } })
+        const hdcService = createHdcServiceStub()
+        const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+        return request(app)
+          .post(route.url)
+          .send(route.body)
+          .expect(302)
+          .expect(() => {
+            expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
+              eventType: 'RESIDENTIAL_ADDRESS_SUBMITTED',
+              bookingId: 1,
+              licenceId: 123,
+              nomsNumber: 'A1234AA',
+              triggeredBy: 'CA_USER_TEST',
+              reason: 'CA_USER_TEST submitted a residential address in HDC',
+            })
+          })
+      })
+
+      test('does not post an event when the address is invalid', () => {
+        const licenceService = createLicenceServiceStub()
+        licenceService.getLicence.mockReturnValue({ id: 123, licence: {} })
+        licenceService.update.mockResolvedValue({ proposedAddress: { curfewAddress: {} } })
+        licenceService.validateForm.mockReturnValue({ addressLine1: 'Enter an address' })
+        const hdcService = createHdcServiceStub()
+        const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+        return request(app)
+          .post(route.url)
+          .send(route.body)
+          .expect(302)
+          .expect('Location', route.url)
+          .expect(() => {
+            expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
+          })
+      })
+
+      test('posts an event when an authorised RO saves an address', () => {
+        const licenceService = createLicenceServiceStub()
+        licenceService.getLicence.mockReturnValue({ id: 123, licence: {} })
+        licenceService.update.mockResolvedValue({ proposedAddress: { curfewAddress: {} } })
+        const hdcService = createHdcServiceStub()
+        const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'roUser')
+
+        return request(app)
+          .post(route.url)
+          .send(route.body)
+          .expect(302)
+          .expect(() => {
+            expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
+              eventType: 'RESIDENTIAL_ADDRESS_SUBMITTED',
+              bookingId: 1,
+              licenceId: 123,
+              nomsNumber: 'A1234AA',
+              triggeredBy: 'RO_USER',
+              reason: 'RO_USER submitted a residential address in HDC',
+            })
+          })
+      })
+
       test('throws an error if logged in as dm', () => {
         const licenceService = createLicenceServiceStub()
         licenceService.update.mockResolvedValue({ proposedAddress: { curfewAddress: { addresses: [{}] } } })
@@ -363,14 +427,14 @@ describe('/hdc/proposedAddress', () => {
   })
 })
 
-function createApp({ licenceServiceStub = null, eventServiceStub = null }, user, config = {}) {
+function createApp({ licenceServiceStub = null, eventServiceStub = null, hdcServiceStub = null }, user, config = {}) {
   const auditService = createAuditServiceStub()
   const prisonerService = createPrisonerServiceStub()
   const licenceService = licenceServiceStub || createLicenceServiceStub()
   const signInService = createSignInServiceStub()
   const eventService = eventServiceStub || createNomisPushServiceStub()
   const audit = mockAudit()
-  const hdcService = createHdcServiceStub()
+  const hdcService = hdcServiceStub || createHdcServiceStub()
 
   const baseRouter = standardRouter({
     auditService,
