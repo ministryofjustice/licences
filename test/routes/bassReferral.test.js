@@ -89,7 +89,11 @@ describe('/hdc/bassReferral', () => {
             bassReferral: { bassOffer: { bassAccepted: route.body.bassAccepted } },
           })
           const hdcService = createHdcServiceStub()
-          licenceService.getLicence.mockReturnValue({ id: 123, licence: {} })
+          licenceService.getLicence.mockReturnValue({
+            id: 123,
+            stage: route.form === 'bassOffer' ? 'DECIDED' : 'ELIGIBILITY',
+            licence: { bassReferral: {} },
+          })
           const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
           await request(app).post(route.url).send(route.body).expect(302)
@@ -124,6 +128,26 @@ describe('/hdc/bassReferral', () => {
           expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
         })
 
+        test(`does not publish the CAS2 address event before post approval`, async () => {
+          if (route.form !== 'bassOffer') return
+
+          const licenceService = createLicenceServiceStub()
+          licenceService.getLicence.mockReturnValue({
+            id: 123,
+            stage: 'ELIGIBILITY',
+            licence: { bassReferral: {} },
+          })
+          licenceService.update.mockResolvedValue({
+            bassReferral: { bassOffer: { bassAccepted: 'Yes' } },
+          })
+          const hdcService = createHdcServiceStub()
+          const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+          await request(app).post(route.url).send(route.body).expect(302)
+
+          expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
+        })
+
         test('throws an error if logged in as dm', () => {
           const licenceService = createLicenceServiceStub()
           const app = createApp({ licenceServiceStub: licenceService }, 'dmUser')
@@ -144,7 +168,11 @@ describe('/hdc/bassReferral', () => {
       'does not publish the CAS2 address event when the CAS2 offer is %s',
       async (bassAccepted) => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockReturnValue({ id: 123, licence: {} })
+        licenceService.getLicence.mockReturnValue({
+          id: 123,
+          stage: 'DECIDED',
+          licence: { bassReferral: {} },
+        })
         licenceService.update.mockResolvedValue({
           bassReferral: { bassOffer: { bassAccepted } },
         })
