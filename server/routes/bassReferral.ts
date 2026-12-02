@@ -14,7 +14,12 @@ export default ({ licenceService, eventService, hdcService }) =>
     })
 
     async function postCas2AddressSubmitted({ req, res, bookingId, updatedLicence }) {
-      if (getIn(updatedLicence, ['bassReferral', 'bassOffer', 'bassAccepted']) !== 'Yes') return
+      if (
+        !res.locals.licenceStatus.postApproval ||
+        getIn(updatedLicence, ['bassReferral', 'bassOffer', 'bassAccepted']) !== 'Yes'
+      ) {
+        return
+      }
 
       const { id: licenceId } = res.locals.licence
       const { offenderNo } = res.locals.prisoner
