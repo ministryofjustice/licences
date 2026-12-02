@@ -49,12 +49,21 @@ generic-service:
     licences-session-secret:
       SESSION_SECRET: 'SESSION_SECRET'
 
+    sqs-hmpps-audit-secret:
+      AUDIT_SQS_QUEUE_URL: 'sqs_queue_url'
+      AUDIT_SQS_QUEUE_NAME: 'sqs_queue_name'
+
   env:
     DB_SSL_ENABLED: 'true'
     REDIS_TLS_ENABLED: 'true'
     NODE_ENV: 'production'
     HDC_URL: 'http://licences:80'
     GOTENBERG_API_URL: 'http://licences-gotenberg'
+
+    # HMPPS audit
+    AUDIT_ENABLED: true
+    AUDIT_SQS_REGION: "eu-west-2"
+    AUDIT_SERVICE_NAME: "licences"
 
 gotenberg:
   nameOverride: gotenberg
