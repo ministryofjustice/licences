@@ -1,4 +1,4 @@
-const { parseSearchTerms } = require('../../server/utils/searchParser')
+import { parseSearchTerms } from '../../server/utils/searchParser'
 
 describe('parseSearchTerms', () => {
   describe('valid searches', () => {

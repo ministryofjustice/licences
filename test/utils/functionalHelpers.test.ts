@@ -1,17 +1,4 @@
-const {
-  addPaths,
-  allValuesEmpty,
-  selectFirst,
-  equals,
-  firstKey,
-  getWhereKeyLike,
-  interleave,
-  isEmpty,
-  pickKey,
-  selectPathsFrom,
-  sortKeys,
-  unwrapResultOrThrow,
-} = require('../../server/utils/functionalHelpers')
+import { addPaths, allValuesEmpty, selectFirst, equals, firstKey, getWhereKeyLike, interleave, isEmpty, pickKey, selectPathsFrom, sortKeys, unwrapResultOrThrow } from '../../server/utils/functionalHelpers'
 
 describe('functionalHelpers', () => {
   describe('allValuesEmpty', () => {
@@ -211,8 +198,7 @@ describe('functionalHelpers', () => {
 
     test('should sort top level of an object only', () => {
       const input = { b: 1, a: { a2: 1, c2: 3, b2: 2 } }
-      /** @type {any} */
-      const result = sortKeys(input)
+      const result: any = sortKeys(input)
       expect(result).toStrictEqual(input)
       expect(Object.keys(result)).toStrictEqual(['a', 'b'])
       expect(Object.keys(result.a)).toStrictEqual(['a2', 'c2', 'b2'])

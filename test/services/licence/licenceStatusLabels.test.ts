@@ -1,5 +1,5 @@
-const { LicenceStage } = require('../../../server/data/licenceTypes')
-const { getStatusLabel } = require('../../../server/services/licence/licenceStatusLabels')
+import { LicenceStage } from '../../../server/data/licenceTypes'
+import { getStatusLabel } from '../../../server/services/licence/licenceStatusLabels'
 
 describe('licenceStatusLabels', () => {
   describe('getStatusLabel', () => {
