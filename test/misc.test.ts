@@ -1,4 +1,4 @@
-const { flattenMeta } = require('../server/misc')
+import { flattenMeta } from '../server/misc'
 
 describe('misc', () => {
   describe('flattenMeta', () => {

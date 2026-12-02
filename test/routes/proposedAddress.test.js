@@ -88,7 +88,7 @@ describe('/hdc/proposedAddress', () => {
           .expect(302)
           .expect(() => {
             expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
-              eventType: 'RESIDENTIAL_ADDRESS_SUBMITTED',
+              eventType: 'HDC_ADDRESS_SUBMITTED',
               bookingId: 1,
               licenceId: 123,
               nomsNumber: 'A1234AA',
@@ -129,7 +129,7 @@ describe('/hdc/proposedAddress', () => {
           .expect(302)
           .expect(() => {
             expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
-              eventType: 'RESIDENTIAL_ADDRESS_SUBMITTED',
+              eventType: 'HDC_ADDRESS_SUBMITTED',
               bookingId: 1,
               licenceId: 123,
               nomsNumber: 'A1234AA',

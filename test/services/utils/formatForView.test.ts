@@ -1,4 +1,4 @@
-const { formatObjectForView, formatObjectForViewWithOptions } = require('../../../server/services/utils/formatForView')
+import { formatObjectForView, formatObjectForViewWithOptions } from '../../../server/services/utils/formatForView'
 
 describe('formatForView', () => {
   describe('dates', () => {

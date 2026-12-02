@@ -1,6 +1,5 @@
-/* eslint-disable */
-module.exports = {
-  additionalConditionsObject: {
+
+export const additionalConditionsObject = {
     'People, contact and relationships': {
       'Person or group': [
         {
@@ -382,9 +381,9 @@ module.exports = {
         },
       ],
     },
-  },
+  }
 
-  additionalConditionsObjectNoResideSelected: {
+export const additionalConditionsObjectNoResideSelected = {
     'People, contact and relationships': {
       'Person or group': [
         {
@@ -837,9 +836,9 @@ module.exports = {
         },
       ],
     },
-  },
+  }
 
-  additionalConditionsObjectDateSelected: {
+export const additionalConditionsObjectDateSelected = {
     'People, contact and relationships': {
       'Person or group': [
         {
@@ -1294,5 +1293,4 @@ module.exports = {
         },
       ],
     },
-  },
-}
+  }
