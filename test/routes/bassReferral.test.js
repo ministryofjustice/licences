@@ -83,6 +83,47 @@ describe('/hdc/bassReferral', () => {
             })
         })
 
+        test(`publishes the CAS2 address event when the CA saves the offer`, async () => {
+          const licenceService = createLicenceServiceStub()
+          licenceService.update.mockResolvedValue({
+            bassReferral: { bassOffer: { bassAccepted: route.body.bassAccepted } },
+          })
+          const hdcService = createHdcServiceStub()
+          licenceService.getLicence.mockReturnValue({ id: 123, licence: {} })
+          const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+          await request(app).post(route.url).send(route.body).expect(302)
+
+          if (route.form === 'bassOffer') {
+            expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
+              eventType: 'HDC_ADDRESS_SUBMITTED',
+              bookingId: 1,
+              licenceId: 123,
+              nomsNumber: 'A1234AA',
+              triggeredBy: 'CA_USER_TEST',
+              reason: 'CA_USER_TEST submitted a CAS2 address in HDC',
+            })
+          } else {
+            expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
+          }
+        })
+
+        test(`does not publish the CAS2 address event for an invalid submission`, async () => {
+          if (route.form !== 'bassOffer') return
+
+          const licenceService = createLicenceServiceStub()
+          licenceService.update.mockResolvedValue({
+            bassReferral: { bassOffer: { bassAccepted: 'Yes' } },
+          })
+          licenceService.validateForm.mockReturnValue({ bassAccepted: 'Select an option' })
+          const hdcService = createHdcServiceStub()
+          const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+          await request(app).post(route.url).send(route.body).expect(302).expect('Location', route.url)
+
+          expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
+        })
+
         test('throws an error if logged in as dm', () => {
           const licenceService = createLicenceServiceStub()
           const app = createApp({ licenceServiceStub: licenceService }, 'dmUser')
@@ -98,6 +139,26 @@ describe('/hdc/bassReferral', () => {
         })
       })
     })
+
+    test.each(['Unsuitable', 'Unavailable'])(
+      'does not publish the CAS2 address event when the CAS2 offer is %s',
+      async (bassAccepted) => {
+        const licenceService = createLicenceServiceStub()
+        licenceService.getLicence.mockReturnValue({ id: 123, licence: {} })
+        licenceService.update.mockResolvedValue({
+          bassReferral: { bassOffer: { bassAccepted } },
+        })
+        const hdcService = createHdcServiceStub()
+        const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+        await request(app)
+          .post('/hdc/bassReferral/bassOffer/1')
+          .send({ bookingId: 1, bassAccepted })
+          .expect(302)
+
+        expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
+      }
+    )
 
     describe('GET /hdc/bassReferral/bassRequest/1', () => {
       const licenceService = createLicenceServiceStub()
