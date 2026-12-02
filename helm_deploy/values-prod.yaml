@@ -48,7 +48,6 @@ generic-service:
     PROGRESSION_MODEL_POLICY_START_DATE: "2026-10-01"
     HDC_IN_CVL_NATIONAL_ROLE_OUT_DATE: "2026-09-02"
 
-
   postgresDatabaseRestore:
     enabled: true
     schedule: '30 6-21/4 * * 1-5'
