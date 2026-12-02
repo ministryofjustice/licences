@@ -6,7 +6,27 @@ import recordList from '../services/utils/recordList'
 
 export default ({ licenceService, eventService, hdcService }) =>
   (router, audited, pushToNomis) => {
-    const standard = createStandardRoutes({ formConfig, licenceService, sectionName: 'bassReferral' })
+    const standard = createStandardRoutes({
+      formConfig,
+      licenceService,
+      sectionName: 'bassReferral',
+      processingCallbacks: { bassOffer: postCas2AddressSubmitted },
+    })
+
+    async function postCas2AddressSubmitted({ req, res, bookingId }) {
+      const { id: licenceId } = res.locals.licence
+      const { offenderNo } = res.locals.prisoner
+      const { username } = req.user
+
+      await hdcService.postCvlEvent({
+        eventType: 'RESIDENTIAL_ADDRESS_SUBMITTED',
+        bookingId: parseInt(bookingId, 10),
+        licenceId,
+        nomsNumber: offenderNo,
+        triggeredBy: username,
+        reason: `${username} submitted a CAS2 address in HDC`,
+      })
+    }
 
     router.post('/rejected/:bookingId', audited, asyncMiddleware(reject('area', 'rejected')))
     router.post('/unsuitable/:bookingId', audited, asyncMiddleware(reject('offender', 'unsuitable')))
