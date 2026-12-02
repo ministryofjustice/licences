@@ -96,7 +96,7 @@ describe('/hdc/bassReferral', () => {
 
           if (route.form === 'bassOffer') {
             expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
-              eventType: 'RESIDENTIAL_ADDRESS_SUBMITTED',
+              eventType: 'HDC_ADDRESS_SUBMITTED',
               bookingId: 1,
               licenceId: 123,
               nomsNumber: 'A1234AA',
@@ -157,7 +157,7 @@ describe('/hdc/bassReferral', () => {
           .expect(302)
 
         expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
-          eventType: 'RESIDENTIAL_ADDRESS_SUBMITTED',
+          eventType: 'HDC_ADDRESS_SUBMITTED',
           bookingId: 1,
           licenceId: 123,
           nomsNumber: 'A1234AA',
