@@ -141,7 +141,7 @@ describe('/hdc/bassReferral', () => {
     })
 
     test.each(['Unsuitable', 'Unavailable'])(
-      'publishes the CAS2 address event when the CAS2 offer is %s',
+      'does not publish the CAS2 address event when the CAS2 offer is %s',
       async (bassAccepted) => {
         const licenceService = createLicenceServiceStub()
         licenceService.getLicence.mockReturnValue({ id: 123, licence: {} })
@@ -156,14 +156,7 @@ describe('/hdc/bassReferral', () => {
           .send({ bookingId: 1, bassAccepted })
           .expect(302)
 
-        expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
-          eventType: 'HDC_ADDRESS_SUBMITTED',
-          bookingId: 1,
-          licenceId: 123,
-          nomsNumber: 'A1234AA',
-          triggeredBy: 'CA_USER_TEST',
-          reason: 'CA_USER_TEST submitted a CAS2 address in HDC',
-        })
+        expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
       }
     )
 
