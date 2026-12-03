@@ -1,6 +1,7 @@
 import request from 'supertest'
 import { mockAudit } from '../mockClients'
 import { appSetup, testFormPageGets } from '../supertestSetup'
+import type { LicenceRecord } from '../../server/services/licenceService'
 
 import { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createHdcServiceStub, createNomisPushServiceStub, createAuditServiceStub } from '../mockServices'
 
@@ -367,7 +368,7 @@ describe('/hdc/bassReferral', () => {
         const eventService = createNomisPushServiceStub()
         const hdcService = createHdcServiceStub()
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockResolvedValue({ id: 1, licence: {} } as any)
+        licenceService.getLicence.mockResolvedValue({ id: 1, licence: {} } as LicenceRecord)
 
         const app = createApp(
           {

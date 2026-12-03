@@ -7,6 +7,7 @@ import { validate } from '../../server/services/utils/formValidation'
 import standardRouter from '../../server/routes/routeWorkers/standardRouter'
 import createRoute from '../../server/routes/reporting'
 import * as formConfig from '../../server/routes/config/reporting'
+import type { LicenceRecord } from '../../server/services/licenceService'
 
 describe('/hdc/reporting', () => {
   describe('routes', () => {
@@ -78,7 +79,7 @@ describe('/hdc/reporting', () => {
       test(`renders the correct path '${route.nextPath}' page when ca in post approval`, () => {
         const licenceService = createLicenceServiceStub()
         licenceService.update.mockResolvedValue({ reporting: { [route.section]: {} } })
-        licenceService.getLicence.mockResolvedValue({ stage: 'DECIDED', licence: { key: 'value' } } as any)
+        licenceService.getLicence.mockResolvedValue({ stage: 'DECIDED', licence: { key: 'value' } } as unknown as LicenceRecord)
         const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
 
         return request(app)
@@ -103,7 +104,7 @@ describe('/hdc/reporting', () => {
 
       test(`throws when posting to '${route.nextPath}' when ca in non-post approval`, () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockResolvedValue({ stage: 'PROCESSING_RO', licence: { key: 'value' } } as any)
+        licenceService.getLicence.mockResolvedValue({ stage: 'PROCESSING_RO', licence: { key: 'value' } } as unknown as LicenceRecord)
         const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
 
         return request(app).post(route.url).send(route.body).expect(403)

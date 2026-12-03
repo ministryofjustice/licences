@@ -66,7 +66,7 @@ describe('PDF:', () => {
   describe('GET /selectLicenceType', () => {
     test('renders dropdown containing licence types', () => {
       licenceServiceStub.getLicence.mockReset()
-      licenceServiceStub.getLicence.mockResolvedValue({ licence: { key: 'value' } } as any)
+      licenceServiceStub.getLicence.mockResolvedValue({ licence: { key: 'value' } } as unknown as LicenceRecord)
 
       return request(app)
         .get('/hdc/pdf/selectLicenceType/123')
@@ -96,7 +96,7 @@ describe('PDF:', () => {
     test('should throw if a non ca or ro tries to access the page', () => {
       app = createApp({}, 'dmUser')
 
-      licenceServiceStub.getLicence.mockResolvedValue({ approvedVersionDetails: { template: 'hdc_ap' } } as any)
+      licenceServiceStub.getLicence.mockResolvedValue({ approvedVersionDetails: { template: 'hdc_ap' } } as unknown as LicenceRecord)
 
       return request(app).get('/hdc/pdf/selectLicenceType/123').expect(403)
     })

@@ -1,6 +1,7 @@
 import request from 'supertest'
 import { mockAudit } from '../mockClients'
 import { appSetup, users } from '../supertestSetup'
+import type { LicenceRecord } from '../../server/services/licenceService'
 
 import { createLicenceServiceStub, createPrisonerServiceStub, createSignInServiceStub, createAuditServiceStub } from '../mockServices'
 
@@ -207,7 +208,7 @@ describe('send', () => {
         'posts an address checks event every time the COM submits to %s',
         async (destination) => {
           const licenceService = createLicenceServiceStub()
-          licenceService.getLicence.mockResolvedValue({ id: 456, licence: { key: 'value' } } as any)
+          licenceService.getLicence.mockResolvedValue({ id: 456, licence: { key: 'value' } } as unknown as LicenceRecord)
           const app = createApp(
             {
               prisonerServiceStub: prisonerService,

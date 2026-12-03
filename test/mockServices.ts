@@ -12,6 +12,7 @@ import EventService from '../server/services/eventService'
 import { HdcService } from '../server/services/hdc/hdcService'
 import { RoService } from '../server/services/roService'
 import AuditService from '../server/services/audit/auditService'
+import type { LicenceRecord } from '../server/services/licenceService'
 
 jest.mock('../server/authentication/signInService')
 jest.mock('../server/services/licenceService')
@@ -36,7 +37,7 @@ export const createSignInServiceStub = () => {
 
 export const createLicenceServiceStub = () => {
   const service = new LicenceService(undefined) as jest.Mocked<LicenceService>
-  service.getLicence.mockResolvedValue({ licence: { key: 'value' } } as any)
+  service.getLicence.mockResolvedValue({ licence: { key: 'value' } } as unknown as LicenceRecord)
   service.addSplitDateFields.mockImplementation((arg) => arg)
   service.removeDecision.mockReturnValue({} as any)
   service.validateForm.mockReturnValue({} as any)

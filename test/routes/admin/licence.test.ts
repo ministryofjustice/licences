@@ -1,4 +1,5 @@
 import request from 'supertest'
+import type { LicenceRecord } from '../../../server/services/licenceService'
 
 import { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createNomisPushServiceStub } from '../../mockServices'
 import { startRoute } from '../../supertestSetup'
@@ -55,7 +56,7 @@ describe('/licences/', () => {
     })
 
     test('Renders notify button when assigned to RO', () => {
-      licenceService.getLicence.mockReturnValue({ stage: 'PROCESSING_RO' } as any)
+      licenceService.getLicence.mockResolvedValue({ stage: 'PROCESSING_RO' } as LicenceRecord)
       const app = createApp('batchUser')
       return request(app)
         .get('/admin/licences/1')

@@ -1,6 +1,7 @@
 import request from 'supertest'
 import { mockAudit } from '../mockClients'
 import { appSetup, testFormPageGets } from '../supertestSetup'
+import type { LicenceRecord } from '../../server/services/licenceService'
 
 import {
   createPrisonerServiceStub,
@@ -241,7 +242,7 @@ describe('/hdc/licenceConditions', () => {
 
       test(`throws when posting to '${route.nextPath}' when ca in non-post approval`, () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockResolvedValue({ stage: 'PROCESSING_RO', licence: { key: 'value' } } as any)
+        licenceService.getLicence.mockResolvedValue({ stage: 'PROCESSING_RO', licence: { key: 'value' } } as unknown as LicenceRecord)
         const app = createApp({ licenceService }, 'caUser')
 
         return request(app).post(route.url).send(route.body).expect(403)
@@ -406,7 +407,7 @@ describe('/hdc/licenceConditions', () => {
   describe('GET /additionalConditions/conditionsSummary/:bookingId', () => {
     test('should validate the conditions', () => {
       const licenceService = createLicenceServiceStub()
-      licenceService.getLicence.mockResolvedValue({ licence: { licenceConditions: { additional: { cond: 'that' } } } } as any)
+      licenceService.getLicence.mockResolvedValue({ licence: { licenceConditions: { additional: { cond: 'that' } } } } as unknown as LicenceRecord)
       licenceService.validateForm = jest.fn().mockReturnValue({ error: 'object' })
       const app = createApp({ licenceService }, 'roUser')
 
