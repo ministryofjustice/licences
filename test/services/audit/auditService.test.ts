@@ -57,6 +57,25 @@ describe('AuditService', () => {
     })
   })
 
+  it('should log an event for a page view attempt with no user defined', async() => {
+    const eventType = 'VIEWED_SOMETHING'
+    hmppsAuditService.logAuditEvent.mockResolvedValue(undefined)
+
+    await auditService.logPageViewAttempt(requestId, prisoner, {eventType, audit: true}, null)
+
+    expect(hmppsAuditService.logAuditEvent).toHaveBeenCalledWith({
+      what: `${eventType}_ATTEMPT`,
+      subjectType: 'PRISONER_ID',
+      subjectId: prisoner.offenderNo,
+      correlationId: requestId,
+      who: '',
+      details: {
+        build: config.gitRef,
+        userRoles: [],
+      },
+    })
+  })
+
   it('should log an event for a successful page view', async() => {
     const eventType = 'VIEWED_SOMETHING'
     hmppsAuditService.logAuditEvent.mockResolvedValue(undefined)
