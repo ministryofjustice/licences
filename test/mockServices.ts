@@ -12,6 +12,8 @@ import EventService from '../server/services/eventService'
 import { HdcService } from '../server/services/hdc/hdcService'
 import { RoService } from '../server/services/roService'
 import AuditService from '../server/services/audit/auditService'
+import CaseListService from '../server/services/caseListService'
+import CaService from '../server/services/caService'
 import type { LicenceRecord } from '../server/services/licenceService'
 
 jest.mock('../server/authentication/signInService')
@@ -28,6 +30,8 @@ jest.mock('../server/services/eventService')
 jest.mock('../server/services/hdc/hdcService')
 jest.mock('../server/services/roService')
 jest.mock('../server/services/audit/auditService')
+jest.mock('../server/services/caseListService')
+jest.mock('../server/services/caService')
 
 export const createSignInServiceStub = () => {
   const service = new SignInService(undefined) as jest.Mocked<SignInService>
@@ -94,15 +98,19 @@ export const createWarningsClientStub = () => new WarningClient(undefined) as je
 export const createNotificationServiceStub = () =>
   new NotificationService(undefined, undefined, undefined, undefined, undefined) as jest.Mocked<NotificationService>
 
-export const caseListServiceStub = {
-  getHdcCaseList: jest.fn().mockReturnValue([]),
+export const createCaseListServiceStub = () => {
+  const service = new CaseListService(undefined, undefined, undefined, undefined) as jest.Mocked<CaseListService>
+  service.getHdcCaseList.mockResolvedValue({ hdcEligible: [] })
+  return service
 }
 
 export const createNomisPushServiceStub = () =>
   new EventService(undefined, undefined, undefined) as jest.Mocked<EventService>
 
-export const createCaServiceStub = {
-  getReasonForNotContinuing: jest.fn().mockReturnValue([]),
+export const createCaServiceStub = () => {
+  const service = new CaService(undefined, undefined) as jest.Mocked<CaService>
+  service.getReasonForNotContinuing.mockResolvedValue(null)
+  return service
 }
 
 export const createHdcServiceStub = () => new HdcService(undefined, undefined, undefined) as jest.Mocked<HdcService>
