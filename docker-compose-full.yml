@@ -57,7 +57,7 @@ services:
       PORT: "3000"
 
   licence-db:
-    image: postgres:15.19
+    image: postgres:15.20
     networks:
       - hmpps
     container_name: licence-db
