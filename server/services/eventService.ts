@@ -97,12 +97,20 @@ export default class EventService {
     }
   }
 
-  async resetHDC(bookingId: number, username: string) {
+  async resetHDC(bookingId: number, username: string, licenceId: number, offenderNo: string) {
     const systemToken = await this.signInService.getClientCredentialsTokens(username)
     const nomisClient = this.nomisClientBuilder(systemToken)
 
     logger.info(`Resetting checks passed to null for bookingId: ${bookingId}`)
     try {
+      await this.hdcService.postCvlEvent({
+          eventType: 'RESET',
+          bookingId,
+          licenceId,
+          nomsNumber: offenderNo,
+          triggeredBy: username,
+          reason: `${username} reset HDC case for bookingId: ${bookingId}`
+        })
       return await nomisClient.resetHDC(bookingId)
     } catch (error: any) {
       if (error.status === 409) {
