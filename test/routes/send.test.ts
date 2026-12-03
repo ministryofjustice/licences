@@ -207,7 +207,7 @@ describe('send', () => {
         'posts an address checks event every time the COM submits to %s',
         async (destination) => {
           const licenceService = createLicenceServiceStub()
-          licenceService.getLicence.mockResolvedValue({ id: 456, licence: { key: 'value' } })
+          licenceService.getLicence.mockResolvedValue({ id: 456, licence: { key: 'value' } } as any)
           const app = createApp(
             {
               prisonerServiceStub: prisonerService,
@@ -414,7 +414,7 @@ function createAppForReconsideration(
     approvedVersionDetails: { template: 'hdc_ap' },
     stage,
     licence,
-  })
+  } as any)
 
   const baseRouter = standardRouter({
     auditService,

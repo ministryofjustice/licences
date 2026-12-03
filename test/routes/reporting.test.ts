@@ -78,7 +78,7 @@ describe('/hdc/reporting', () => {
       test(`renders the correct path '${route.nextPath}' page when ca in post approval`, () => {
         const licenceService = createLicenceServiceStub()
         licenceService.update.mockResolvedValue({ reporting: { [route.section]: {} } })
-        licenceService.getLicence.mockResolvedValue({ stage: 'DECIDED', licence: { key: 'value' } })
+        licenceService.getLicence.mockResolvedValue({ stage: 'DECIDED', licence: { key: 'value' } } as any)
         const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
 
         return request(app)
@@ -103,7 +103,7 @@ describe('/hdc/reporting', () => {
 
       test(`throws when posting to '${route.nextPath}' when ca in non-post approval`, () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockResolvedValue({ stage: 'PROCESSING_RO', licence: { key: 'value' } })
+        licenceService.getLicence.mockResolvedValue({ stage: 'PROCESSING_RO', licence: { key: 'value' } } as any)
         const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
 
         return request(app).post(route.url).send(route.body).expect(403)
@@ -119,7 +119,7 @@ describe('/hdc/reporting', () => {
             reportingInstructions: {},
           },
         },
-      })
+      } as any)
 
       test('should validate reporting data and return errors when present', () => {
         const input = {

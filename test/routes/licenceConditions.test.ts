@@ -179,7 +179,7 @@ describe('/hdc/licenceConditions', () => {
         licenceService.getLicence.mockResolvedValue({
           licence: { key: 'value' },
           versionDetails: { additional_conditions_version: 1 },
-        })
+        } as any)
         const app = createApp({ licenceService }, 'roUser')
 
         return request(app)
@@ -209,7 +209,7 @@ describe('/hdc/licenceConditions', () => {
           stage: 'DECIDED',
           licence: { key: 'value' },
           versionDetails: { additional_conditions_version: 1 },
-        })
+        } as any)
         const app = createApp({ licenceService }, 'caUser')
 
         return request(app)
@@ -241,7 +241,7 @@ describe('/hdc/licenceConditions', () => {
 
       test(`throws when posting to '${route.nextPath}' when ca in non-post approval`, () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockResolvedValue({ stage: 'PROCESSING_RO', licence: { key: 'value' } })
+        licenceService.getLicence.mockResolvedValue({ stage: 'PROCESSING_RO', licence: { key: 'value' } } as any)
         const app = createApp({ licenceService }, 'caUser')
 
         return request(app).post(route.url).send(route.body).expect(403)
@@ -293,7 +293,7 @@ describe('/hdc/licenceConditions', () => {
         licenceService.getLicence.mockResolvedValue({
           licence: { key: 'value' },
           versionDetails: { additional_conditions_version: 1 },
-        })
+        } as any)
         conditionsService.createConditionsObjectForLicence.mockReturnValue({} as any)
         const app = createApp({ licenceService }, 'roUser')
 
@@ -406,7 +406,7 @@ describe('/hdc/licenceConditions', () => {
   describe('GET /additionalConditions/conditionsSummary/:bookingId', () => {
     test('should validate the conditions', () => {
       const licenceService = createLicenceServiceStub()
-      licenceService.getLicence.mockResolvedValue({ licence: { licenceConditions: { additional: { cond: 'that' } } } })
+      licenceService.getLicence.mockResolvedValue({ licence: { licenceConditions: { additional: { cond: 'that' } } } } as any)
       licenceService.validateForm = jest.fn().mockReturnValue({ error: 'object' })
       const app = createApp({ licenceService }, 'roUser')
 

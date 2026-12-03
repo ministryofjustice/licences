@@ -86,7 +86,7 @@ describe('/hdc/bassReferral', () => {
             id: 123,
             stage: route.form === 'bassOffer' ? 'DECIDED' : 'ELIGIBILITY',
             licence: { bassReferral: {} },
-          })
+          } as any)
           const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
           await request(app).post(route.url).send(route.body).expect(302)
@@ -129,7 +129,7 @@ describe('/hdc/bassReferral', () => {
             id: 123,
             stage: 'ELIGIBILITY',
             licence: { bassReferral: {} },
-          })
+          } as any)
           licenceService.update.mockResolvedValue({
             bassReferral: { bassOffer: { bassAccepted: 'Yes' } },
           })
@@ -165,7 +165,7 @@ describe('/hdc/bassReferral', () => {
           id: 123,
           stage: 'DECIDED',
           licence: { bassReferral: {} },
-        })
+        } as any)
         licenceService.update.mockResolvedValue({
           bassReferral: { bassOffer: { bassAccepted } },
         })
@@ -207,7 +207,7 @@ describe('/hdc/bassReferral', () => {
             },
           },
         },
-      })
+      } as any)
 
       const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
       return request(app)
@@ -227,7 +227,7 @@ describe('/hdc/bassReferral', () => {
             bassRequest: {},
           },
         },
-      })
+      } as any)
 
       const app = createApp({ licenceServiceStub: licenceService }, 'roUser')
       test(`Additional Information section heading should not be displayed`, () => {
@@ -251,7 +251,7 @@ describe('/hdc/bassReferral', () => {
             },
           },
         },
-      })
+      } as any)
 
       const app = createApp({ licenceServiceStub: licenceService }, 'roUser')
       test(`Additional Information text to be present as a view only`, () => {
@@ -352,7 +352,7 @@ describe('/hdc/bassReferral', () => {
           licence: {
             proposedAddress: { optOut: { decision: 'Yes' } },
           },
-        })
+        } as any)
         const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
         return request(app)
           .get('/hdc/bassReferral/approvedPremisesChoice/1')
@@ -367,7 +367,7 @@ describe('/hdc/bassReferral', () => {
         const eventService = createNomisPushServiceStub()
         const hdcService = createHdcServiceStub()
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockResolvedValue({ id: 1, licence: {} })
+        licenceService.getLicence.mockResolvedValue({ id: 1, licence: {} } as any)
 
         const app = createApp(
           {
@@ -400,7 +400,7 @@ describe('/hdc/bassReferral', () => {
         licenceService.getLicence.mockResolvedValue({
           id: 1,
           licence: {},
-        })
+        } as any)
         const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
 
         return request(app)
@@ -423,7 +423,7 @@ describe('/hdc/bassReferral', () => {
         licenceService.getLicence.mockResolvedValue({
           id: 1,
           licence: { proposedAddress: { optOut: { decision: 'Yes' } } },
-        })
+        } as any)
         const hdcService = createHdcServiceStub()
         const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
@@ -449,7 +449,7 @@ describe('/hdc/bassReferral', () => {
         licenceService.getLicence.mockResolvedValue({
           id: 1,
           licence: { proposedAddress: { optOut: { decision: 'No' } } },
-        })
+        } as any)
         const hdcService = createHdcServiceStub()
         const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 

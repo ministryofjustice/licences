@@ -16,7 +16,7 @@ describe('/hdc/proposedAddress/', () => {
         curfewAddress: {},
       },
     },
-  })
+  } as any)
   const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
   describe('Should render each page', () => {
     test(`rejected/1 renders the "Curfew address rejected" page`, () => {
@@ -57,7 +57,7 @@ describe('/hdc/proposedAddress/', () => {
             },
           },
         },
-      })
+      } as any)
 
       return request(app)
         .get('/hdc/proposedAddress/curfewAddress/1')
@@ -120,7 +120,7 @@ describe('/hdc/proposedAddress/', () => {
         licenceService.getLicence.mockResolvedValue({
           id: 1,
           licence: previousOptOut ? { proposedAddress: { optOut: { decision: previousOptOut } } } : {},
-        })
+        } as any)
         const testApp = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
         return request(testApp)
@@ -145,7 +145,7 @@ describe('/hdc/proposedAddress/', () => {
         licenceService.getLicence.mockResolvedValue({
           id: 1,
           licence: { proposedAddress: { optOut: { decision: 'No' } } },
-        })
+        } as any)
         const testApp = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
         return request(testApp)
