@@ -1,19 +1,13 @@
-const request = require('supertest')
-const { mockAudit } = require('../mockClients')
-const { appSetup, testFormPageGets } = require('../supertestSetup')
+import request from 'supertest'
+import { mockAudit } from '../mockClients'
+import { appSetup, testFormPageGets } from '../supertestSetup'
 
-const {
-  createPrisonerServiceStub,
-  createLicenceServiceStub,
-  createSignInServiceStub,
-  createNomisPushServiceStub,
-  createAuditServiceStub,
-} = require('../mockServices')
+import { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createNomisPushServiceStub, createAuditServiceStub } from '../mockServices'
 
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
-const createRoute = require('../../server/routes/approval').default
-const formConfig = require('../../server/routes/config/approval')
-const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
+import standardRouter from '../../server/routes/routeWorkers/standardRouter'
+import createRoute from '../../server/routes/approval'
+import * as formConfig from '../../server/routes/config/approval'
+import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTokenVerifier'
 
 const prisonerInfoResponse = {
   bookingId: 1,

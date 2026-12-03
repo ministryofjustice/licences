@@ -1,23 +1,17 @@
-const request = require('supertest')
-const { mockAudit } = require('../mockClients')
-const { appSetup } = require('../supertestSetup')
-const config = require('../../server/config').default
+import request from 'supertest'
+import { mockAudit } from '../mockClients'
+import { appSetup } from '../supertestSetup'
+import config from '../../server/config'
 
-const {
-  caseListServiceStub,
-  createPrisonerServiceStub,
-  createLicenceServiceStub,
-  createSignInServiceStub,
-  createAuditServiceStub,
-} = require('../mockServices')
+import { caseListServiceStub, createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createAuditServiceStub } from '../mockServices'
 
-const caseListResponse = require('../stubs/caseListResponse')
-const NullTokenVerifier = require('../../server/authentication/tokenverifier/NullTokenVerifier')
+import caseListResponse from '../stubs/caseListResponse'
+import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTokenVerifier'
+
+import standardRouter from '../../server/routes/routeWorkers/standardRouter'
+import createCaseListRoute from '../../server/routes/caseList'
 
 caseListServiceStub.getHdcCaseList.mockResolvedValue(caseListResponse)
-
-const standardRouter = require('../../server/routes/routeWorkers/standardRouter').default
-const createCaseListRoute = require('../../server/routes/caseList').default
 
 describe('GET /caseList', () => {
   let app

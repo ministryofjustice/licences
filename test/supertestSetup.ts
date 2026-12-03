@@ -1,18 +1,20 @@
-/* eslint-disable no-undef */
-const request = require('supertest')
-const express = require('express')
-const path = require('path')
-const bodyParser = require('body-parser')
-const cookieSession = require('cookie-session')
-const passport = require('passport')
-const pdfRenderer = require('../server/utils/renderPdf')
-const { mockAudit } = require('./mockClients')
-const NullTokenVerifier = require('../server/authentication/tokenverifier/NullTokenVerifier')
 
-const { createSignInServiceStub, createPrisonerServiceStub, createLicenceServiceStub, createAuditServiceStub} = require('./mockServices')
-const standardRouter = require('../server/routes/routeWorkers/standardRouter').default
-const { GotenbergClient } = require('../server/data/gotenbergClient')
-const { links } = require('../server/config').default
+import request from 'supertest'
+import express from 'express'
+import * as path from 'path'
+import bodyParser from 'body-parser'
+import cookieSession from 'cookie-session'
+import passport from 'passport'
+import pdfRenderer from '../server/utils/renderPdf'
+import { mockAudit } from './mockClients'
+import NullTokenVerifier from '../server/authentication/tokenverifier/NullTokenVerifier'
+
+import { createSignInServiceStub, createPrisonerServiceStub, createLicenceServiceStub, createAuditServiceStub } from './mockServices'
+import standardRouter from '../server/routes/routeWorkers/standardRouter'
+import { GotenbergClient } from '../server/data/gotenbergClient'
+import config from '../server/config'
+
+const { links } = config
 
 function testFormPageGets(app, routes, licenceServiceStub) {
   describe('licence exists for bookingId', () => {
@@ -133,8 +135,8 @@ const startRoute = (
   route,
   urlPath,
   user,
-  auditKey,
-  config,
+  auditKey?,
+  routeConfig?,
   audit = mockAudit(),
   flash = jest.fn().mockReturnValue([])
 ) => {
@@ -149,15 +151,10 @@ const startRoute = (
     audit,
     signInService,
     tokenVerifier: new NullTokenVerifier(),
-    config,
+    config: routeConfig,
   })
   const builtRoute = baseRouter(route, { auditKey })
   return appSetup(builtRoute, user, urlPath, flash)
 }
 
-module.exports = {
-  testFormPageGets,
-  users,
-  appSetup,
-  startRoute,
-}
+export { testFormPageGets, users, appSetup, startRoute }
