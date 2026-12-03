@@ -1,4 +1,4 @@
-const { getReviewSections } = require('../../../server/routes/viewModels/reviewModels')
+import { getReviewSections } from '../../../server/routes/viewModels/reviewModels'
 
 describe('Review page models', () => {
   describe('getReviewSections', () => {

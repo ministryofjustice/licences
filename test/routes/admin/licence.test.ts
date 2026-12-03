@@ -1,14 +1,9 @@
-const request = require('supertest')
+import request from 'supertest'
 
-const {
-  createPrisonerServiceStub,
-  createLicenceServiceStub,
-  createSignInServiceStub,
-  createNomisPushServiceStub,
-} = require('../../mockServices')
-const { startRoute } = require('../../supertestSetup')
+import { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createNomisPushServiceStub } from '../../mockServices'
+import { startRoute } from '../../supertestSetup'
 
-const createAdminRoute = require('../../../server/routes/admin/licence')
+import createAdminRoute from '../../../server/routes/admin/licence'
 
 describe('/licences/', () => {
   let audit

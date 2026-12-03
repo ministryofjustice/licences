@@ -1,4 +1,4 @@
-const reportingInstructions = require('../../../../../server/routes/viewModels/taskLists/tasks/reportingInstructions').default
+import reportingInstructions from '../../../../../server/routes/viewModels/taskLists/tasks/reportingInstructions'
 
 describe('reporting instructions task', () => {
   describe('label', () => {

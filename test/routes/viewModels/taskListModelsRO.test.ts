@@ -1,4 +1,4 @@
-const { getTaskLists } = require('../../../server/routes/viewModels/taskListModels')
+import { getTaskLists } from '../../../server/routes/viewModels/taskListModels'
 
 describe('TaskList models', () => {
   const proposedCurfewAddressRejected = {

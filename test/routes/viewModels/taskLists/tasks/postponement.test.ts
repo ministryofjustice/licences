@@ -1,4 +1,4 @@
-const { postpone, postponeOrRefuse } = require('../../../../../server/routes/viewModels/taskLists/tasks/postponement')
+import { postpone, postponeOrRefuse } from '../../../../../server/routes/viewModels/taskLists/tasks/postponement'
 
 describe('postpone', () => {
   test('should return HDC application postponed if postponed = true', () => {

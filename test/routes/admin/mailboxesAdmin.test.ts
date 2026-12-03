@@ -1,19 +1,14 @@
-const request = require('supertest')
+import request from 'supertest'
 
-const { appSetup } = require('../../supertestSetup')
+import { appSetup } from '../../supertestSetup'
 
-const {
-  createPrisonerServiceStub,
-  createLicenceServiceStub,
-  createSignInServiceStub,
-  createAuditServiceStub,
-} = require('../../mockServices')
+import { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createAuditServiceStub } from '../../mockServices'
 
-const { mockAudit } = require('../../mockClients')
+import { mockAudit } from '../../mockClients'
 
-const standardRouter = require('../../../server/routes/routeWorkers/standardRouter').default
-const createAdminRoute = require('../../../server/routes/admin/mailboxes').default
-const NullTokenVerifier = require('../../../server/authentication/tokenverifier/NullTokenVerifier')
+import standardRouter from '../../../server/routes/routeWorkers/standardRouter'
+import createAdminRoute from '../../../server/routes/admin/mailboxes'
+import NullTokenVerifier from '../../../server/authentication/tokenverifier/NullTokenVerifier'
 
 describe('/admin', () => {
   let configClient

@@ -1,4 +1,4 @@
-const roSubmit = require('../../../../../../server/routes/viewModels/taskLists/tasks/ro/submitToCa').default
+import roSubmit from '../../../../../../server/routes/viewModels/taskLists/tasks/ro/submitToCa'
 
 describe('victim liaison task', () => {
   describe('getLabel', () => {

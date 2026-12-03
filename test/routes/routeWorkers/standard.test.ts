@@ -1,5 +1,5 @@
-const standard = require('../../../server/routes/routeWorkers/standard').default
-const { createLicenceServiceStub, createNomisPushServiceStub } = require('../../mockServices')
+import standard from '../../../server/routes/routeWorkers/standard'
+import { createLicenceServiceStub, createNomisPushServiceStub } from '../../mockServices'
 
 const testLicence = {
   id: 1,

@@ -1,4 +1,4 @@
-const finalChecks = require('../../../../../server/routes/viewModels/taskLists/tasks/finalChecks').default
+import finalChecks from '../../../../../server/routes/viewModels/taskLists/tasks/finalChecks'
 
 describe('final checks task', () => {
   describe('review', () => {

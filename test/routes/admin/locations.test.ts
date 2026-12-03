@@ -1,9 +1,9 @@
-const request = require('supertest')
+import request from 'supertest'
 
-const { startRoute } = require('../../supertestSetup')
-const { createLduServiceStub } = require('../../mockServices')
+import { startRoute } from '../../supertestSetup'
+import { createLduServiceStub } from '../../mockServices'
 
-const createAdminRoute = require('../../../server/routes/admin/locations').default
+import createAdminRoute from '../../../server/routes/admin/locations'
 
 describe('/locations', () => {
   const probationAreas = [
