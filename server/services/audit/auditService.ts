@@ -111,10 +111,10 @@ export default class AuditService {
       subjectType,
       subjectId,
       correlationId: requestId,
-      who: user.username,
+      who: user?.username ?? '',
       details: {
         build: config.gitRef,
-        userRoles: user.roles,
+        userRoles: user?.roles ?? [],
       },
     }
   }
