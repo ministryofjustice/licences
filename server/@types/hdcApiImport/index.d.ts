@@ -515,6 +515,7 @@ export interface components {
         | 'RISK_CHECKS_SUBMITTED'
         | 'ELIGIBLE'
         | 'INELIGIBLE'
+        | 'RESET'
       /** Format: int64 */
       licenceId: number
       /** Format: int64 */
@@ -1014,12 +1015,12 @@ export interface components {
       postRecallReleaseDate?: string | null
     }
     FailedMigrationSummary: {
-      /** Format: int64 */
-      errorCount: number
+      migrationTrigger: string
       /** Format: int64 */
       bookingId: number
       prisonNumber: string
-      migrationTrigger: string
+      /** Format: int64 */
+      errorCount: number
     }
     Pageable: {
       /** Format: int32 */

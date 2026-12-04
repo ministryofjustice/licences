@@ -93,6 +93,9 @@ export = (licenceService, signInService, prisonerService, audit, roNotificationH
       const bookingId = req.params.abookingId
       const { reset } = req.body
       const { username } = req.user
+      const licence = await licenceService.getLicence(bookingId)
+      const systemToken = await signInService.getClientCredentialsTokens(req.user.username)
+      const prisonerInfo = await prisonerService.getPrisonerDetails(bookingId, systemToken)
 
       if (!reset) {
         req.flash('errorObject', { reset: 'Select Yes or No' })
@@ -102,7 +105,7 @@ export = (licenceService, signInService, prisonerService, audit, roNotificationH
       if (reset === 'Yes') {
         await licenceService.resetLicence(bookingId)
         await audit.record('RESET', username, { bookingId })
-        await eventService.resetHDC(bookingId, username)
+        await eventService.resetHDC(bookingId, username, licence.id, prisonerInfo.offenderNo)
       }
       return res.redirect(`/admin/licences/${bookingId}`)
     })

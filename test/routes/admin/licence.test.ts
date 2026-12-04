@@ -209,6 +209,8 @@ describe('/licences/', () => {
   })
   describe('POST reset', () => {
     it('should call resetLicence, audit.record and nomis.resetHDC', async () => {
+      licenceService.getLicence.mockResolvedValue({ id: 1 } as LicenceRecord)
+      prisonerService.getPrisonerDetails.mockResolvedValue({ offenderNo: "A1111AA" })
       const app = createApp('batchUser')
       return request(app)
         .post('/admin/licences/events/100/reset-licence')
@@ -218,7 +220,7 @@ describe('/licences/', () => {
         .expect(() => {
           expect(licenceService.resetLicence).toHaveBeenCalledWith('100')
           expect(audit.record).toHaveBeenCalledWith('RESET', 'NOMIS_BATCHLOAD', { bookingId: '100' })
-          expect(eventService.resetHDC).toHaveBeenCalledWith('100', 'NOMIS_BATCHLOAD')
+          expect(eventService.resetHDC).toHaveBeenCalledWith('100', 'NOMIS_BATCHLOAD', 1, "A1111AA")
         })
     })
 

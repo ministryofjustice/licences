@@ -573,13 +573,25 @@ describe('eventService', () => {
 
   describe('resetHDC', () => {
     it('should call nomisClient', async () => {
-      await service.resetHDC(1, username)
+      await service.resetHDC(1, username, 1, "A1111AA")
       expect(nomisClientMock.resetHDC).toHaveBeenCalledWith(1)
     })
 
     test('should throw error if API gives 409', async () => {
       nomisClientMock.resetHDC.mockRejectedValue({ status: 409 })
-      await expect(service.resetHDC(1, username)).rejects.toThrow('Nomis Push Conflict')
+      await expect(service.resetHDC(1, username, 1, "A1111AA")).rejects.toThrow('Nomis Push Conflict')
+    })
+
+    it('should create a CVL event', async () => {
+      await service.resetHDC(1, username, 1, "A1111AA")
+      expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
+        eventType: 'RESET',
+        bookingId: 1,
+        licenceId: 1,
+        nomsNumber: "A1111AA",
+        triggeredBy: username,
+        reason: `${username} reset HDC case for bookingId: ${bookingId}`
+      })
     })
   })
 })
