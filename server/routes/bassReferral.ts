@@ -10,7 +10,7 @@ export default ({ licenceService, eventService, hdcService }) =>
       formConfig,
       licenceService,
       sectionName: 'bassReferral',
-      processingCallbacks: { bassOffer: postCas2AddressSubmitted },
+      processingCallbacks: { bassOffer: postCas2AddressSubmitted, approvedPremisesAddress: postApprovedPremisesAddressSubmitted },
     })
 
     async function postCas2AddressSubmitted({ req, res, bookingId, updatedLicence }) {
@@ -32,6 +32,23 @@ export default ({ licenceService, eventService, hdcService }) =>
         nomsNumber: offenderNo,
         triggeredBy: username,
         reason: `${username} submitted a CAS2 address in HDC`,
+      })
+    }
+
+    async function postApprovedPremisesAddressSubmitted({ req, res, bookingId, updatedLicence }) {
+      if (getIn(updatedLicence, ['bassReferral', 'bassAreaCheck', 'approvedPremisesRequiredYesNo']) !== 'Yes') return
+
+      const { id: licenceId } = res.locals.licence
+      const { offenderNo } = res.locals.prisoner
+      const { username } = req.user
+
+      await hdcService.postCvlEvent({
+        eventType: 'HDC_ADDRESS_SUBMITTED',
+        bookingId: parseInt(bookingId, 10),
+        licenceId,
+        nomsNumber: offenderNo,
+        triggeredBy: username,
+        reason: `${username} submitted an approved premises address in HDC`,
       })
     }
 

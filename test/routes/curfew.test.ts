@@ -518,6 +518,108 @@ describe('/hdc/curfew', () => {
     })
   })
 
+  describe('approvedPremisesAddress', () => {
+    const route = {
+        url: '/hdc/curfew/approvedPremisesAddress/1',
+        body: { bookingId: 1, approvedPremisesRequiredYesNo: 'Yes' },
+        form: 'approvedPremisesAddress',
+        nextPath: '/hdc/taskList/1',
+        user: 'roUser',
+    }
+
+    test(`renders the correct next path page`, () => {
+      const licenceService = createLicenceServiceStub()
+      const app = createApp({ licenceServiceStub: licenceService }, route.user)
+      licenceService.update = jest.fn().mockReturnValue({
+        curfew: { approvedPremises: { required: 'Yes' } },
+      })
+      return request(app)
+        .post(route.url)
+        .send(route.body)
+        .expect(302)
+        .expect((res) => {
+          expect(licenceService.update).toHaveBeenCalled()
+          expect(licenceService.update).toHaveBeenCalledWith({
+            bookingId: '1',
+            originalLicence: { licence: { key: 'value' } },
+            config: formConfig[route.form],
+            userInput: route.body,
+            licenceSection: 'curfew',
+            formName: route.form,
+            postRelease: false,
+          })
+
+          expect(res.header.location).toBe(route.nextPath)
+        })
+    })
+    test(`publishes hdc address event when the COM saves an approved premises address`, async () => {
+      const licenceService = createLicenceServiceStub()
+      licenceService.update.mockResolvedValue({
+        curfew: { approvedPremisesAddress: {
+          addressLine1: 'Test', addressLine2: 'Test', addressTown: 'Test', postCode: 'TE1 1ST' },
+          approvedPremises: { required: 'Yes' } },
+      })
+      const hdcService = createHdcServiceStub()
+      licenceService.getLicence.mockResolvedValue({ id: 123, licence: {} } as LicenceRecord)
+      const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'roUser')
+
+      await request(app).post(route.url).send(route.body).expect(302)
+
+      expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
+        eventType: 'HDC_ADDRESS_SUBMITTED',
+        bookingId: 1,
+        licenceId: 123,
+        nomsNumber: 'A1234AA',
+        triggeredBy: 'RO_USER',
+        reason: 'RO_USER submitted an approved premises address in HDC',
+      })
+    })
+
+    test(`publishes hdc address event when the CA saves an approved premises address`, async () => {
+      const licenceService = createLicenceServiceStub()
+      licenceService.update.mockResolvedValue({
+        curfew: { approvedPremisesAddress: {
+          addressLine1: 'Test', addressLine2: 'Test', addressTown: 'Test', postCode: 'TE1 1ST' },
+          approvedPremises: { required: 'Yes' } },
+      })
+      const hdcService = createHdcServiceStub()
+      licenceService.getLicence.mockResolvedValue({ id: 123, licence: {}, stage: 'PROCESSING_CA' } as LicenceRecord)
+      const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+      await request(app).post(route.url).send(route.body).expect(302)
+
+      expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
+        eventType: 'HDC_ADDRESS_SUBMITTED',
+        bookingId: 1,
+        licenceId: 123,
+        nomsNumber: 'A1234AA',
+        triggeredBy: 'CA_USER_TEST',
+        reason: 'CA_USER_TEST submitted an approved premises address in HDC',
+      })
+    })
+
+    test(`does not publish the hdc address event for an invalid approved premises submission`, async () => {
+      const licenceService = createLicenceServiceStub()
+      licenceService.update.mockResolvedValue({
+        curfew: { approvedPremises: { required: 'Yes' } }
+      })
+      licenceService.validateForm.mockReturnValue({ approvedPremisesAddress: 'Enter an address' })
+      const hdcService = createHdcServiceStub()
+      const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'roUser')
+
+      await request(app).post(route.url).send(route.body).expect(302).expect('Location', route.url)
+
+      expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
+    })
+
+    test('throws an error if logged in as dm', async () => {
+      const licenceService = createLicenceServiceStub()
+      const app = createApp({ licenceServiceStub: licenceService }, 'dmUser')
+
+      await request(app).post(route.url).send(route.body).expect(403)
+    })
+  })
+
   describe('approvedPremisesChoice NOMIS status', () => {
     test(`should not push nomis if not optout`, () => {
       const eventService = createNomisPushServiceStub()

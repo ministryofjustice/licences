@@ -7,7 +7,7 @@ import { isPostApproval } from '../services/config/licenceStage'
 
 export default ({ licenceService, eventService, hdcService }) =>
   (router, audited, { pushToNomis }) => {
-    const standard = createStandardRoutes({ formConfig, licenceService, sectionName: 'curfew' })
+    const standard = createStandardRoutes({ formConfig, licenceService, sectionName: 'curfew', processingCallbacks: { approvedPremisesAddress: postApprovedPremisesAddressSubmitted } })
 
     router.get('/approvedPremises/:bookingId', approvedPremisesGets('approvedPremises'))
     router.get('/approvedPremises/:action/:bookingId', approvedPremisesGets('approvedPremises'))
@@ -21,6 +21,23 @@ export default ({ licenceService, eventService, hdcService }) =>
       audited,
       asyncMiddleware(standard.callbackPost('approvedPremises'))
     )
+
+    async function postApprovedPremisesAddressSubmitted({ req, res, bookingId, updatedLicence }) {
+      if (getIn(updatedLicence, ['curfew', 'approvedPremises', 'required']) !== 'Yes' ) return
+
+      const { id: licenceId } = res.locals.licence
+      const { offenderNo } = res.locals.prisoner
+      const { username } = req.user
+
+      await hdcService.postCvlEvent({
+        eventType: 'HDC_ADDRESS_SUBMITTED',
+        bookingId: parseInt(bookingId, 10),
+        licenceId,
+        nomsNumber: offenderNo,
+        triggeredBy: username,
+        reason: `${username} submitted an approved premises address in HDC`,
+      })
+    }
 
     function approvedPremisesGets(formName) {
       return (req, res) => {

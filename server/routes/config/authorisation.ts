@@ -35,13 +35,15 @@ export default {
   'hdc/bassReferral/unsuitable': {
     authorised: [{ role: 'CA' }],
   },
+  '/hdc/bassReferral/approvedPremisesAddress/': {
+    authorised: [{ role: 'CA' }, { role: 'RO' }],
+  },
   'hdc/proposedAddress/curfewAddress': {
     authorised: [{ role: 'CA' }, { role: 'RO' }],
   },
   'hdc/eligibility/exceptionalCircumstances/': {
     authorised: [{ role: 'CA' }],
   },
-
   '/hdc/curfew/withdrawAddress/': {
     authorised: [{ role: 'CA' }],
   },
