@@ -209,8 +209,8 @@ describe('/licences/', () => {
   })
   describe('POST reset', () => {
     it('should call resetLicence, audit.record and nomis.resetHDC', async () => {
-      licenceService.getLicence.mockReturnValue({ bookingId: '100', id: 1 })
-      prisonerService.getPrisonerDetails.mockReturnValue({ offenderNo: "A1111AA" })
+      licenceService.getLicence.mockResolvedValue({ id: 1 } as LicenceRecord)
+      prisonerService.getPrisonerDetails.mockResolvedValue({ offenderNo: "A1111AA" })
       const app = createApp('batchUser')
       return request(app)
         .post('/admin/licences/events/100/reset-licence')
