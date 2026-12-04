@@ -36,15 +36,6 @@ function checkDateAgainstToday(dateString: string) {
       const startOfToday = getStartOfToday()
       const active = dateObj !== null && dateObj.getTime() <= startOfToday.getTime()
 
-      // eslint-disable-next-line no-console
-      console.log(
-        `isActive date config toggle: ` +
-          `Config value=${dateString},  ` +
-          `config Date=${dateObj?.toDateString() ?? 'null'}, ` +
-          `today=${startOfToday.toDateString()}` +
-          `isActive= ${active}`
-      )
-
       return active
     }
   }

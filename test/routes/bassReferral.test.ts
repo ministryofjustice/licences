@@ -83,11 +83,11 @@ describe('/hdc/bassReferral', () => {
             bassReferral: { bassOffer: { bassAccepted: route.body.bassAccepted } },
           })
           const hdcService = createHdcServiceStub()
-          licenceService.getLicence.mockReturnValue({
+          licenceService.getLicence.mockResolvedValue({
             id: 123,
             stage: route.form === 'bassOffer' ? 'DECIDED' : 'ELIGIBILITY',
             licence: { bassReferral: {} },
-          } as any)
+          } as LicenceRecord)
           const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
           await request(app).post(route.url).send(route.body).expect(302)
@@ -126,11 +126,11 @@ describe('/hdc/bassReferral', () => {
           if (route.form !== 'bassOffer') return
 
           const licenceService = createLicenceServiceStub()
-          licenceService.getLicence.mockReturnValue({
+          licenceService.getLicence.mockResolvedValue({
             id: 123,
             stage: 'ELIGIBILITY',
             licence: { bassReferral: {} },
-          } as any)
+          } as LicenceRecord)
           licenceService.update.mockResolvedValue({
             bassReferral: { bassOffer: { bassAccepted: 'Yes' } },
           })
@@ -162,11 +162,11 @@ describe('/hdc/bassReferral', () => {
       'does not publish the CAS2 address event when the CAS2 offer is %s',
       async (bassAccepted) => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockReturnValue({
+        licenceService.getLicence.mockResolvedValue({
           id: 123,
           stage: 'DECIDED',
           licence: { bassReferral: {} },
-        } as any)
+        } as LicenceRecord)
         licenceService.update.mockResolvedValue({
           bassReferral: { bassOffer: { bassAccepted } },
         })
@@ -323,6 +323,65 @@ describe('/hdc/bassReferral', () => {
 
             expect(res.header.location).toBe('/hdc/bassReferral/bassWithdrawn/1')
           })
+      })
+
+      test.each(['offer', 'request'])(
+        'publishes an address withdrawn event when the CAS2 %s is withdrawn with an address',
+        async (withdrawalType) => {
+          const licenceService = createLicenceServiceStub()
+          licenceService.getLicence.mockResolvedValue({
+            id: 123,
+            licence: {
+              bassReferral: {
+                bassOffer: {
+                  bassAccepted: 'Yes',
+                  addressLine1: '123 Test Street',
+                  addressTown: 'Test Town',
+                  postCode: 'AB1 2CD',
+                },
+              },
+            },
+          } as LicenceRecord)
+          const hdcService = createHdcServiceStub()
+          const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+          await request(app)
+            .post('/hdc/bassReferral/bassOffer/withdraw/1')
+            .send({ withdrawalType })
+            .expect(302)
+
+          expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
+            eventType: 'ADDRESS_WITHDRAWN',
+            bookingId: 1,
+            licenceId: 123,
+            nomsNumber: 'A1234AA',
+            triggeredBy: 'CA_USER_TEST',
+            reason: 'CA_USER_TEST withdrew the CAS2 address in HDC',
+          })
+        }
+      )
+
+      test('does not publish an event when the CAS2 request has no address', async () => {
+        const licenceService = createLicenceServiceStub()
+        licenceService.getLicence.mockResolvedValue({
+          id: 123,
+          licence: {
+            bassReferral: {
+              bassOffer: {
+                bassAccepted: 'Yes',
+              },
+            },
+          },
+        } as LicenceRecord)
+        const hdcService = createHdcServiceStub()
+        const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+        await request(app)
+          .post('/hdc/bassReferral/bassOffer/withdraw/1')
+          .send({ withdrawalType: 'request' })
+          .expect(302)
+
+        expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
       })
     })
 
