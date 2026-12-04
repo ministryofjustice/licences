@@ -83,11 +83,11 @@ describe('/hdc/bassReferral', () => {
             bassReferral: { bassOffer: { bassAccepted: route.body.bassAccepted } },
           })
           const hdcService = createHdcServiceStub()
-          licenceService.getLicence.mockReturnValue({
+          licenceService.getLicence.mockResolvedValue({
             id: 123,
             stage: route.form === 'bassOffer' ? 'DECIDED' : 'ELIGIBILITY',
             licence: { bassReferral: {} },
-          } as any)
+          } as LicenceRecord)
           const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
           await request(app).post(route.url).send(route.body).expect(302)
@@ -126,11 +126,11 @@ describe('/hdc/bassReferral', () => {
           if (route.form !== 'bassOffer') return
 
           const licenceService = createLicenceServiceStub()
-          licenceService.getLicence.mockReturnValue({
+          licenceService.getLicence.mockResolvedValue({
             id: 123,
             stage: 'ELIGIBILITY',
             licence: { bassReferral: {} },
-          } as any)
+          } as LicenceRecord)
           licenceService.update.mockResolvedValue({
             bassReferral: { bassOffer: { bassAccepted: 'Yes' } },
           })
@@ -162,11 +162,11 @@ describe('/hdc/bassReferral', () => {
       'does not publish the CAS2 address event when the CAS2 offer is %s',
       async (bassAccepted) => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockReturnValue({
+        licenceService.getLicence.mockResolvedValue({
           id: 123,
           stage: 'DECIDED',
           licence: { bassReferral: {} },
-        } as any)
+        } as LicenceRecord)
         licenceService.update.mockResolvedValue({
           bassReferral: { bassOffer: { bassAccepted } },
         })
@@ -329,7 +329,7 @@ describe('/hdc/bassReferral', () => {
         'publishes an address withdrawn event when the CAS2 %s is withdrawn with an address',
         async (withdrawalType) => {
           const licenceService = createLicenceServiceStub()
-          licenceService.getLicence.mockReturnValue({
+          licenceService.getLicence.mockResolvedValue({
             id: 123,
             licence: {
               bassReferral: {
@@ -341,7 +341,7 @@ describe('/hdc/bassReferral', () => {
                 },
               },
             },
-          })
+          } as LicenceRecord)
           const hdcService = createHdcServiceStub()
           const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
@@ -363,7 +363,7 @@ describe('/hdc/bassReferral', () => {
 
       test('does not publish an event when the CAS2 request has no address', async () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockReturnValue({
+        licenceService.getLicence.mockResolvedValue({
           id: 123,
           licence: {
             bassReferral: {
@@ -372,7 +372,7 @@ describe('/hdc/bassReferral', () => {
               },
             },
           },
-        })
+        } as LicenceRecord)
         const hdcService = createHdcServiceStub()
         const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
