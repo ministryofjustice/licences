@@ -1,4 +1,5 @@
 import request from 'supertest'
+import type { LicenceRecord } from '../../../server/services/licenceService'
 
 import { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createNomisPushServiceStub } from '../../mockServices'
 import { startRoute } from '../../supertestSetup'
@@ -55,7 +56,7 @@ describe('/licences/', () => {
     })
 
     test('Renders notify button when assigned to RO', () => {
-      licenceService.getLicence.mockReturnValue({ stage: 'PROCESSING_RO' })
+      licenceService.getLicence.mockResolvedValue({ stage: 'PROCESSING_RO' } as LicenceRecord)
       const app = createApp('batchUser')
       return request(app)
         .get('/admin/licences/1')
@@ -114,7 +115,7 @@ describe('/licences/', () => {
 
   describe('GET notify Ro', () => {
     test('Renders HTML output', () => {
-      prisonerService.getPrisonerDetails.mockReturnValue({ com: { name: 'Bob' } })
+      prisonerService.getPrisonerDetails.mockReturnValue({ com: { name: 'Bob' } } as any)
       const app = createApp('batchUser')
       return request(app)
         .get('/admin/licences/1/notifyRo')
@@ -137,7 +138,7 @@ describe('/licences/', () => {
         firstName: 'first',
         lastName: 'last',
         offenderNo: 'AB1234A',
-      })
+      } as any)
       const app = createApp('batchUser')
       return request(app)
         .post('/admin/licences/1/notifyRo')
@@ -172,7 +173,7 @@ describe('/licences/', () => {
 
   describe('GET reset', () => {
     it('should call prisoner service', () => {
-      prisonerService.getPrisonerDetails.mockReturnValue({ com: { name: 'Test' } })
+      prisonerService.getPrisonerDetails.mockReturnValue({ com: { name: 'Test' } } as any)
       const app = createApp('batchUser')
       return request(app)
         .get('/admin/licences/events/1/reset-licence')
@@ -183,7 +184,7 @@ describe('/licences/', () => {
     })
 
     it('should render errors', () => {
-      prisonerService.getPrisonerDetails.mockReturnValue({ com: { name: 'Test' } })
+      prisonerService.getPrisonerDetails.mockReturnValue({ com: { name: 'Test' } } as any)
       flash.mockReturnValue([{ reset: 'some value' }])
 
       const app = createApp('batchUser')
@@ -195,7 +196,7 @@ describe('/licences/', () => {
         })
     })
     it('should render prisoner name', () => {
-      prisonerService.getPrisonerDetails.mockReturnValue({ com: { name: 'Test Person' } })
+      prisonerService.getPrisonerDetails.mockReturnValue({ com: { name: 'Test Person' } } as any)
       const app = createApp('batchUser')
       return request(app)
         .get('/admin/licences/events/1/reset-licence')

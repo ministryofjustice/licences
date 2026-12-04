@@ -59,14 +59,14 @@ describe('PDF:', () => {
     pdfServiceStub.checkAndTakeSnapshot.mockReset()
     licenceServiceStub.getLicence.mockResolvedValue({
       licence: { key: 'value', document: { template: { decision: 'hdc_ap' } } },
-    })
+    } as any)
     prisonerServiceStub.getPrisonerPersonalDetails.mockResolvedValue({ agencyLocationId: 'somewhere' })
   })
 
   describe('GET /selectLicenceType', () => {
     test('renders dropdown containing licence types', () => {
       licenceServiceStub.getLicence.mockReset()
-      licenceServiceStub.getLicence.mockResolvedValue({ licence: { key: 'value' } })
+      licenceServiceStub.getLicence.mockResolvedValue({ licence: { key: 'value' } } as unknown as LicenceRecord)
 
       return request(app)
         .get('/hdc/pdf/selectLicenceType/123')
@@ -82,7 +82,7 @@ describe('PDF:', () => {
       licenceServiceStub.getLicence.mockResolvedValue({
         approvedVersionDetails: { template: 'hdc_ap' },
         licence: { document: { template: { decision: 'hdc_ap', offenceCommittedBeforeFeb2015: 'Yes' } } },
-      })
+      } as any)
 
       return request(app)
         .get('/hdc/pdf/selectLicenceType/123')
@@ -96,7 +96,7 @@ describe('PDF:', () => {
     test('should throw if a non ca or ro tries to access the page', () => {
       app = createApp({}, 'dmUser')
 
-      licenceServiceStub.getLicence.mockResolvedValue({ approvedVersionDetails: { template: 'hdc_ap' } })
+      licenceServiceStub.getLicence.mockResolvedValue({ approvedVersionDetails: { template: 'hdc_ap' } } as unknown as LicenceRecord)
 
       return request(app).get('/hdc/pdf/selectLicenceType/123').expect(403)
     })
@@ -214,7 +214,7 @@ describe('PDF:', () => {
         versionDetails: { version: 1 },
         approvedVersionDetails: { template: 'hdc_ap', version: 1, timestamp: '11/12/13' },
         licence: { document: { template: { decision: 'hdc_ap' } } },
-      })
+      } as any)
 
       return request(app)
         .get('/hdc/pdf/taskList/1234')
@@ -236,7 +236,7 @@ describe('PDF:', () => {
         versionDetails: { version: 1, vary_version: 0 },
         approvedVersionDetails: { template: 'hdc_ap', version: 1, vary_version: 0, timestamp: '11/12/13' },
         licence: { document: { template: { decision: 'hdc_yn' } } },
-      })
+      } as any)
 
       return request(app)
         .get('/hdc/pdf/taskList/1235')
@@ -259,7 +259,7 @@ describe('PDF:', () => {
         versionDetails: { version: 2, vary_version: 0 },
         approvedVersionDetails: { template: 'hdc_ap', version: 1, vary_version: 1, timestamp: '11/12/13' },
         licence: { document: { template: { decision: 'hdc_ap' } } },
-      })
+      } as any)
 
       return request(app)
         .get('/hdc/pdf/taskList/1236')
@@ -281,7 +281,7 @@ describe('PDF:', () => {
       licenceServiceStub.getLicence.mockResolvedValue({
         version: 2,
         approvedVersionDetails: { template: 'hdc_ap', version: 1, timestamp: '11/12/13' },
-      })
+      } as any)
 
       return request(app).get('/hdc/pdf/taskList/1237').expect(403)
     })

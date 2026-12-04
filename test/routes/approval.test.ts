@@ -47,7 +47,7 @@ describe('/hdc/approval', () => {
         proposedAddress: { curfewAddress: { addressLine1: 'line1' } },
         curfew: { curfewAddressReview: { consent: 'No' } },
       },
-    })
+    } as any)
     app = createApp({ licenceServiceStub: service }, 'dmUser')
     const routes = [
       { url: '/hdc/approval/release/1', content: 'Do you approve HDC release for this offender?' },

@@ -9,29 +9,75 @@ import { DeliusIds } from '../data/licenceClientTypes'
 const logger = require('../../log')
 const { isEmpty } = require('../utils/functionalHelpers')
 
-export = function createCaseListService(
-  nomisClientBuilder,
-  roService: RoService,
-  licenceClient: LicenceClient,
-  caseListFormatter
-) {
-  async function getCaseList(username, role, token): Promise<{ hdcEligible: any[]; message?: string }> {
+const validateDeliusIds = (deliusIds: DeliusIds[]): Result<DeliusIds[], string> =>
+  !Array.isArray(deliusIds) || deliusIds.length < 1 || isEmpty(deliusIds[0].staffIdentifier)
+    ? Fail('Delius username not found for current user')
+    : Success(deliusIds)
+
+const getDeliusId = (deliusIds: DeliusIds[]): Result<DeliusIds, string> =>
+  deliusIds.length > 1 ? Fail('Multiple Delius usernames found for current user') : Success(deliusIds[0])
+
+function neededForRole(prisoner, role) {
+  const interestedStatuses = {
+    RO: [
+      { stage: 'PROCESSING_RO' },
+      { stage: 'PROCESSING_CA' },
+      { stage: 'APPROVAL' },
+      { stage: 'DECIDED' },
+      { stage: 'MODIFIED' },
+      { stage: 'MODIFIED_APPROVAL' },
+    ],
+    DM: [
+      { stage: 'PROCESSING_CA', status: 'Postponed' },
+      { stage: 'APPROVAL' },
+      { stage: 'DECIDED' },
+      { stage: 'MODIFIED' },
+      { stage: 'MODIFIED_APPROVAL' },
+    ],
+  }
+
+  if (!interestedStatuses[role]) {
+    return true
+  }
+
+  const includedStage = interestedStatuses[role].find((config) => prisoner.stage === config.stage)
+
+  if (!includedStage) {
+    return false
+  }
+
+  if (includedStage.status) {
+    return includedStage.status === prisoner.status
+  }
+
+  return true
+}
+
+export default class CaseListService {
+  constructor(
+    private readonly nomisClientBuilder,
+    private readonly roService: RoService,
+    private readonly licenceClient: LicenceClient,
+    private readonly caseListFormatter
+  ) {}
+
+  private async getCaseList(username, role, token): Promise<{ hdcEligible: any[]; message?: string }> {
     switch (role) {
       case 'READONLY':
       case 'CA':
       case 'DM':
-        return getPrisonCaseList(token)
+        return this.getPrisonCaseList(token)
 
       case 'RO':
-        return getROCaseList(username, token)
+        return this.getROCaseList(username, token)
 
       default:
         throw Error(`Illegal state: unrecognised role ${role}`)
     }
   }
 
-  const getPrisonCaseList = async (token) => {
-    const hdcEligible = await nomisClientBuilder(token).getHdcEligiblePrisoners()
+  private async getPrisonCaseList(token) {
+    const hdcEligible = await this.nomisClientBuilder(token).getHdcEligiblePrisoners()
     return { hdcEligible }
   }
 
@@ -39,20 +85,20 @@ export = function createCaseListService(
    * Assume username is assigned to an RO.  Look up this user in the local db (staff_ids table) and take the staff identifier.
    * Alternatively if a unique staff identifier cannot be found in this db, ask Delius for a staff identifier.
    */
-  const getROCaseList = async (username, token) => {
-    const idsFromLocalDB = await getIdsFromDb(username)
-    const ids = await idsFromLocalDB.orRecoverAsync(() => getIdsFromDelius(username))
-    const offenders = await ids.mapAsync(getOffendersForIds(token))
+  private async getROCaseList(username, token) {
+    const idsFromLocalDB = await this.getIdsFromDb(username)
+    const ids = await idsFromLocalDB.orRecoverAsync(() => this.getIdsFromDelius(username))
+    const offenders = await ids.mapAsync(this.getOffendersForIds(token))
     return offenders.match(R.identity, (message) => ({ hdcEligible: [], message }))
   }
 
-  const getIdsFromDb = async (username: string): Promise<Result<DeliusIds, string>> => {
-    const deliusIds = await licenceClient.getDeliusIds(username)
+  private async getIdsFromDb(username: string): Promise<Result<DeliusIds, string>> {
+    const deliusIds = await this.licenceClient.getDeliusIds(username)
     return validateDeliusIds(deliusIds).flatMap(getDeliusId)
   }
 
-  const getIdsFromDelius = async (username: string): Promise<Result<DeliusIds, string>> => {
-    const staffDetailsResult = await getStaffDetailsFromDelius(username)
+  private async getIdsFromDelius(username: string): Promise<Result<DeliusIds, string>> {
+    const staffDetailsResult = await this.getStaffDetailsFromDelius(username)
 
     return staffDetailsResult.flatMap(({ staffId }) =>
       isEmpty(staffId)
@@ -61,77 +107,33 @@ export = function createCaseListService(
     )
   }
 
-  const getStaffDetailsFromDelius = async (username: string): Promise<Result<StaffDetails, string>> => {
-    const staffDetails = await roService.getStaffByUsername(username)
+  private async getStaffDetailsFromDelius(username: string): Promise<Result<StaffDetails, string>> {
+    const staffDetails = await this.roService.getStaffByUsername(username)
 
     return isEmpty(staffDetails)
       ? Fail(`Staff details not found in Delius for username: ${username}`)
       : Success(staffDetails)
   }
 
-  const validateDeliusIds = (deliusIds: DeliusIds[]): Result<DeliusIds[], string> =>
-    !Array.isArray(deliusIds) || deliusIds.length < 1 || isEmpty(deliusIds[0].staffIdentifier)
-      ? Fail('Delius username not found for current user')
-      : Success(deliusIds)
-
-  const getDeliusId = (deliusIds: DeliusIds[]): Result<DeliusIds, string> =>
-    deliusIds.length > 1 ? Fail('Multiple Delius usernames found for current user') : Success(deliusIds[0])
-
-  const getOffendersForIds =
-    (token: string) =>
-    async ({ staffIdentifier }: DeliusIds): Promise<{ hdcEligible: any[] }> => {
-      const offenders = await roService.getROPrisonersForStaffIdentifier(staffIdentifier, token)
+  private getOffendersForIds(token: string) {
+    return async ({ staffIdentifier }: DeliusIds): Promise<{ hdcEligible: any[] }> => {
+      const offenders = await this.roService.getROPrisonersForStaffIdentifier(staffIdentifier, token)
 
       const hdcEligible = (offenders || []).filter(R.path(['sentenceDetail', 'homeDetentionCurfewEligibilityDate']))
       return { hdcEligible }
     }
-
-  function neededForRole(prisoner, role) {
-    const interestedStatuses = {
-      RO: [
-        { stage: 'PROCESSING_RO' },
-        { stage: 'PROCESSING_CA' },
-        { stage: 'APPROVAL' },
-        { stage: 'DECIDED' },
-        { stage: 'MODIFIED' },
-        { stage: 'MODIFIED_APPROVAL' },
-      ],
-      DM: [
-        { stage: 'PROCESSING_CA', status: 'Postponed' },
-        { stage: 'APPROVAL' },
-        { stage: 'DECIDED' },
-        { stage: 'MODIFIED' },
-        { stage: 'MODIFIED_APPROVAL' },
-      ],
-    }
-
-    if (!interestedStatuses[role]) {
-      return true
-    }
-
-    const includedStage = interestedStatuses[role].find((config) => prisoner.stage === config.stage)
-
-    if (!includedStage) {
-      return false
-    }
-
-    if (includedStage.status) {
-      return includedStage.status === prisoner.status
-    }
-
-    return true
   }
 
-  async function getHdcCaseList(token, username, role, tab = 'active') {
+  async getHdcCaseList(token, username, role, tab = 'active') {
     try {
-      const { hdcEligible, message } = await getCaseList(username, role, token)
+      const { hdcEligible, message } = await this.getCaseList(username, role, token)
 
       if (isEmpty(hdcEligible)) {
         logger.info('No hdc eligible prisoners')
         return { hdcEligible: [], message: message || 'No HDC cases' }
       }
 
-      const formattedCaseList = await caseListFormatter.formatCaseList(hdcEligible, role)
+      const formattedCaseList = await this.caseListFormatter.formatCaseList(hdcEligible, role)
       const formatted = formattedCaseList.filter(
         (prisoner) => neededForRole(prisoner, role) && prisoner.activeCase === (tab === 'active')
       )
@@ -143,6 +145,4 @@ export = function createCaseListService(
       throw error
     }
   }
-
-  return { getHdcCaseList }
 }
