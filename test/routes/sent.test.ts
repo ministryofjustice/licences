@@ -230,7 +230,7 @@ function createAppForResubmission({ prisonerServiceStub }, user, stage, licence)
     approvedVersionDetails: { template: 'hdc_ap' },
     stage,
     licence,
-  })
+  } as any)
 
   const baseRouter = standardRouter({
     auditService,

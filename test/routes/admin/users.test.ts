@@ -27,6 +27,8 @@ describe('/admin', () => {
   beforeEach(() => {
     auditService = createAuditServiceStub()
     userAdminService = createUserAdminServiceStub()
+    // the route calls addRoUser, but UserAdminService has no such method
+    userAdminService.addRoUser = jest.fn()
     migrationService = {
       getStaffDetails: jest.fn(),
       addRoRole: jest.fn(),

@@ -13,7 +13,7 @@ import SignInService from '../authentication/signInService'
 import { LicenceService } from "./licenceService"
 import PrisonerService from './prisonerService'
 import { ConditionsServiceFactory } from "./conditionsService"
-import createCaseListService from "./caseListService"
+import CaseListService from "./caseListService"
 import MigrationService from './migrationService'
 import PdfService from './pdfService'
 import FormService from './formService'
@@ -97,7 +97,7 @@ const roService = new RoService(deliusClient, nomisClientBuilder)
 const caService = new CaService(roService, activeLduClient)
 const prisonerService = new PrisonerService(nomisClientBuilder, roService, signInService)
 const caseListFormatter = new CaseListFormatter(licenceClient)
-const caseListService = createCaseListService(nomisClientBuilder, roService, licenceClient, caseListFormatter)
+const caseListService = new CaseListService(nomisClientBuilder, roService, licenceClient, caseListFormatter)
 const pdfService = new PdfService(
   logger,
   licenceService,

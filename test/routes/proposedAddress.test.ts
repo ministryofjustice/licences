@@ -1,4 +1,5 @@
 import request from 'supertest'
+import type { LicenceRecord } from '../../server/services/licenceService'
 
 import { appSetup, testFormPageGets } from '../supertestSetup'
 
@@ -70,7 +71,7 @@ describe('/hdc/proposedAddress', () => {
 
       test('posts a residential address submitted event after a CA saves a valid address', () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockReturnValue({ id: 123, licence: {} })
+        licenceService.getLicence.mockResolvedValue({ id: 123, licence: {} } as LicenceRecord)
         licenceService.update.mockResolvedValue({ proposedAddress: { curfewAddress: {} } })
         const hdcService = createHdcServiceStub()
         const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
@@ -93,7 +94,7 @@ describe('/hdc/proposedAddress', () => {
 
       test('does not post an event when the address is invalid', () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockReturnValue({ id: 123, licence: {} })
+        licenceService.getLicence.mockResolvedValue({ id: 123, licence: {} } as LicenceRecord)
         licenceService.update.mockResolvedValue({ proposedAddress: { curfewAddress: {} } })
         licenceService.validateForm.mockReturnValue({ addressLine1: 'Enter an address' })
         const hdcService = createHdcServiceStub()
@@ -111,7 +112,7 @@ describe('/hdc/proposedAddress', () => {
 
       test('posts an event when an authorised RO saves an address', () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockReturnValue({ id: 123, licence: {} })
+        licenceService.getLicence.mockResolvedValue({ id: 123, licence: {} } as LicenceRecord)
         licenceService.update.mockResolvedValue({ proposedAddress: { curfewAddress: {} } })
         const hdcService = createHdcServiceStub()
         const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'roUser')
@@ -270,7 +271,7 @@ describe('/hdc/proposedAddress', () => {
     routes.forEach((route) => {
       test(`should show ${route.answer} selected`, () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockResolvedValue({ licence: route.licence })
+        licenceService.getLicence.mockResolvedValue({ licence: route.licence } as LicenceRecord)
         const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
 
         return request(app)
@@ -406,7 +407,7 @@ describe('/hdc/proposedAddress', () => {
           proposedAddress: { curfewAddress: { addressLine1: 'address1' } },
           curfew: { curfewAddressReview: { consent: 'No' } },
         },
-      })
+      } as any)
       const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
 
       return request(app)

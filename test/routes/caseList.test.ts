@@ -3,7 +3,7 @@ import { mockAudit } from '../mockClients'
 import { appSetup } from '../supertestSetup'
 import config from '../../server/config'
 
-import { caseListServiceStub, createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createAuditServiceStub } from '../mockServices'
+import { createCaseListServiceStub, createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createAuditServiceStub } from '../mockServices'
 
 import caseListResponse from '../stubs/caseListResponse'
 import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTokenVerifier'
@@ -11,7 +11,8 @@ import NullTokenVerifier from '../../server/authentication/tokenverifier/NullTok
 import standardRouter from '../../server/routes/routeWorkers/standardRouter'
 import createCaseListRoute from '../../server/routes/caseList'
 
-caseListServiceStub.getHdcCaseList.mockResolvedValue(caseListResponse)
+const caseListService = createCaseListServiceStub()
+caseListService.getHdcCaseList.mockResolvedValue({ hdcEligible: caseListResponse })
 
 describe('GET /caseList', () => {
   let app
@@ -135,7 +136,7 @@ function createApp(user) {
     tokenVerifier: new NullTokenVerifier(),
     config: null,
   })
-  const route = baseRouter(createCaseListRoute({ auditService, caseListService: caseListServiceStub }))
+  const route = baseRouter(createCaseListRoute({ auditService, caseListService }))
 
   const app = appSetup(route, user, '/caselist/')
   app.locals.isHdcInCvlNationalRoleOut = config.hdcInCvlNationalRoleOut.isActive

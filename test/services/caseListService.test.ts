@@ -1,5 +1,5 @@
 import moment from 'moment'
-import createCaseListService from '../../server/services/caseListService'
+import CaseListService from '../../server/services/caseListService'
 import CaseListFormatter from '../../server/services/utils/caseListFormatter'
 import { RoService } from '../../server/services/roService'
 import { LicenceClient } from '../../server/data/licenceClient'
@@ -123,7 +123,7 @@ describe('caseListService', () => {
     const nomisClientBuilder = jest.fn().mockReturnValue(nomisClient)
     const caseListFormatter = new CaseListFormatter(licenceClient)
 
-    caseListService = createCaseListService(nomisClientBuilder, roService, licenceClient, caseListFormatter)
+    caseListService = new CaseListService(nomisClientBuilder, roService, licenceClient, caseListFormatter)
   })
 
   describe('getHdcCaseList', () => {
@@ -573,7 +573,7 @@ describe('caseListService', () => {
           { sentenceDetail: { homeDetentionCurfewEligibilityDate: 'a' } },
         ])
         const nomisClientBuilder = jest.fn().mockReturnValue(nomisClient)
-        caseListService = createCaseListService(nomisClientBuilder, roService, licenceClient, caseListFormatter)
+        caseListService = new CaseListService(nomisClientBuilder, roService, licenceClient, caseListFormatter)
       })
 
       describe('By stage', () => {

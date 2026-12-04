@@ -1,6 +1,7 @@
 import request from 'supertest'
 import { mockAudit } from '../mockClients'
 import { appSetup, testFormPageGets } from '../supertestSetup'
+import type { LicenceRecord } from '../../server/services/licenceService'
 
 import { createPrisonerServiceStub, createLicenceServiceStub, createSignInServiceStub, createNomisPushServiceStub, createHdcServiceStub, createAuditServiceStub } from '../mockServices'
 import { validate } from '../../server/services/utils/formValidation'
@@ -19,7 +20,7 @@ describe('/hdc/curfew', () => {
           curfewAddress: {},
         },
       },
-    })
+    } as any)
     const app = createApp({ licenceServiceStub: licenceService }, 'roUser')
 
     const routes = [
@@ -38,7 +39,7 @@ describe('/hdc/curfew', () => {
           curfewAddress: {},
         },
       },
-    })
+    } as any)
     const app = createApp({ licenceServiceStub: licenceService }, 'roUser')
 
     return request(app)
@@ -58,7 +59,7 @@ describe('/hdc/curfew', () => {
           curfewAddress: {},
         },
       },
-    })
+    } as any)
 
     test('should validate curfew hours and return errors for invalid times when daySpecificInputs is Yes', () => {
       const input = {
@@ -314,7 +315,7 @@ describe('/hdc/curfew', () => {
     routes.forEach((route) => {
       test(`should show ${route.answer} selected`, () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockResolvedValue({ licence: route.licence, stage: 'PROCESSING_CA' })
+        licenceService.getLicence.mockResolvedValue({ licence: route.licence, stage: 'PROCESSING_CA' } as LicenceRecord)
         const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
 
         return request(app)
@@ -336,7 +337,7 @@ describe('/hdc/curfew', () => {
       const eventService = createNomisPushServiceStub()
       const hdcService = createHdcServiceStub()
       const licenceService = createLicenceServiceStub()
-      licenceService.getLicence.mockResolvedValue({ id: 2, licence: {}, stage: 'PROCESSING_CA' })
+      licenceService.getLicence.mockResolvedValue({ id: 2, licence: {}, stage: 'PROCESSING_CA' } as LicenceRecord)
 
       const app = createApp(
         {
@@ -370,7 +371,7 @@ describe('/hdc/curfew', () => {
     test('should not post opt out, withdrawal or conversion events from the approved premises choice page', () => {
       const hdcService = createHdcServiceStub()
       const licenceService = createLicenceServiceStub()
-      licenceService.getLicence.mockResolvedValue({ id: 1, licence: {}, stage: 'PROCESSING_CA' })
+      licenceService.getLicence.mockResolvedValue({ id: 1, licence: {}, stage: 'PROCESSING_CA' } as LicenceRecord)
       const app = createApp(
         {
           licenceServiceStub: licenceService,
@@ -398,7 +399,7 @@ describe('/hdc/curfew', () => {
         id: 1,
         licence: { proposedAddress: { optOut: { decision: 'Yes' } } },
         stage: 'PROCESSING_CA',
-      })
+      } as any)
       const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
       return request(app)
@@ -424,7 +425,7 @@ describe('/hdc/curfew', () => {
         id: 1,
         licence: { proposedAddress: { optOut: { decision: 'No' } } },
         stage: 'PROCESSING_CA',
-      })
+      } as any)
       const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
       return request(app)
@@ -521,7 +522,7 @@ describe('/hdc/curfew', () => {
     test(`should not push nomis if not optout`, () => {
       const eventService = createNomisPushServiceStub()
       const licenceService = createLicenceServiceStub()
-      licenceService.getLicence.mockResolvedValue({ licence: {}, stage: 'PROCESSING_CA' })
+      licenceService.getLicence.mockResolvedValue({ licence: {}, stage: 'PROCESSING_CA' } as LicenceRecord)
       const app = createApp(
         {
           eventServiceStub: eventService,
@@ -833,7 +834,7 @@ describe('/hdc/curfew', () => {
 
     test('withdraw consent rejects the address and posts an address withdrawn event', () => {
       const licenceService = createLicenceServiceStub()
-      licenceService.getLicence.mockResolvedValue(licence)
+      licenceService.getLicence.mockResolvedValue(licence as LicenceRecord)
       const hdcService = createHdcServiceStub()
       const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
@@ -858,7 +859,7 @@ describe('/hdc/curfew', () => {
 
     test('withdraw consent surfaces an event publication failure', async () => {
       const licenceService = createLicenceServiceStub()
-      licenceService.getLicence.mockResolvedValue(licence)
+      licenceService.getLicence.mockResolvedValue(licence as LicenceRecord)
       const hdcService = createHdcServiceStub()
       hdcService.postCvlEvent.mockRejectedValue(new Error('Event publication failed'))
       const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
@@ -930,7 +931,7 @@ describe('/hdc/curfew', () => {
             },
           },
         },
-      })
+      } as any)
 
       const app = createApp({ licenceServiceStub: licenceService }, 'roUser')
       test(`Additional Information text to be present as a view only`, () => {
