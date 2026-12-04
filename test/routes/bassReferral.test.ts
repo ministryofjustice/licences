@@ -191,7 +191,6 @@ describe('/hdc/bassReferral', () => {
         })
 
         test('throws an error if logged in as dm', async () => {
-          if (route.form === 'approvedPremisesAddress') return
           const licenceService = createLicenceServiceStub()
           const app = createApp({ licenceServiceStub: licenceService }, 'dmUser')
 
