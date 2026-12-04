@@ -171,7 +171,6 @@ export default ({ licenceService, eventService, hdcService }) =>
         if (hasCas2Address) {
           const { offenderNo } = res.locals.prisoner
           const { username } = req.user
-          console.log(`Offender No: ${offenderNo}, Triggered By: ${username}`)
 
           await hdcService.postCvlEvent({
             eventType: 'ADDRESS_WITHDRAWN',
