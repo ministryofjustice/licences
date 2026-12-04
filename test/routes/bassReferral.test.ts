@@ -48,6 +48,13 @@ describe('/hdc/bassReferral', () => {
           nextPath: '/hdc/taskList/1',
           user: 'caUser',
         },
+        {
+          url: '/hdc/bassReferral/approvedPremisesAddress/1',
+          body: { bookingId: 1, approvedPremisesRequiredYesNo: 'Yes' },
+          form: 'approvedPremisesAddress',
+          nextPath: '/hdc/taskList/1',
+          user: 'caUser',
+        },
       ]
 
       routes.forEach((route) => {
@@ -77,7 +84,7 @@ describe('/hdc/bassReferral', () => {
             })
         })
 
-        test(`publishes the CAS2 address event when the CA saves the offer`, async () => {
+        test(`publishes the hdc address event when the CA saves the CAS2 offer`, async () => {
           const licenceService = createLicenceServiceStub()
           licenceService.update.mockResolvedValue({
             bassReferral: { bassOffer: { bassAccepted: route.body.bassAccepted } },
@@ -106,7 +113,7 @@ describe('/hdc/bassReferral', () => {
           }
         })
 
-        test(`does not publish the CAS2 address event for an invalid submission`, async () => {
+        test(`does not publish the hdc address event for an invalid CAS2 submission`, async () => {
           if (route.form !== 'bassOffer') return
 
           const licenceService = createLicenceServiceStub()
@@ -142,18 +149,62 @@ describe('/hdc/bassReferral', () => {
           expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
         })
 
-        test('throws an error if logged in as dm', () => {
+        test(`publishes hdc address event when the CA saves an approved premises address`, async () => {
+          const licenceService = createLicenceServiceStub()
+          licenceService.update.mockResolvedValue({
+            bassReferral: { bassAreaCheck: { approvedPremisesRequiredYesNo: route.body.approvedPremisesRequiredYesNo } },
+          })
+          const hdcService = createHdcServiceStub()
+          licenceService.getLicence.mockResolvedValue({ id: 123, licence: {} } as LicenceRecord)
+          const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+          await request(app).post(route.url).send(route.body).expect(302)
+
+          if (route.form === 'approvedPremisesAddress') {
+            expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
+              eventType: 'HDC_ADDRESS_SUBMITTED',
+              bookingId: 1,
+              licenceId: 123,
+              nomsNumber: 'A1234AA',
+              triggeredBy: 'CA_USER_TEST',
+              reason: 'CA_USER_TEST submitted an approved premises address in HDC',
+            })
+          } else {
+            expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
+          }
+        })
+
+        test(`does not publish the hdc address event for an invalid approved premises submission`, async () => {
+          if (route.form !== 'approvedPremisesAddress') return
+
+          const licenceService = createLicenceServiceStub()
+          licenceService.update.mockResolvedValue({
+            bassReferral: { bassAreaCheck: { approvedPremisesRequiredYesNo: route.body.approvedPremisesRequiredYesNo } },
+          })
+          licenceService.validateForm.mockReturnValue({ approvedPremisesAddress: 'Enter an address' })
+          const hdcService = createHdcServiceStub()
+          const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+          await request(app).post(route.url).send(route.body).expect(302).expect('Location', route.url)
+
+          expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
+        })
+
+        test('throws an error if logged in as dm', async () => {
+          if (route.form === 'approvedPremisesAddress') return
           const licenceService = createLicenceServiceStub()
           const app = createApp({ licenceServiceStub: licenceService }, 'dmUser')
 
-          return request(app).post(route.url).send(route.body).expect(403)
+          await request(app).post(route.url).send(route.body).expect(403)
         })
 
-        test('throws an error if logged in as ro', () => {
+        test('throws an error if logged in as ro', async () => {
+          if (route.form === 'approvedPremisesAddress') return
+
           const licenceService = createLicenceServiceStub()
           const app = createApp({ licenceServiceStub: licenceService }, 'roUser')
 
-          return request(app).post(route.url).send(route.body).expect(403)
+          await request(app).post(route.url).send(route.body).expect(403)
         })
       })
     })
@@ -548,6 +599,13 @@ describe('/hdc/bassReferral', () => {
           nextPath: '/hdc/taskList/1',
           user: 'roUser',
         },
+        {
+          url: '/hdc/bassReferral/approvedPremisesAddress/1',
+          body: { bookingId: 1, approvedPremisesRequiredYesNo: 'Yes' },
+          form: 'approvedPremisesAddress',
+          nextPath: '/hdc/taskList/1',
+          user: 'roUser',
+        },
       ]
 
       routes.forEach((route) => {
@@ -577,18 +635,61 @@ describe('/hdc/bassReferral', () => {
             })
         })
 
-        test('throws an error if logged in as dm', () => {
+        test(`publishes hdc address event when the COM saves an approved premises address`, async () => {
+          const licenceService = createLicenceServiceStub()
+          licenceService.update.mockResolvedValue({
+            bassReferral: { bassAreaCheck: { approvedPremisesRequiredYesNo: route.body.approvedPremisesRequiredYesNo } },
+          })
+          const hdcService = createHdcServiceStub()
+          licenceService.getLicence.mockResolvedValue({ id: 123, licence: {} } as LicenceRecord)
+          const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'roUser')
+
+          await request(app).post(route.url).send(route.body).expect(302)
+
+          if (route.form === 'approvedPremisesAddress') {
+            expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
+              eventType: 'HDC_ADDRESS_SUBMITTED',
+              bookingId: 1,
+              licenceId: 123,
+              nomsNumber: 'A1234AA',
+              triggeredBy: 'RO_USER',
+              reason: 'RO_USER submitted an approved premises address in HDC',
+            })
+          } else {
+            expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
+          }
+        })
+
+        test(`does not publish the hdc address event for an invalid approved premises submission`, async () => {
+          if (route.form !== 'approvedPremisesAddress') return
+
+          const licenceService = createLicenceServiceStub()
+          licenceService.update.mockResolvedValue({
+            bassReferral: { bassAreaCheck: { approvedPremisesRequiredYesNo: route.body.approvedPremisesRequiredYesNo } },
+          })
+          licenceService.validateForm.mockReturnValue({ approvedPremisesAddress: 'Enter an address' })
+          const hdcService = createHdcServiceStub()
+          const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'roUser')
+
+          await request(app).post(route.url).send(route.body).expect(302).expect('Location', route.url)
+
+          expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
+        })
+
+        test('throws an error if logged in as dm', async () => {
           const licenceService = createLicenceServiceStub()
           const app = createApp({ licenceServiceStub: licenceService }, 'dmUser')
 
-          return request(app).post(route.url).send(route.body).expect(403)
+          await request(app).post(route.url).send(route.body).expect(403)
         })
 
-        test('throws an error if logged in as ca', () => {
+        test('throws an error if logged in as ca', async () => {
+          if (route.form === 'approvedPremisesAddress') return
+
           const licenceService = createLicenceServiceStub()
           const app = createApp({ licenceServiceStub: licenceService }, 'caUser')
 
-          return request(app).post(route.url).send(route.body).expect(403)
+          await request(app).post(route.url).send(route.body).expect(403)
         })
       })
     })
