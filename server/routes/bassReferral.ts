@@ -163,9 +163,25 @@ export default ({ licenceService, eventService, hdcService }) =>
       asyncMiddleware(async (req, res) => {
         const { bookingId } = req.params
         const { withdrawalType } = req.body
-        const { licence } = res.locals.licence
+        const { licence, id: licenceId } = res.locals.licence
+        const hasCas2Address = isCompleteCas2Address(licence)
 
         await licenceService.withdrawBass(licence, bookingId, withdrawalType)
+
+        if (hasCas2Address) {
+          const { offenderNo } = res.locals.prisoner
+          const { username } = req.user
+          console.log(`Offender No: ${offenderNo}, Triggered By: ${username}`)
+
+          await hdcService.postCvlEvent({
+            eventType: 'ADDRESS_WITHDRAWN',
+            bookingId: parseInt(bookingId, 10),
+            licenceId,
+            nomsNumber: offenderNo,
+            triggeredBy: username,
+            reason: `${username} withdrew the CAS2 address in HDC`,
+          })
+        }
 
         const nextPath = formConfig.bassOffer.nextPath.withdraw
         res.redirect(`${nextPath}${bookingId}`)
@@ -194,6 +210,17 @@ export default ({ licenceService, eventService, hdcService }) =>
 
     function getBassRejections(licence) {
       return recordList({ licence, path: ['licence', 'bassRejections'], allowEmpty: true })
+    }
+
+    function isCompleteCas2Address(licence) {
+      const bassOffer = getIn(licence, ['bassReferral', 'bassOffer'])
+
+      return (
+        bassOffer?.bassAccepted === 'Yes' &&
+        Boolean(bassOffer.addressLine1) &&
+        Boolean(bassOffer.addressTown) &&
+        Boolean(bassOffer.postCode)
+      )
     }
 
     return router

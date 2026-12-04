@@ -323,6 +323,65 @@ describe('/hdc/bassReferral', () => {
             expect(res.header.location).toBe('/hdc/bassReferral/bassWithdrawn/1')
           })
       })
+
+      test.each(['offer', 'request'])(
+        'publishes an address withdrawn event when the CAS2 %s is withdrawn with an address',
+        async (withdrawalType) => {
+          const licenceService = createLicenceServiceStub()
+          licenceService.getLicence.mockReturnValue({
+            id: 123,
+            licence: {
+              bassReferral: {
+                bassOffer: {
+                  bassAccepted: 'Yes',
+                  addressLine1: '123 Test Street',
+                  addressTown: 'Test Town',
+                  postCode: 'AB1 2CD',
+                },
+              },
+            },
+          })
+          const hdcService = createHdcServiceStub()
+          const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+          await request(app)
+            .post('/hdc/bassReferral/bassOffer/withdraw/1')
+            .send({ withdrawalType })
+            .expect(302)
+
+          expect(hdcService.postCvlEvent).toHaveBeenCalledWith({
+            eventType: 'ADDRESS_WITHDRAWN',
+            bookingId: 1,
+            licenceId: 123,
+            nomsNumber: 'A1234AA',
+            triggeredBy: 'CA_USER_TEST',
+            reason: 'CA_USER_TEST withdrew the CAS2 address in HDC',
+          })
+        }
+      )
+
+      test('does not publish an event when the CAS2 request has no address', async () => {
+        const licenceService = createLicenceServiceStub()
+        licenceService.getLicence.mockReturnValue({
+          id: 123,
+          licence: {
+            bassReferral: {
+              bassOffer: {
+                bassAccepted: 'Yes',
+              },
+            },
+          },
+        })
+        const hdcService = createHdcServiceStub()
+        const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
+
+        await request(app)
+          .post('/hdc/bassReferral/bassOffer/withdraw/1')
+          .send({ withdrawalType: 'request' })
+          .expect(302)
+
+        expect(hdcService.postCvlEvent).not.toHaveBeenCalled()
+      })
     })
 
     describe('POST /hdc/bassReferral/bassOffer/reinstate/:bookingId', () => {
