@@ -1,6 +1,7 @@
 import request from 'supertest'
 import { mockAudit } from '../mockClients'
 import { appSetup } from '../supertestSetup'
+import type { LicenceRecord } from '../../server/services/licenceService'
 
 import {
   createPrisonerServiceStub,
@@ -284,7 +285,7 @@ describe('/hdc/finalChecks', () => {
       specs.forEach((spec) => {
         test(`should push ${spec.pushStatus.type} status to nomis`, () => {
           const licenceService = createLicenceServiceStub()
-          licenceService.getLicence.mockResolvedValue({ id: 1, licence: {} })
+          licenceService.getLicence.mockResolvedValue({ id: 1, licence: {} } as LicenceRecord)
           licenceService.update.mockResolvedValue(spec.data)
           const eventService = createNomisPushServiceStub()
           const app = createApp(
@@ -365,7 +366,7 @@ describe('/hdc/finalChecks', () => {
     describe('resume CVL events', () => {
       test('posts a resume event when a previously postponed decision changes to No', () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockResolvedValue({ id: 1, licence: { finalChecks: { postpone: { decision: 'Yes' } } } })
+        licenceService.getLicence.mockResolvedValue({ id: 1, licence: { finalChecks: { postpone: { decision: 'Yes' } } } } as LicenceRecord)
         licenceService.update.mockResolvedValue({ finalChecks: { postpone: { decision: 'No' } } })
         const hdcService = createHdcServiceStub()
         const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
@@ -390,7 +391,7 @@ describe('/hdc/finalChecks', () => {
 
       test('posts a resume event when the decision is unchanged as No', () => {
         const licenceService = createLicenceServiceStub()
-        licenceService.getLicence.mockResolvedValue({ id: 1, licence: { finalChecks: { postpone: { decision: 'No' } } } })
+        licenceService.getLicence.mockResolvedValue({ id: 1, licence: { finalChecks: { postpone: { decision: 'No' } } } } as LicenceRecord)
         licenceService.update.mockResolvedValue({ finalChecks: { postpone: { decision: 'No' } } })
         const hdcService = createHdcServiceStub()
         const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')

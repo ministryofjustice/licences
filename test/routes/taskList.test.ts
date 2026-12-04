@@ -188,7 +188,7 @@ describe('GET /taskList/:prisonNumber', () => {
     licenceService = createLicenceServiceStub()
     prisonerService = createPrisonerServiceStub()
     prisonerService.getPrisonerDetails = jest.fn().mockResolvedValue(prisonerInfoResponse)
-    caService = createCaServiceStub
+    caService = createCaServiceStub()
     config.comNotAllocatedBlockEnabled = true
   })
 
@@ -1266,7 +1266,7 @@ function createApp({ licenceServiceStub, prisonerServiceStub, caServiceStub, aud
   const prisonerService = prisonerServiceStub || createPrisonerServiceStub()
   const licenceService = licenceServiceStub || createLicenceServiceStub()
   const signInService = createSignInServiceStub()
-  const caService = caServiceStub || createCaServiceStub
+  const caService = caServiceStub || createCaServiceStub()
   const roService = roServiceStub || createRoServiceStub()
   const hdcService = hdcServiceStub || createHdcServiceStub()
 

@@ -128,7 +128,7 @@ describe('/hdc/eligibility', () => {
         licenceService.getLicence.mockResolvedValue({
             id: 1,
             licence: {key: 'value'},
-        })
+        } as any)
         licenceService.update.mockResolvedValue({ eligibility: { [route.section]: {} } })
         const app = createApp({ licenceServiceStub: licenceService }, route.user)
 
@@ -239,7 +239,7 @@ describe('/hdc/eligibility', () => {
         licenceService.getLicence.mockResolvedValue({
             id: 1,
             licence: {key: 'value'},
-        })
+        } as any)
         licenceService.update.mockResolvedValue(spec.data)
         const eventService = createNomisPushServiceStub()
         const app = createApp(
@@ -402,7 +402,7 @@ describe('/hdc/eligibility', () => {
       licenceService.getLicence.mockResolvedValue({
             id: 1,
             licence: {key: 'value'},
-        })
+        } as any)
       licenceService.update.mockResolvedValue(licence)
 
       const app = createApp(
