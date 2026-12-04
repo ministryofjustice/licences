@@ -583,7 +583,7 @@ describe('/hdc/curfew', () => {
           approvedPremises: { required: 'Yes' } },
       })
       const hdcService = createHdcServiceStub()
-      licenceService.getLicence.mockResolvedValue({ id: 123, licence: {} } as LicenceRecord)
+      licenceService.getLicence.mockResolvedValue({ id: 123, licence: {}, stage: 'PROCESSING_CA' } as LicenceRecord)
       const app = createApp({ licenceServiceStub: licenceService, hdcServiceStub: hdcService }, 'caUser')
 
       await request(app).post(route.url).send(route.body).expect(302)
